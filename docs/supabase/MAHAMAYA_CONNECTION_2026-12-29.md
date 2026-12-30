@@ -78,8 +78,9 @@ Vercel dashboard that the integration still points at the `mahamaya`
 project before assuming the values.
 
 Local development: copy `.env.local.example` to `.env.local` and fill the
-same values (a filled `.env.local` already exists on the machine where this
-was done; it is gitignored).
+same values from the Vercel env vars / Supabase dashboard. `.env.local` is
+gitignored — never commit a filled copy; no filled copy is kept in this
+workspace.
 
 ## Supabase Auth config
 
@@ -99,10 +100,18 @@ was done; it is gitignored).
    by design. Use the guarded one-time flow from migration 0106
    (`super_admin_bootstrap_allowlist` + `bootstrap_super_admin(uuid)` in the
    SQL editor) after creating the owner account via Auth.
-3. **Custom SMTP** — the built-in Supabase mailer has low rate limits;
-   configure provider SMTP in Dashboard → Project Settings → Auth before
-   real signups.
-4. No business data was created — products, prices, areas and users are
+3. **Custom SMTP** — DONE by the owner. Verified in Auth config on
+   2026-12-29: Gmail SMTP is configured on the `mahamaya` project with
+   sender name "Maharani traders". Credentials live only in Supabase Auth
+   settings — never copy them into repo files.
+4. **Secrets hygiene** — verified by scanning all tracked files: no API
+   key, password or secret value exists in this repository or in PR #1
+   (the PR diff is this document only). Keys live only in the Vercel env
+   vars and the Supabase dashboard. `.env.local` is gitignored and must
+   never be committed with real values; `.env.local.example` contains
+   placeholders only. If a key is ever pasted anywhere public, rotate it
+   immediately (Supabase → API keys, Vercel → Environment Variables).
+5. No business data was created — products, prices, areas and users are
    entered from the Admin Panel (schema-only by design, see 0001 header).
 
 ## Verify anytime
