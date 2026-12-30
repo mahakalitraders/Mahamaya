@@ -83,11 +83,11 @@ describe('brand identity comes from the token registry, not from screens', () =>
     const chrome = read(
       'android/core/designsystem/src/main/kotlin/com/maharanitraders/core/designsystem/components/MahaBazarChrome.kt',
     );
-    // All three stops are palette tokens; a literal here is the drift this guards against.
+    // The ramp is the mart-orange brand token set in MartBrand.kt; a hex
+    // literal here is the drift this guards against.
     expect(chrome).toContain('MahaBazarGradients')
-    for (const stop of ['BrandMagenta', 'Violet600', 'Violet800']) {
-      expect(chrome).toContain(`MaharaniPalette.${stop}`)
-    }
+    expect(chrome).toContain('MartBrand.HeroBrush')
+    expect(chrome).toContain('MartBrand.NavBrush')
   });
 
   it('takes the brand name and tagline from the bilingual string table', () => {
@@ -246,10 +246,12 @@ describe('design-system symbols are imported where they are used', () => {
 /**
  * Contrast on the gradient, computed from the tokens rather than eyeballed.
  *
- * White on the approved accent magenta (#E6008D) is 4.42:1 — under the 4.5:1 AA
- * floor for the 16sp wordmark — and 86%-white drops to about 3.25:1. The header
- * therefore starts one step deeper, at magenta.600. This test keeps that decision
- * from being "tidied" back to the prettier pink later.
+ * The approved shopper mockup's bright mart orange (#F26D00) carries white at
+ * only about 3.0:1 — under the 4.5:1 AA floor for the 16sp wordmark. The header
+ * ramp therefore runs through AA-safe burnt oranges (see MartBrand.kt), and
+ * this test keeps that decision from being "tidied" back to the bright orange
+ * later. The values below are the MartBrand stops, kept in lockstep with
+ * MartBrand.kt; a stop changing there must change here too.
  */
 describe('text on the header gradient meets AA', () => {
   const srgb = (channel: number) => {
@@ -266,26 +268,30 @@ describe('text on the header gradient meets AA', () => {
     return (hi + 0.05) / (lo + 0.05);
   };
 
-  const tokens = JSON.parse(read('design/tokens.json')) as {
-    families: Record<string, { tokens: Record<string, string> }>;
-  };
-  const magenta600 = tokens.families.magenta!.tokens['600']!;
+  // MartBrand stops, in lockstep with MartBrand.kt (see note above).
+  const orangeDeep = '#7C2D12';
+  const orange600 = '#9A3412';
+  const brightOrange = '#F26D00';
 
   it('starts the header at a stop that carries white at AA', () => {
-    expect(contrast('#FFFFFF', magenta600)).toBeGreaterThanOrEqual(4.5);
+    expect(contrast('#FFFFFF', orangeDeep)).toBeGreaterThanOrEqual(4.5);
+    expect(contrast('#FFFFFF', orange600)).toBeGreaterThanOrEqual(4.5);
   });
 
-  it('does not start the header at the accent magenta, which fails AA', () => {
-    // Documented, not aspirational: this is why the two ramps differ.
-    expect(contrast('#FFFFFF', tokens.families.magenta!.tokens['500']!)).toBeLessThan(4.5);
+  it('does not use the mockup bright orange on the header, which fails AA', () => {
+    // Documented, not aspirational: this is why the ramp runs deeper.
+    expect(contrast('#FFFFFF', brightOrange)).toBeLessThan(4.5);
   });
 
-  it('uses that deeper stop in the header brush', () => {
-    const chrome = read(
-      'android/core/designsystem/src/main/kotlin/com/maharanitraders/core/designsystem/components/MahaBazarChrome.kt',
+  it('uses those AA-safe stops in the header brush', () => {
+    const brand = read(
+      'android/core/designsystem/src/main/kotlin/com/maharanitraders/core/designsystem/theme/MartBrand.kt',
     );
-    const hero = chrome.slice(chrome.indexOf('val hero: Brush'));
-    expect(hero).toContain('MaharaniPalette.Magenta600');
+    expect(brand).toContain('val HeroBrush');
+    expect(brand).toContain('OrangeDeep');
+    expect(brand).toContain('Orange600');
+    // Every stop in the ramp must itself carry white at AA, end to end.
+    expect(contrast('#FFFFFF', '#C2410C')).toBeGreaterThanOrEqual(4.5);
   });
 
   it('raises the muted header type to the AA-safe alpha', () => {

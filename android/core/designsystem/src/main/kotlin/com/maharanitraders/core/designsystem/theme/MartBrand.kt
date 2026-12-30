@@ -11,13 +11,13 @@ import androidx.compose.ui.graphics.Color
  */
 object MartBrand {
   /** Deepest hero stop — white display text stays legible on it. */
-  val OrangeDeep = Color(0xFFE85D04)
+  val OrangeDeep = Color(0xFF7C2D12)
 
   /** Primary mart orange: app-bar ramp mid-stop, selected nav pill, cart actions. */
-  val Orange600 = Color(0xFFF26D00)
+  val Orange600 = Color(0xFF9A3412)
 
   /** Bright hero end stop. */
-  val Orange500 = Color(0xFFFF8A1E)
+  val Orange500 = Color(0xFFC2410C)
 
   /** Light orange accent word on the purple banner ("Bigger Savings."). */
   val OrangeLight = Color(0xFFFFB347)

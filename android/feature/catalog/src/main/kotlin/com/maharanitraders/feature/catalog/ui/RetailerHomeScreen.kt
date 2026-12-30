@@ -504,12 +504,6 @@ fun HomeContent(
             }
           }
 
-          // The bulk-buy banner: one quiet full-width brand moment between the
-          // brand rail and the offers, in the deep-purple campaign style.
-          item(span = full) {
-            BulkBuyBanner(onClick = onOpenDeals)
-          }
-
           // "Today's offers": the admin's own campaigns, soonest-ending first,
           // from the same `schemes` rows the offers screen reads. A FAILED offer
           // read gets the one-line note instead of silence, because silence is
@@ -602,6 +596,12 @@ fun HomeContent(
                 )
               }
             }
+          }
+
+          // The bulk-buy banner sits below the rails, above the product grid:
+          // the storefront's closing brand moment before the catalogue proper.
+          item(span = full) {
+            BulkBuyBanner(onClick = onOpenDeals)
           }
 
           if (home.products.isNotEmpty()) {
