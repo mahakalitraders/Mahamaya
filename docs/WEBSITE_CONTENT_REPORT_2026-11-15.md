@@ -194,7 +194,7 @@ Full write-up: `docs/WEBSITE_CONTENT_SECURITY_REVIEW_2026-11-15.md`.
 ### 9.3 Audit before applying anything
 
 `docs/0104_0105_MIGRATION_AUDIT.md` records the live state of project
-`fhrmsrumsraprvutrpeo` (history ends at `0102` + `20261115155706`; no site-content
+`<project-ref>` (history ends at `0102` + `20261115155706`; no site-content
 tables; `is_super_admin()` absent), every object each file creates, the dependency
 order, the risk register R1–R8 and the exact owner actions. **Nothing was applied.**
 

@@ -8,7 +8,7 @@
  * Those two lines are evidence, and this file records what they prove and what
  * they do not (verified by replaying the guard in embedded PostgreSQL, and
  * cross-checked against the real PostgreSQL 17.11 catalog of the official
- * project `fhrmsrumsraprvutrpeo` — see
+ * project `<project-ref>` — see
  * docs/repair/MIGRATION_0109_DEPENDENCY_REPORT.md):
  *
  *   * `line 15 at RAISE` is the FIRST RAISE of the current/most complete guard
@@ -16,14 +16,14 @@
  *     revisions raised on line 13 and did not mention "supplier" at all, so the
  *     owner was running the current text.
  *   * The failure is therefore about a RELATION, not about a helper function.
- *   * In `fhrmsrumsraprvutrpeo` (official project) all 12 guard relations and
+ *   * In `<project-ref>` (official project) all 12 guard relations and
  *     all 7 guard functions resolve PRESENT, and the guard passes locally on the
  *     exact production baseline. So the guard did not fire on that schema as it
  *     exists today.
  *   * Migration `0060_supplier_application_rate_limit.sql` is the only migration
  *     that creates `public.supplier_application_rate_limits`, and it is the only
  *     base-catalog migration whose objects are absent from the legacy project
- *     `gbxhmffsbsfhdrfuwurx`. On such a schema this guard raises exactly
+ *     `<project-ref>`. On such a schema this guard raises exactly
  *     `42P01`, `line 15 at RAISE`, with this message.
  *
  * What this suite pins down is the behaviour that must hold regardless of which

@@ -801,6 +801,10 @@ private fun DetailBottomBar(
           Button(
             onClick = onAddToCart,
             enabled = enabled,
+            colors = androidx.compose.material3.ButtonDefaults.buttonColors(
+              containerColor = com.maharanitraders.core.designsystem.theme.MartBrand.Orange600,
+              contentColor = androidx.compose.ui.graphics.Color.White,
+            ),
             modifier = Modifier
               .weight(1f)
               .heightIn(min = MaharaniDimens.touchTarget)

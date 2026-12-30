@@ -42,8 +42,8 @@ Reference density at baseline:
 ## 1. Identity and non-negotiable constraints (confirmed present, unchanged)
 
 - GitHub repo, Vercel project `maharanitraders`, site `https://maharanitraders.vercel.app` — untouched by this audit.
-- Official Supabase project `Maharani-mart`, ref `fhrmsrumsraprvutrpeo`, region `ap-south-1`. **No connection was made to any Supabase project during this audit.** Everything below is derived from repository source and the PGlite (WASM Postgres 16) migration harness, which is local.
-- Legacy project `gbxhmffsbsfhdrfuwurx` was not referenced, read or modified.
+- Official Supabase project `Maharani-mart`, ref `<project-ref>`, region `ap-south-1`. **No connection was made to any Supabase project during this audit.** Everything below is derived from repository source and the PGlite (WASM Postgres 16) migration harness, which is local.
+- Legacy project `<project-ref>` was not referenced, read or modified.
 
 ---
 
@@ -212,7 +212,7 @@ Full object inventory (all created by already-applied migrations — **nothing h
 4. **`sub_orders`, `seller_ledger`, `collection_allocations`, `product_compliance_evidence`, `product_moderation_history`, `legal_document_current_versions`, `record_legal_acceptance`** — needed for history, audit and (for the last two) live retailer terms acceptance.
 5. **Retailer and Super Admin features** that merely mention a seller — cart, checkout, orders, invoices, reorder, catalogue, pricing, inventory, GRN `supplier_reference`, staff/salesman modules.
 6. **The Super Admin account itself** — `super_admin` bootstrap (0106) and `is_super_admin()` must keep working.
-7. **No production contact** — no `db push`, no DDL/DML against `fhrmsrumsraprvutrpeo`, no Auth/SMTP/env changes, no deploy.
+7. **No production contact** — no `db push`, no DDL/DML against `<project-ref>`, no Auth/SMTP/env changes, no deploy.
 
 ---
 

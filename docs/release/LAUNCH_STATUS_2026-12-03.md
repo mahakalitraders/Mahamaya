@@ -191,7 +191,7 @@ be placed on the live site yet.
 **Production remains unreachable from this environment.** The Supabase connector
 is enabled and healthy, but `list_projects` returns only `xjjfddmusjwimqrgrbbi`
 ("mahakalitraders's Project", ACTIVE_HEALTHY) and `mhbfkjneceqtrfkhbwpj`
-("Mahaai", INACTIVE). The official project `fhrmsrumsraprvutrpeo` is **not in
+("Mahaai", INACTIVE). The official project `<project-ref>` is **not in
 that organization** — every access attempt returns HTTP 403. There is no
 `VERCEL_TOKEN`, no `SUPABASE_*` / `DATABASE_URL`, and no `psql` / `pg_dump`
 client binary. Re-authenticating the connector will not grant project-level
@@ -199,7 +199,7 @@ access to a project in a different organization.
 
 Consequently these cannot be done by the agent and need the owner:
 
-1. **Grant project access** to `fhrmsrumsraprvutrpeo` (or run the runbook
+1. **Grant project access** to `<project-ref>` (or run the runbook
    themselves in an approved window).
 2. **Verified restorable backup** of the official project before any migration.
    This has **not** been rehearsed — it cannot be, with no reachable backup.

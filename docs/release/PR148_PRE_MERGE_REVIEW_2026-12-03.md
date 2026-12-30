@@ -274,5 +274,5 @@ already records the question for the CA.
 6. **No "reject" verb** in the order UI; rejection is `pending → cancelled` (§7).
 7. **Production remains unreachable.** The Supabase connector still lists only
    `xjjfddmusjwimqrgrbbi` and `mhbfkjneceqtrfkhbwpj`; the official project
-   `fhrmsrumsraprvutrpeo` returns HTTP 403 and is not in the connected
+   `<project-ref>` returns HTTP 403 and is not in the connected
    organisation. No production verification is claimed anywhere in this report.

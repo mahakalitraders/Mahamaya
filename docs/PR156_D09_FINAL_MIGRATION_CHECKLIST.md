@@ -9,7 +9,7 @@ separate written authorisation in §7.
 Verified against: branch `arena/1d9a57d1-maharani-mart`, PR #156 code HEAD
 `a92b18dfe59080ef03630ba720877943d19fe32e` (this checklist is a docs-only
 follow-up commit on the same PR — no code changes), and read-only production
-inspection of `fhrmsrumsraprvutrpeo` on 2026-12-11 (ledger max
+inspection of `<project-ref>` on 2026-12-11 (ledger max
 `20261205083119`, 118 rows, 138 tables, 138 RLS-enabled, 520 policies, 6
 `user_role` labels, `auth.users` = 0, `profiles` = 0). Vercel production
 serves `b6da6ad` (PR #155 merge); the PR #156 preview serves `a92b18d`.

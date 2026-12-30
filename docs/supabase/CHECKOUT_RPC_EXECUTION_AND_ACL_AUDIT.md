@@ -61,7 +61,7 @@ Customer UI
 
 ## 4. ③④ Role, ACL and body guard — the live catalogue
 
-Read-only observation of production (`gbxhmffsbsfhdrfuwurx`), 16-argument
+Read-only observation of production (`<project-ref>`), 16-argument
 signature:
 
 | function | owner | SECURITY DEFINER | `proconfig` | anon | authenticated | service_role | PUBLIC |

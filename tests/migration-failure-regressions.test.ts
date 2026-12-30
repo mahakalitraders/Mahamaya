@@ -17,7 +17,7 @@
  *   `storage.buckets` ownership to `supabase_storage_admin` (`NOINHERIT`) to
  *   prove PostgreSQL's exact ownership checks on `storage.buckets`. This does
  *   NOT claim equivalence with hosted Supabase's live role graph on
- *   `fhrmsrumsraprvutrpeo` (in particular, whether the live SQL runner inherits
+ *   `<project-ref>` (in particular, whether the live SQL runner inherits
  *   ownership of `storage.objects` must still be verified via read-only catalog
  *   inspection before production rollout).
  */
@@ -642,7 +642,7 @@ describe('0087_phase_2d1_compliance_security_and_evidence_storage.sql — 0085/0
       const suffix = randomUUID().slice(0, 8);
 
       // 1. Seed pre-existing live catalogue & marketplace rows BEFORE 0086/0087 run
-      //    (models fhrmsrumsraprvutrpeo's existing pre-0086 rows).
+      //    (models <project-ref>'s existing pre-0086 rows).
       const { rows: catRows } = await db.query<{ id: string }>(
         `insert into public.categories (name, is_active)
          values ($1, true)

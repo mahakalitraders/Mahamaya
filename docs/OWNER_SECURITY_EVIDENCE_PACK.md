@@ -1,6 +1,6 @@
 # Owner Security Evidence Pack — Maharani Traders
 
-**Project:** `fhrmsrumsraprvutrpeo` (official). **Legacy `gbxhmffsbsfhdrfuwurx`:** out of scope, never connect to it.
+**Project:** `<project-ref>` (official). **Legacy `<project-ref>`:** out of scope, never connect to it.
 **Date:** 2026-10-24 · **Branch:** `arena/b405a872-maharani-mart` @ `48eb1e2` + this review.
 **Status of everything below:** read-only, owner-run. Nothing in this pack was executed against production.
 
@@ -16,10 +16,10 @@
 | # | Item | Where it comes from | What it proves |
 | --- | --- | --- | --- |
 | E1 | Output of blocks 1–11 of `supabase/audits/migration_and_security_verification_readonly.sql` | Supabase → SQL Editor | Which migrations are really applied, whether banner/0077 columns exist, current grant posture, whether the retention engine is armed |
-| E2 | The **project ref** shown in the dashboard URL and Settings → API (ref only, not keys) | Supabase dashboard | The SQL ran against `fhrmsrumsraprvutrpeo`, not the legacy project |
+| E2 | The **project ref** shown in the dashboard URL and Settings → API (ref only, not keys) | Supabase dashboard | The SQL ran against `<project-ref>`, not the legacy project |
 | E3 | Vercel → Project → Settings → **Cron Jobs**: is a job for `/api/cron/cleanup` listed, and is it enabled? (screenshot or "yes/no + schedule") | Vercel dashboard | Whether the 120-day deletion job can run at all |
 | E4 | Vercel → Settings → Environment Variables: does `CRON_SECRET` exist **for Production**? (existence only — never the value) | Vercel dashboard | A cron with no secret gets 503 and deletes nothing |
-| E5 | Vercel → Settings → Environment Variables: `NEXT_PUBLIC_SUPABASE_URL` **host only** (e.g. `https://fhrmsrumsraprvutrpeo.supabase.co`) | Vercel dashboard | Which project the deployment talks to |
+| E5 | Vercel → Settings → Environment Variables: `NEXT_PUBLIC_SUPABASE_URL` **host only** (e.g. `https://<project-ref>.supabase.co`) | Vercel dashboard | Which project the deployment talks to |
 | E6 | Backup evidence: PITR enabled, or date of the last verified restore rehearsal | Supabase → Database → Backups | The precondition for *any* write |
 | E7 | Supabase → Authentication → Providers → Email: is **"Confirm email"** ON? | Supabase dashboard | Staff/salesman roles must not be grantable before e-mail confirmation |
 
@@ -31,8 +31,8 @@ E1 is generated entirely by the repo — no secrets, no customer data. Everythin
 
 **Before you run it**
 
-1. Open the dashboard and confirm the URL contains project ref `fhrmsrumsraprvutrpeo`.
-   If it says `gbxhmffsbsfhdrfuwurx`, **stop** — that is the legacy project.
+1. Open the dashboard and confirm the URL contains project ref `<project-ref>`.
+   If it says `<project-ref>`, **stop** — that is the legacy project.
 2. Use **SQL Editor**, not a third-party client, so the `supabase_migrations` schema is visible.
 3. Do not edit the script. Do not add `INSERT`/`UPDATE`/`DELETE`. Do not run it in a transaction you then commit with changes of your own.
 

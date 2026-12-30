@@ -392,7 +392,7 @@ same order is not affected and can be approved normally (tested).
 
 ## 14. Re-audit of 0094–0100
 
-Applied anywhere? Checked read-only on `fhrmsrumsraprvutrpeo`: last migration
+Applied anywhere? Checked read-only on `<project-ref>`: last migration
 is `0093`, none of the PR's functions exist, there are no preview branches.
 So 0094–0100 are applied nowhere known, and 0101 is a new forward migration.
 None of 0094–0100 was edited in this pass.
@@ -657,7 +657,7 @@ commit (see the PR description).
 **Preview / staging verification — not done.** No database has 0094–0102
 applied, so no flow was exercised through a deployed app. The preview was not
 opened in a browser. A reviewer needs a disposable Supabase project (not
-`fhrmsrumsraprvutrpeo`) with 0001–0102 applied.
+`<project-ref>`) with 0001–0102 applied.
 
 **Production launch readiness — no.** Still required:
 

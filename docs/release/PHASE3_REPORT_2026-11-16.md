@@ -2,7 +2,7 @@
 
 **Prepared:** 16 November 2026 · branch `arena/1c8f9eed-maharani-mart`
 **Code head verified by CI:** `364dd61` · **PR #134: open, not merged**
-**Live project `fhrmsrumsraprvutrpeo`: unchanged —** no migration applied, no account
+**Live project `<project-ref>`: unchanged —** no migration applied, no account
 created, no page published, nothing deployed or signed.
 
 How to read: **[verified]** = executed or read in this pass; **[procedure]** = written,

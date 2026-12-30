@@ -58,7 +58,7 @@ Operators concluded there was no work; real faults stayed invisible.
   needs to be increased."* There is no JS/Next workflow at all. CI is **BLOCKED
   by GitHub billing**, not by code; the local runs above are the only executable
   evidence.
-* Whether `0074`/`0077`/`0078`/`0079` are applied in `fhrmsrumsraprvutrpeo`.
+* Whether `0074`/`0077`/`0078`/`0079` are applied in `<project-ref>`.
 * Whether the 120-day retention cron runs (`0055` / `business_120` /
   `/api/cron/cleanup`). **No claim is made either way.**
 * Live RLS/Storage/PostgREST behaviour and multi-connection concurrency (PGlite
@@ -134,7 +134,7 @@ still pass unchanged.
 
 ## 8. Production verification still needed (owner action)
 
-1. `E1` — applied-migration list from `fhrmsrumsraprvutrpeo` (confirms
+1. `E1` — applied-migration list from `<project-ref>` (confirms
    `0074`/`0077`/`0078`/`0079` and the `0059` state).
 2. `E3`/`E4` — `cron.job` / `cron.job_run_details` for the cleanup job. Until
    then the 120-day deletion job's activation state is **UNVERIFIED**; the

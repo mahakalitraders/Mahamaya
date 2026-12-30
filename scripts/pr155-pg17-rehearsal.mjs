@@ -3,7 +3,7 @@
  * PR #155 — POSTGRESQL 17 MIGRATION REHEARSAL
  *
  * The repository's Vitest harness runs PGlite 0.2.x, which is built from the
- * PostgreSQL 16 lineage. Production (Supabase `fhrmsrumsraprvutrpeo`) is
+ * PostgreSQL 16 lineage. Production (Supabase `<project-ref>`) is
  * PostgreSQL 17.11. This script closes that gap: it replays the real migration
  * files on `pglite17` (PGlite 0.3.x = PostgreSQL 17), and asserts the
  * single-seller checkout invariants, the 0123–0130 surface, idempotency,

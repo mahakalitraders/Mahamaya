@@ -75,15 +75,7 @@ fun WelcomeScreen(
     ) {
       Column(
         modifier = Modifier
-          .background(
-            Brush.linearGradient(
-              colors = listOf(
-                MaharaniPalette.BrandMagenta,
-                MaharaniPalette.ActionPrimary,
-                MaharaniPalette.Violet800,
-              ),
-            ),
-          )
+          .background(com.maharanitraders.core.designsystem.theme.MartBrand.HeroBrush)
           .padding(24.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),
       ) {
@@ -214,6 +206,16 @@ fun WelcomeScreen(
       style = MaterialTheme.typography.labelSmall,
       color = MaterialTheme.colorScheme.onSurfaceVariant,
       modifier = Modifier.padding(bottom = MaharaniDimens.spaceLg),
+    )
+
+    Text(
+      text = "Maharani Creator",
+      style = MaterialTheme.typography.labelMedium,
+      color = MaterialTheme.colorScheme.onSurfaceVariant,
+      textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+      modifier = Modifier
+        .fillMaxWidth()
+        .padding(bottom = MaharaniDimens.spaceLg),
     )
   }
 }

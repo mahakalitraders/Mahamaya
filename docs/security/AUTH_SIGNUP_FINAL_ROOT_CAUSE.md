@@ -2,7 +2,7 @@
 
 **Status:** `ROOT CAUSE RESOLVED — the contradiction is explained and proved`
 **Date:** 2026-12-13 · **Base HEAD:** `9ba9c03`
-**Production project:** `gbxhmffsbsfhdrfuwurx`
+**Production project:** `<project-ref>`
 **Production changes: NONE.** 0132/0133 were **not** executed.
 **Test added:** `tests/p0d-signup-production-shape-db.test.ts` — **7/7 passing**.
 

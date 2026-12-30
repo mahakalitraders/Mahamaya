@@ -12,7 +12,7 @@ approval request that has to be answered before anything runs anywhere.
 | Applied in tests | yes — PGlite, full chain 0001→0114 | yes — PGlite, full chain 0001→0115 |
 | Size | ~500 lines, 7 sections | ~150 lines, 3 sections |
 
-Official project: **`fhrmsrumsraprvutrpeo`**. The legacy project is not in scope
+Official project: **`<project-ref>`**. The legacy project is not in scope
 and nothing here has been pointed at it.
 
 ---
@@ -200,7 +200,7 @@ policy and drops the columns, but refuses to drop data unless the operator sets
 
 > Please confirm **one** of:
 >
-> **(a)** Apply 0114 then 0115 to `fhrmsrumsraprvutrpeo` during a maintenance
+> **(a)** Apply 0114 then 0115 to `<project-ref>` during a maintenance
 > window, with a backup taken first. After 0114 the studio's ten slots go live;
 > after 0115 staff lose raw-client banner writes and per-shop targeting and
 > surface artwork become available.

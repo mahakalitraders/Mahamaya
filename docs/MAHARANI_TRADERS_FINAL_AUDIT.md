@@ -5,7 +5,7 @@ Date: 2026-11-14. This file is the short index. The detail is in
 `08_SECURITY_RELIABILITY_REPAIR.md`, sections 18–25.
 
 Nothing in PR #126 has been merged, deployed, or applied to the live database.
-The live project (`fhrmsrumsraprvutrpeo`) is at migration `0093`.
+The live project (`<project-ref>`) is at migration `0093`.
 
 ## Verdict
 

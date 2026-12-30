@@ -2,7 +2,7 @@
 
 **Status:** `RECONCILIATION PROPOSED — record preserved untouched`
 **Date:** 2026-12-13 · **Base HEAD:** `9ba9c03`
-**Production project:** `gbxhmffsbsfhdrfuwurx`
+**Production project:** `<project-ref>`
 **Production changes: NONE.** Nothing was deleted, deactivated, renamed,
 transferred or merged.
 

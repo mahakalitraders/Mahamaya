@@ -76,18 +76,10 @@ object MahaBazarGradients {
    * The difference is invisible at a glance and is the whole difference between
    * passing AA and failing it.
    */
-  val hero: Brush = Brush.linearGradient(
-    listOf(
-      MaharaniPalette.Magenta600,
-      MaharaniPalette.Violet600,
-      MaharaniPalette.Violet800,
-    ),
-  )
+  val hero: Brush = com.maharanitraders.core.designsystem.theme.MartBrand.HeroBrush
 
   /** Selected navigation pill: the same ramp, foreshortened so it stays legible behind a glyph. */
-  val navSelected: Brush = Brush.linearGradient(
-    listOf(MaharaniPalette.BrandMagenta, MaharaniPalette.Violet600),
-  )
+  val navSelected: Brush = com.maharanitraders.core.designsystem.theme.MartBrand.NavBrush
 
   /** Quiet gold ribbon for coins and other earned-value chips. */
   val gold: Brush = Brush.horizontalGradient(

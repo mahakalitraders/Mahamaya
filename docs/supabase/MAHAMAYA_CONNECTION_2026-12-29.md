@@ -9,7 +9,7 @@ reservations) were applied, in filename order, to the Supabase project
 
 | | |
 |---|---|
-| Project ref | `gfeayuzqtihvngvgrvyn` (`https://gfeayuzqtihvngvgrvyn.supabase.co`) |
+| Project ref | `<project-ref>` (`https://<project-ref>.supabase.co`) |
 | Region / Postgres | `ap-south-1` / PG 17 |
 | Source commit | `6be9b290e3b1ebb4af9416fff9bf03f0e564b36c` (main) |
 | Applied on | 2026-12-29 |
@@ -60,7 +60,7 @@ The app is env-driven only — no project ref is hardcoded in `app/`, `lib/`
 or `middleware.ts`. These variables are set on the Vercel `mahamaya`
 project (production + preview + development):
 
-- `NEXT_PUBLIC_SUPABASE_URL` → `https://gfeayuzqtihvngvgrvyn.supabase.co`
+- `NEXT_PUBLIC_SUPABASE_URL` → `https://<project-ref>.supabase.co`
 - `NEXT_PUBLIC_SUPABASE_ANON_KEY` → legacy anon JWT (values are **not**
   recorded in this repo; see Vercel env / Supabase API keys)
 - `SUPABASE_SERVICE_ROLE_KEY` → legacy service-role JWT (server-only)

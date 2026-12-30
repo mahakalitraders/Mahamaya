@@ -2,7 +2,7 @@
 -- 0079 — API-role EXECUTE hardening, part 2 (inventory + AI helpers)
 --
 -- REVIEW ONLY. This file is NOT applied to any project. Applying it to
--- `fhrmsrumsraprvutrpeo` is an owner decision and needs the read-only evidence
+-- `<project-ref>` is an owner decision and needs the read-only evidence
 -- in docs/FINAL_SQL_AND_PAGE_AUDIT.md §3 first.
 --
 -- Companion to 0078 (which withdrew the API grants on fefo_plan_for_product,

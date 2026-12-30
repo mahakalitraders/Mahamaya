@@ -3,7 +3,7 @@
 **These files are NOT migrations.** `supabase db push` will never run them, and no
 automated process reads this directory. Each one is a reviewed, owner-approved
 action that a human runs deliberately, one stage at a time, against
-`fhrmsrumsraprvutrpeo`.
+`<project-ref>`.
 
 | Stage | File | What it publishes | Approval needed before running |
 | --- | --- | --- | --- |

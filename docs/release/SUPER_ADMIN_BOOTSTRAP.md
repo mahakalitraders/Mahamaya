@@ -3,7 +3,7 @@
 **Status: procedure authored, tested and NOT executed.** Migration
 `0106_first_super_admin_bootstrap.sql` is written and covered by
 `tests/super-admin-bootstrap-db.test.ts` (10 tests, PostgreSQL 16). It has not been
-applied to `fhrmsrumsraprvutrpeo`, and no account, profile or allowlist row has been
+applied to `<project-ref>`, and no account, profile or allowlist row has been
 created anywhere.
 
 ---

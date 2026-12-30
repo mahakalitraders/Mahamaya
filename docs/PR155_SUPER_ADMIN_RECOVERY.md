@@ -59,7 +59,7 @@ documented bootstrap, or not at all.
 | Item | Value | How it was obtained |
 | --- | --- | --- |
 | Backend provider | Supabase only | repository configuration; no other provider is referenced |
-| Projects visible to this workspace | 2 — `Maharani-mart` (`fhrmsrumsraprvutrpeo`, PG **17.11.0.003**, `ap-south-1`, `ACTIVE_HEALTHY`, created 2026-08-05) and `maharanimaa` (`gbxhmffsbsfhdrfuwurx`, PG 17.6.1.155) | `list_projects` (read-only) |
+| Projects visible to this workspace | 2 — `Maharani-mart` (`<project-ref>`, PG **17.11.0.003**, `ap-south-1`, `ACTIVE_HEALTHY`, created 2026-08-05) and `maharanimaa` (`<project-ref>`, PG 17.6.1.155) | `list_projects` (read-only) |
 | Plan | **Project plan not readable here** — the management API surface available in this workspace does not expose plan/subscription; the owner states **Free**. Supabase's published policy for Free is used below. | `get_project`, `list_projects` (read-only) |
 | Compute add-ons / spend cap | Not applicable on Free (no add-ons without a paid plan). The project has no add-ons configured as far as this environment can see. | not observable |
 | Daily backup retention | **None on Free.** Supabase documents daily backups as a Pro/Team/Enterprise feature (7 / 14 / up to 30 days). | [Supabase *Database Backups*](https://supabase.com/docs/guides/platform/backups) |

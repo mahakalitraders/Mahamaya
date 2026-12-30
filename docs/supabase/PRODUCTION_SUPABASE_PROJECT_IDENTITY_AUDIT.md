@@ -15,8 +15,8 @@ Two Supabase project refs appear in the project's history and documentation:
 
 | ref | Supabase project name | in the repo's docs |
 |---|---|---|
-| `gbxhmffsbsfhdrfuwurx` | `maharanimaa` | PR #157 docs (correct) |
-| `fhrmsrumsraprvutrpeo` | `Maharani-mart` | three older docs (stale) |
+| `<project-ref>` | `maharanimaa` | PR #157 docs (correct) |
+| `<project-ref>` | `Maharani-mart` | three older docs (stale) |
 
 Which one does **production** Vercel actually use, which one holds the business
 data, and do they match?
@@ -54,7 +54,7 @@ out of Vercel without exposing a secret.
 
 ### 2.2 The decisive test — which project holds the business data
 
-| fact | `gbxhmffsbsfhdrfuwurx` (`maharanimaa`) | `fhrmsrumsraprvutrpeo` (`Maharani-mart`) |
+| fact | `<project-ref>` (`maharanimaa`) | `<project-ref>` (`Maharani-mart`) |
 |---|---|---|
 | PostgreSQL engine | **17.6.1.155** | 17.11.0.003 |
 | schema: `public` tables | 114 | 138 |
@@ -66,11 +66,11 @@ out of Vercel without exposing a secret.
 | **super_admins** | **1** | **0** |
 | seller_offers | 0 | 0 |
 
-`fhrmsrumsraprvutrpeo` is a **fully-migrated but completely empty shell**: it has
+`<project-ref>` is a **fully-migrated but completely empty shell**: it has
 the largest schema (301 functions — the full multi-seller chain through 0127/0130)
 and *zero* business rows of any kind. It is the abandoned deployment.
 
-`gbxhmffsbsfhdrfuwurx` is the **live store**: 16 accounts, 5 real orders, 103
+`<project-ref>` is the **live store**: 16 accounts, 5 real orders, 103
 products, one Super Admin.
 
 ### 2.3 Corroboration from the production deployment
@@ -78,19 +78,19 @@ products, one Super Admin.
 The Vercel project's latest production deployment is built from
 `githubCommitSha: 6e79a391…` on branch `arena/57cd7a11-maharani-mart` — i.e. the
 very commit whose documentation, migrations and audit describe
-`gbxhmffsbsfhdrfuwurx` as the target. The project is `gitForkProtection: true`,
+`<project-ref>` as the target. The project is `gitForkProtection: true`,
 `productionBranch: main`, private.
 
 ### 2.4 A third, independent signal — the CI "Supabase Preview" check
 
 The PR's status checks include **"Supabase Preview — skipping"**, whose URL is
-`https://supabase.com/dashboard/project/fhrmsrumsraprvutrpeo/branches`.
+`https://supabase.com/dashboard/project/<project-ref>/branches`.
 
 That is the Supabase↔GitHub integration wired to **branch previews** of the
-abandoned project `fhrmsrumsraprvutrpeo` — *not* production. It corroborates
+abandoned project `<project-ref>` — *not* production. It corroborates
 §2.2 from the opposite direction: the project that the DevOps integration
 touches for branch previews is the empty one, while the live storefront's data
-lives in `gbxhmffsbsfhdrfuwurx`.
+lives in `<project-ref>`.
 
 This is consistent with the abandoned project being the one that was wired to
 the tooling and then superseded, and with production having been built
@@ -100,7 +100,7 @@ out-of-band (which is also why it has no migration ledger — §2.5).
 
 A Vercel project resolves `SUPABASE_URL` to exactly one Supabase project. The
 production database *is* whichever project serves the 16 accounts and 5 orders.
-Only `gbxhmffsbsfhdrfuwurx` holds them. A live storefront cannot be running
+Only `<project-ref>` holds them. A live storefront cannot be running
 against an empty database and simultaneously have produced those rows.
 
 ### 2.6 The migration ledger lives on the *abandoned* project, not on production
@@ -108,7 +108,7 @@ against an empty database and simultaneously have produced those rows.
 This is the single most consequential detail for Task C, and it was not visible
 in PR #157:
 
-| | `gbxhmffsbsfhdrfuwurx` (production) | `fhrmsrumsraprvutrpeo` (abandoned) |
+| | `<project-ref>` (production) | `<project-ref>` (abandoned) |
 |---|---|---|
 | `supabase_migrations.schema_migrations` | **does not exist** | **exists, 118 rows** |
 | last recorded version | — | `20261205083119` = `0122_gaya_delivery_pins` |
@@ -126,25 +126,25 @@ So:
    "wrong about the ref" so much as *about the wrong project for the goal*: they
    were accurately describing the abandoned project, which has a ledger and is
    empty of data. They cannot be used as a statement about production.
-3. The ledger's stop at `0122` is also why `fhrmsrumsraprvutrpeo` has 301
+3. The ledger's stop at `0122` is also why `<project-ref>` has 301
    functions: it was pushed through the full chain *after* 0122 by a different
    route, then never used. Its schema is therefore **not** a reliable oracle for
    production either.
 
 **Corrected conclusion for the historical docs:** they must not be rewritten (a
 dated record stays dated), but each now carries a header note stating that it
-describes `fhrmsrumsraprvutrpeo`, which is the abandoned project, and that
-production is `gbxhmffsbsfhdrfuwurx` with no ledger. See §5.
+describes `<project-ref>`, which is the abandoned project, and that
+production is `<project-ref>` with no ledger. See §5.
 
 ---
 
 ## 3. Conclusion
 
-> **Production Vercel (`maharanitraders`) is bound to `gbxhmffsbsfhdrfuwurx`
+> **Production Vercel (`maharanitraders`) is bound to `<project-ref>`
 > (`maharanimaa`), which is the project that holds all business data.
-> `fhrmsrumsraprvutrpeo` (`Maharani-mart`) is an empty, abandoned shell.
+> `<project-ref>` (`Maharani-mart`) is an empty, abandoned shell.
 > The two refs therefore DO NOT both serve production — only one does, and it is
-> `gbxhmffsbsfhdrfuwurx`.**
+> `<project-ref>`.**
 
 **The Task D stop condition ("if the refs differ → STOP") is satisfied and closed.**
 The refs differ as *identifiers*, but there is no ambiguity about which one is
@@ -167,7 +167,7 @@ service-role-adjacent value is exactly what the standing constraints forbid.
 
 ## 4. What this changes
 
-1. **The three stale docs** that cite `fhrmsrumsraprvutrpeo` are wrong and must be
+1. **The three stale docs** that cite `<project-ref>` are wrong and must be
    corrected in the same PR. They are:
    - `docs/supabase/…` (see §5 for the corrected list).
 
@@ -193,12 +193,12 @@ The three affected files are **dated historical records**, not living documents:
 - `docs/supabase/SUPABASE_REMOTE_MIGRATION_STATUS.md`
 
 Rewriting the ref inside them would falsify a dated observation ("on 12-11 the
-project list identified Maharani-mart as `fhrmsrumsraprvutrpeo`" was *true*).
+project list identified Maharani-mart as `<project-ref>`" was *true*).
 Instead each receives a bounded **header correction note** that:
 
-1. states it describes `fhrmsrumsraprvutrpeo`, which this audit has now
+1. states it describes `<project-ref>`, which this audit has now
    identified as the abandoned, empty project;
-2. states production is `gbxhmffsbsfhdrfuwurx` and has **no migration ledger**;
+2. states production is `<project-ref>` and has **no migration ledger**;
 3. cites this audit as the source.
 
 That keeps the audit trail honest *and* stops a future reader from acting on a
@@ -210,8 +210,8 @@ stale ref. No historical line is edited.
 
 | question | answer |
 |---|---|
-| Which ref does production Vercel use? | `gbxhmffsbsfhdrfuwurx` (`maharanimaa`) |
-| Which ref holds the data? | `gbxhmffsbsfhdrfuwurx` (`maharanimaa`) |
+| Which ref does production Vercel use? | `<project-ref>` (`maharanimaa`) |
+| Which ref holds the data? | `<project-ref>` (`maharanimaa`) |
 | Do they match? | **Yes** — same project |
 | Is the other ref production? | **No** — empty shell, abandoned |
 | Stop condition triggered? | **No** |

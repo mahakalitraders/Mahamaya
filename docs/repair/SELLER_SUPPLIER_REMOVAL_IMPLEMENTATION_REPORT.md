@@ -330,9 +330,9 @@ with the modules they covered. Four new suites were added:
 
 ## 10. What was NOT done
 
-* No production SQL, no `supabase db push`, no migration applied to `fhrmsrumsraprvutrpeo`.
+* No production SQL, no `supabase db push`, no migration applied to `<project-ref>`.
 * No production Auth / SMTP / env / Storage policy change.
 * No manual production deploy; no Cloudflare or hosting change.
 * No APK/AAB build.
 * The PR is **not merged**.
-* No production data deleted; the legacy project `gbxhmffsbsfhdrfuwurx` was never accessed.
+* No production data deleted; the legacy project `<project-ref>` was never accessed.

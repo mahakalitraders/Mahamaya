@@ -12,14 +12,14 @@
 | | **Production** | **Shell** |
 |---|---|---|
 | Supabase name | `maharanimaa` | `Maharani-mart` |
-| Project ref | **`gbxhmffsbsfhdrfuwurx`** | `fhrmsrumsraprvutrpeo` |
+| Project ref | **`<project-ref>`** | `<project-ref>` |
 | Region | ap-south-1 | ap-south-1 |
 | PostgreSQL | **17.6.1** | 17.11.0 |
 | `public.products` | **103** | **0** |
 | `public.orders` | **5** | **0** |
 | `public.profiles` | **16** | **0** |
 
-**Conclusion: `gbxhmffsbsfhdrfuwurx` is production. `fhrmsrumsraprvutrpeo` is an empty shell.**
+**Conclusion: `<project-ref>` is production. `<project-ref>` is an empty shell.**
 
 The shell is not a staging copy and not a backup. It is **completely empty** (0/0/0). It is used only by the `Supabase Preview` CI check.
 
@@ -30,13 +30,13 @@ The shell is not a staging copy and not a backup. It is **completely empty** (0/
 `gh pr checks 157` reports:
 
 ```
-Supabase Preview    skipping    0    https://supabase.com/dashboard/project/fhrmsrumsraprvutrpeo/branches
+Supabase Preview    skipping    0    https://supabase.com/dashboard/project/<project-ref>/branches
 ```
 
 Two independent reasons this check cannot validate anything:
 
 1. It is **skipped**, so it does not run.
-2. Even if it ran, it targets `fhrmsrumsraprvutrpeo` — a project with **zero rows and no production schema**. A green result there would say nothing about production.
+2. Even if it ran, it targets `<project-ref>` — a project with **zero rows and no production schema**. A green result there would say nothing about production.
 
 **Do not treat `Supabase Preview: skipping` as a risk signal in either direction.** It is inert. The real schema assurance comes from the `tests/*-db.test.ts` suites, which run against a local PGlite instance replaying the migrations.
 

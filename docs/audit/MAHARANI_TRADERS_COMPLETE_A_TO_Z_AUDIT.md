@@ -3,7 +3,7 @@
 **Audit Date:** 2026-11-16 (UTC)  
 **Repository:** `mahakali108/Maharani-mart`  
 **Branch Inspected:** `main` at commit `ecf1731c6a91c34e6dd956e3f3526bf4503f08aa` (via `arena/8b4db142-maharani-mart`)  
-**Official Supabase Project:** `Maharani-mart` (`fhrmsrumsraprvutrpeo`)  
+**Official Supabase Project:** `Maharani-mart` (`<project-ref>`)  
 **Production Website:** `https://maharanitraders.vercel.app`  
 **Audit Mode:** STRICT READ-ONLY (no files edited, no migrations applied, no data modified)
 
@@ -15,7 +15,7 @@ Maharani Traders (`Ajay General`) has an extensive, well-architected codebase (N
 
 Key reasons:
 1. **Web CI is currently FAILING on `main`** (`Unit and integration tests` failed on run `43837455809` after PR #134 merged).
-2. **Live Supabase database (`fhrmsrumsraprvutrpeo`) is behind `main`**: Migrations `0104`, `0105`, and `0106` are present in `supabase/migrations/` but **NOT applied** to live Supabase (which stops at `0103_security_advisor_remediation`).
+2. **Live Supabase database (`<project-ref>`) is behind `main`**: Migrations `0104`, `0105`, and `0106` are present in `supabase/migrations/` but **NOT applied** to live Supabase (which stops at `0103_security_advisor_remediation`).
 3. **Zero live data / uninitialized production**: `profiles` = 0 rows, `products` = 0 rows, `orders` = 0 rows. No Super Admin, Retailer, or Seller account exists in live Supabase.
 4. **Critical Auth misconfiguration in live Supabase**: `site_url` is still `http://localhost:3000`, `uri_allow_list` is empty `""`, `smtp_host` is `null` (default Supabase mailer limited to 2 emails/hour), `external_phone_enabled` is `false`, `security_captcha_enabled` is `false`, and `password_min_length` is `6`.
 5. **Legal & Compliance incomplete**: Only `seller-agreement` v1.0 is published in `legal_document_current_versions`. Privacy Policy, Terms & Conditions, Refund/Cancellation Policy, Shipping Policy, and GSTIN/Grievance Officer details are not yet published/verified by owner/CA/advocate.
@@ -68,7 +68,7 @@ Key reasons:
 
 ---
 
-## 5. Supabase Status (`fhrmsrumsraprvutrpeo`)
+## 5. Supabase Status (`<project-ref>`)
 
 - **Service Health:** All services (`auth`, `db`, `db_postgres_user`, `pooler`, `realtime`, `rest`, `storage`, `pg_bouncer`) report `ACTIVE_HEALTHY`.
 - **PostgreSQL Version:** `PostgreSQL 17.11 on x86_64-pc-linux-gnu`.
@@ -184,7 +184,7 @@ Key reasons:
 ## 16–20. Blockers, Owner Actions & Next Plan
 
 ### Production Blockers
-1. **Pending SQL Migrations (`0104`, `0105`, `0106`)** not applied to live Supabase `fhrmsrumsraprvutrpeo`.
+1. **Pending SQL Migrations (`0104`, `0105`, `0106`)** not applied to live Supabase `<project-ref>`.
 2. **Web CI failing** on `main` (`Unit and integration tests`).
 3. **Supabase Auth `site_url`** is `http://localhost:3000` and no custom SMTP is configured.
 4. **Zero live data** (no Super Admin user, no products, no delivery areas seeded).
@@ -199,7 +199,7 @@ Key reasons:
 
 ### Prioritized Next Development Plan
 1. Fix failing `Unit and integration tests` in `Web CI` on `main`.
-2. Apply migrations `0104`, `0105`, `0106` to `fhrmsrumsraprvutrpeo`.
+2. Apply migrations `0104`, `0105`, `0106` to `<project-ref>`.
 3. Update Supabase Auth (`site_url`, `uri_allow_list`, custom SMTP, password policy).
 4. Bootstrap Super Admin, seed initial Cosmetics/FMCG catalog & Gaya/Bihar delivery PINs.
 5. Publish legal documents via `/admin/content` & `/admin/compliance`.

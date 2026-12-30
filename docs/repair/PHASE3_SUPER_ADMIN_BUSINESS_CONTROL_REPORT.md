@@ -2,8 +2,8 @@
 
 **Repository:** `mahakali108/Maharani-mart`  
 **Branch:** `arena/db779fee-maharani-mart` (branched from `main` at `a99e8f65df5fe69fbe71384994c6da3cb4f2d786`)  
-**Official Production Supabase Project (Read-Only Verified):** `Maharani-mart` (`fhrmsrumsraprvutrpeo`, region `ap-south-1`, `ACTIVE_HEALTHY`)  
-**Legacy Supabase Project (Untouched & Excluded):** `maharanimaa` (`gbxhmffsbsfhdrfuwurx`)  
+**Official Production Supabase Project (Read-Only Verified):** `Maharani-mart` (`<project-ref>`, region `ap-south-1`, `ACTIVE_HEALTHY`)  
+**Legacy Supabase Project (Untouched & Excluded):** `maharanimaa` (`<project-ref>`)  
 **Live Website / PWA Target:** `https://maharanitraders.vercel.app` (Vercel project `maharanitraders`)  
 **Date:** 2026-11-16  
 **Status:** Local implementation & full verification complete; **NOT deployed to production**, **NOT merged to `main`**, **NO production SQL/migrations executed** (awaiting explicit owner approval).
@@ -22,7 +22,7 @@ Before writing any Phase 3 code, Phase 2 and the current `main` baseline (`a99e8
 2. **Phase 2 Deliverables Checked:**
    - `docs/repair/PHASE2_SUPER_ADMIN_CONTENT_REPORT.md` and `docs/repair/SUPER_ADMIN_FIRST_BOOTSTRAP_GUIDE.md` are present and complete.
    - Actual Phase 2 code (`/admin/content`, `lib/admin/site-content-actions.ts`, `supabase/migrations/0104`–`0108`, `tests/publishing-integrity-0108-db.test.ts`, `tests/super-admin-bootstrap-db.test.ts`) passed 100% locally.
-   - **Production Rollout Status of Phase 2 (Read-Only Check):** Official Supabase project `fhrmsrumsraprvutrpeo` currently has migrations applied through `0102` + `20261115155706` (`0103`). Migrations `0104`–`0108` are **not yet applied in production** (correctly awaiting owner approval).
+   - **Production Rollout Status of Phase 2 (Read-Only Check):** Official Supabase project `<project-ref>` currently has migrations applied through `0102` + `20261115155706` (`0103`). Migrations `0104`–`0108` are **not yet applied in production** (correctly awaiting owner approval).
    - **GitHub Checks on `a99e8f6`:** `Web checks` = SUCCESS, `Probe the live production deployment` = SUCCESS, `Vercel` = SUCCESS. `Supabase Preview` = FAILURE (pre-existing `0103` migration timestamp mismatch in Supabase Preview branch — documented honestly, not caused by Phase 3).
    - **Vercel Connector Check:** Connector token is scoped `"limited": true` (`mahakali1`), returning `Access denied` on project inspection APIs; production deployment status was verified via GitHub commit status (`Vercel: success`) and live health probe (`Probe the live production deployment: success`).
 3. **Baseline Local Gates (`a99e8f6`):**

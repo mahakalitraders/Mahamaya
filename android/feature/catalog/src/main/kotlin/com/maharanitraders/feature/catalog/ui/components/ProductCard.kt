@@ -308,6 +308,10 @@ fun ProductCard(
             Button(
               onClick = orderAction,
               enabled = !addPending,
+              colors = androidx.compose.material3.ButtonDefaults.buttonColors(
+                containerColor = com.maharanitraders.core.designsystem.theme.MartBrand.Orange600,
+                contentColor = androidx.compose.ui.graphics.Color.White,
+              ),
               modifier = Modifier
                 .fillMaxWidth()
                 .heightIn(min = MaharaniDimens.touchTarget)

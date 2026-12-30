@@ -2,7 +2,7 @@
 
 **Status:** `READ-ONLY AUDIT COMPLETE — 16 ACTIVE ITEMS REQUIRE RESTRICTION`
 **Date:** 2026-12-13 · **Branch:** `arena/57cd7a11-maharani-mart` · **Base HEAD:** `9ba9c03`
-**Production project:** `maharanimaa` / `gbxhmffsbsfhdrfuwurx`
+**Production project:** `maharanimaa` / `<project-ref>`
 **Production changes: NONE.** No product was deactivated, edited or deleted.
 
 ---

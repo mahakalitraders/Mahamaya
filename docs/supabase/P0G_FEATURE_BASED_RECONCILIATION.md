@@ -2,7 +2,7 @@
 
 **Status:** `FINAL — measured object-by-object against production`
 **Date:** 2026-12-13 · **Base HEAD:** `9ba9c03`
-**Production project:** `gbxhmffsbsfhdrfuwurx` · **No migration ledger**
+**Production project:** `<project-ref>` · **No migration ledger**
 **Production changes: NONE. `supabase db push` is forbidden and was not used.**
 
 ---
@@ -10,7 +10,7 @@
 ## 0. The method, and why it is the only valid one
 
 Production has **no `supabase_migrations.schema_migrations` table** (measured). Its
-ledger belongs to the abandoned project `fhrmsrumsraprvutrpeo`, which stops at
+ledger belongs to the abandoned project `<project-ref>`, which stops at
 `0122` and describes *that* database, not this one.
 
 ⇒ Reconciliation **cannot** be derived from history. Every row below is a

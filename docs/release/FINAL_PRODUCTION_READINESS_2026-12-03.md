@@ -262,7 +262,7 @@ migrated.
 - CA review: HSN/GST rates, §52 TCS, §194-O TDS, platform GST registration.
 - Legal review of the operator structure and policy set.
 - Shivani Kumari's consent and appointment documents.
-- Production database access: project `fhrmsrumsraprvutrpeo` returns 403 and is not in the
+- Production database access: project `<project-ref>` returns 403 and is not in the
   connected organisation — **production verification is not claimed**.
 
 `docs/release/ORDERING_READINESS_RECORD_2026-12-03.md` holds the full per-category

@@ -6,7 +6,7 @@
 **Review companion:** `docs/PR134_FINAL_REVIEW_2026-11-15.md` (pull request #134).
 
 > Nothing in this document has been executed against a remote project. The live
-> project `fhrmsrumsraprvutrpeo` was inspected read-only on 16 November 2026 and
+> project `<project-ref>` was inspected read-only on 16 November 2026 and
 > does not contain any object this migration creates.
 
 ---
@@ -213,7 +213,7 @@ document.
 
 | Decision | Tick | Name | Date |
 |---|---|---|---|
-| Apply 0104 to the live project `fhrmsrumsraprvutrpeo` | ☐ approve ☐ reject | | |
+| Apply 0104 to the live project `<project-ref>` | ☐ approve ☐ reject | | |
 | Accept the delete-guard change (§3) | ☐ approve ☐ reject | | |
 | Accept the consequence in §6 (SQL publication until a Super Admin exists) | ☐ approve ☐ reject | | |
 

@@ -89,7 +89,7 @@ Writing real PostgreSQL 16 (PGlite) adversarial tests plus the independent PR #1
 
 ## 4. Function-by-Function Security Disposition (Externally Executable Functions)
 
-| Function | Live `fhrmsrumsraprvutrpeo` State | Risk | Action in PR #137 |
+| Function | Live `<project-ref>` State | Risk | Action in PR #137 |
 |---|---|---|---|
 | `can_current_staff_read_profile(uuid)` | `anon`/`auth`/`PUBLIC` `EXECUTE`, no caller role check | **HIGH** — anonymous/non-staff staff-UUID enumeration | **FIXED in `0109`** (`is_staff_or_above()` guard + `pg_catalog, public, pg_temp`; restored in `0109.down.sql`) |
 | `submit_supplier_application(text x 11)` | `anon`/`auth` `EXECUTE` (no `PUBLIC`), app-only rate limit | **HIGH** — direct PostgREST spam bypass | **FIXED in `0109`** (durable DB-level SHA-256 rate limiter via `0060`; exact signature preserved; restored in `0109.down.sql`) |
@@ -103,8 +103,8 @@ Writing real PostgreSQL 16 (PGlite) adversarial tests plus the independent PR #1
 
 ## 5. Open Pre-Existing Items (Documented Honestly, Owner Action Required)
 
-1. **`MIGRATIONS_FAILED` on `main` (`a99e8f6`):** Proven from GitHub check-run `#133450841369` (`Remote migration versions not found in local migrations directory.`): live `fhrmsrumsraprvutrpeo` recorded `0103_security_advisor_remediation` as version `20261115155706` instead of `0103`. Requires owner-coordinated migration history reconciliation before applying `0104`–`0109` (runbook in `docs/repair/MIGRATION_AND_RELEASE_READINESS_AUDIT.md`).
-2. **Unapplied Production Migrations (`0104`–`0109`) & Live `products.cost_price` Exposure:** Live `fhrmsrumsraprvutrpeo` remains cleanly at `0103` (`products.cost_price` is selectable by `authenticated`, 0 live products/users). Applying `0104`–`0109` after owner approval closes `cost_price` (`0107`) and applies Phase 3 + Section 6 security hardening (`0109`).
+1. **`MIGRATIONS_FAILED` on `main` (`a99e8f6`):** Proven from GitHub check-run `#133450841369` (`Remote migration versions not found in local migrations directory.`): live `<project-ref>` recorded `0103_security_advisor_remediation` as version `20261115155706` instead of `0103`. Requires owner-coordinated migration history reconciliation before applying `0104`–`0109` (runbook in `docs/repair/MIGRATION_AND_RELEASE_READINESS_AUDIT.md`).
+2. **Unapplied Production Migrations (`0104`–`0109`) & Live `products.cost_price` Exposure:** Live `<project-ref>` remains cleanly at `0103` (`products.cost_price` is selectable by `authenticated`, 0 live products/users). Applying `0104`–`0109` after owner approval closes `cost_price` (`0107`) and applies Phase 3 + Section 6 security hardening (`0109`).
 3. **`pg_net` Extension in `public` Schema:** Live Supabase Security Advisor warning (`extension_in_public`). Non-relocatable extension; requires scheduled maintenance recreate into `extensions` schema if owner wishes to clear advisory.
 4. **Live `data_retention_rules` 120-Day Deletion of Commercial Records (`business_120`):** Live production has 6 `business_120` rules enabled (`orders`, `payment_collections`, `retailer_wallet_ledger`, `return_requests`, `stock_movements`, `order_stock_allocations`). Under Indian CGST Act Section 36 (72-month retention), owner must disable or archive before live commercial GST invoicing.
 5. **Vercel Connector Scope (`limited: true`):** Direct Vercel project API/env/plan reads were denied by token scope; preview deployment status was verified via GitHub Deployments/Commit Statuses API, and Vercel plan commercial-use compliance must be verified by the owner directly.

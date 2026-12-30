@@ -2,15 +2,15 @@
 
 **Date:** 2026-11-17
 **Migration under investigation:** `supabase/migrations/0109_phase3_business_control.sql`
-**Official project (read-only audited):** `fhrmsrumsraprvutrpeo` (`Maharani-mart`, PostgreSQL **17.11**)
-**Legacy project:** `gbxhmffsbsfhdrfuwurx` (`maharanimaa`) — NOT modified, NOT targeted.
+**Official project (read-only audited):** `<project-ref>` (`Maharani-mart`, PostgreSQL **17.11**)
+**Legacy project:** `<project-ref>` (`maharanimaa`) — NOT modified, NOT targeted.
 **Production writes performed:** **NONE.** Every statement executed against the official
 project during this investigation was a `SELECT`. No DDL, no DML, no `GRANT`/`REVOKE`,
 no `supabase migration repair`, no `db push`, no deployment, no merge.
 
 > ## ⚠ PRODUCTION MIGRATIONS 0104–0109 HAVE **NOT** BEEN APPLIED
 >
-> The official project `fhrmsrumsraprvutrpeo` is still at the **`0001`–`0103` baseline**.
+> The official project `<project-ref>` is still at the **`0001`–`0103` baseline**.
 > Its ledger holds 100 entries: `0001`–`0102` plus `0103` recorded as `20261115155706`.
 > **`0104`, `0105`, `0106`, `0107`, `0108` and `0109` are absent** — verified read-only in
 > block 3 of the diagnostic (99 `APPLIED` + 1 CLI-recorded `0103` + **6 `ABSENT`
@@ -74,7 +74,7 @@ historical gaps `0061`, `0075`, `0076`) followed by exactly one CLI-style row:
 
 ### 3.2 The 19 guard objects — all present today
 
-| Required object | Kind | Created by | Status in `fhrmsrumsraprvutrpeo` |
+| Required object | Kind | Created by | Status in `<project-ref>` |
 |---|---|---|---|
 | `public.products` | table | `0001_init` | PRESENT (oid 34010) |
 | `public.banners` | table | `0001_init` | PRESENT (oid 34057) |
@@ -132,7 +132,7 @@ baseline (proved on real PostgreSQL 17.11, §6 T0). Two explanations remain, and
 diagnostic script in §8 decides between them in one read-only run:
 
 1. **The SQL was executed against a different database.** The legacy project
-   `gbxhmffsbsfhdrfuwurx` is a genuine match for this guard: **11 of the 12 relations
+   `<project-ref>` is a genuine match for this guard: **11 of the 12 relations
    exist and `supplier_application_rate_limits` (0060) is missing**, and
    `consume_supplier_application_rate_limit` is likewise absent. Replaying the merged
    guard on a 0001–0059 schema reproduces `42P01`, `line 15 at RAISE`, with this exact
@@ -283,7 +283,7 @@ row and the projection never runs. Native 17.11 verification of the finished scr
 2. **`supabase/audits/0109_dependency_diagnostic_readonly.sql`** *(new)* — the read-only
    diagnostic in §8. Ten `SELECT`/`WITH`-only blocks. Validation, stated exactly:
    * AST check: 10 top-level statements, **0 non-`SELECT`**.
-   * **All 10 blocks were executed against `fhrmsrumsraprvutrpeo` (PostgreSQL 17.11,
+   * **All 10 blocks were executed against `<project-ref>` (PostgreSQL 17.11,
      `ledger_entries = 100`).** Provenance, per block, so the claim is auditable:
      | Block | Executed against production as | Result on production |
      |---|---|---|
@@ -343,10 +343,10 @@ weakening, no security relaxation, no `CASCADE`, no destructive statement.
 
 Run **block 10** of `supabase/audits/0109_dependency_diagnostic_readonly.sql`:
 
-* confirm the dashboard header says **`fhrmsrumsraprvutrpeo`**;
+* confirm the dashboard header says **`<project-ref>`**;
 * confirm `server_version` = `17.11` and `ledger_entries` = `100`.
 
-If `current_database()` / the project header is not `fhrmsrumsraprvutrpeo`, you were in
+If `current_database()` / the project header is not `<project-ref>`, you were in
 the legacy project `gbxhmffsbsfhdrwurx`-class database: **stop**, open the official
 project's SQL editor, and re-run. Never apply repository migrations to the legacy project.
 

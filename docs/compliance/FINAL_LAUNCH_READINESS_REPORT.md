@@ -73,8 +73,8 @@
 
 | | Value |
 |---|---|
-| Supabase project | `maharanimaa` = **`gbxhmffsbsfhdrfuwurx`** (ap-south-1, PG 17.6.1) |
-| Shell project | `fhrmsrumsraprvutrpeo` — **empty (0 products / 0 orders / 0 profiles)** |
+| Supabase project | `maharanimaa` = **`<project-ref>`** (ap-south-1, PG 17.6.1) |
+| Shell project | `<project-ref>` — **empty (0 products / 0 orders / 0 profiles)** |
 | Vercel project | `maharanitraders` = `prj_JYU7aEmZl0uaAtCajeErelngR8mA`, team `mahakali108s-projects`, **hobby** |
 | **Production deployment** | `dpl_DCN2mRk4cUs5CdZsfMvRow6fG86X` → **`a1efa768`** (PR #156) |
 | PR #157 deployed? | ❌ **NO** |
@@ -231,7 +231,7 @@ Stated rather than hidden:
 | **No login performed** | Owner's mailbox control is an *attestation*, not independently verified |
 | **Supabase MCP could not verify Vercel env values** | Cannot prove which Supabase project the *live* deployment points at from its env alone; inferred from the integration store + data volume |
 
-That last row deserves emphasis: the audit verified *that* Vercel has a Supabase integration store, and verified *that* production contains 103/5/16, but did not read the decrypted env to prove the running code connects to `gbxhmffsbsfhdrfuwurx`. **It is inferred, not proven.** The owner can settle it in one minute by checking the deployment's environment variables.
+That last row deserves emphasis: the audit verified *that* Vercel has a Supabase integration store, and verified *that* production contains 103/5/16, but did not read the decrypted env to prove the running code connects to `<project-ref>`. **It is inferred, not proven.** The owner can settle it in one minute by checking the deployment's environment variables.
 
 ---
 

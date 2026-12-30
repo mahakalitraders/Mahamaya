@@ -14,7 +14,7 @@ kept for the audit trail; where the two disagree, **this file wins**.
 PR #157 assumed a migration ledger existed and could be reconciled. Two
 measurements destroy that premise:
 
-| fact | production `gbxhmffsbsfhdrfuwurx` | abandoned `fhrmsrumsraprvutrpeo` |
+| fact | production `<project-ref>` | abandoned `<project-ref>` |
 |---|---|---|
 | `supabase_migrations.schema_migrations` | **absent** | present, 118 rows |
 | last recorded version | — | `0122_gaya_delivery_pins` (`20261205083119`) |
@@ -25,7 +25,7 @@ record of *which* migration produced *which* object. `supabase db push` against
 production would attempt the entire chain and is **forbidden**.
 
 **Consequence 2 — the ledger is on the dead project.** The only ledger in the
-account belongs to `fhrmsrumsraprvutrpeo`, an **empty** database. It stops at
+account belongs to `<project-ref>`, an **empty** database. It stops at
 `0122` even though that project's schema contains 301 functions, which proves
 even *that* ledger does not describe its own database's later state.
 
@@ -90,7 +90,7 @@ production database *as it actually is*, not to an imagined one.
 
 ## 2. What production actually has — the measured matrix
 
-Feature-detected against `gbxhmffsbsfhdrfuwurx` on 2026-12-13:
+Feature-detected against `<project-ref>` on 2026-12-13:
 
 | migration | detection probe | production result | classification |
 |---|---|---|---|

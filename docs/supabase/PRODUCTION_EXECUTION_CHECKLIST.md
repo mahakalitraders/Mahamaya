@@ -1,4 +1,4 @@
-# PRODUCTION EXECUTION CHECKLIST — `maharanimaa` (`gbxhmffsbsfhdrfuwurx`)
+# PRODUCTION EXECUTION CHECKLIST — `maharanimaa` (`<project-ref>`)
 
 **Rule zero:** nothing in this checklist has been run. Production changes so far: **NONE**. Each step is an owner decision; a step is complete only when its output is recorded in the execution log.
 
@@ -30,12 +30,12 @@ select current_database()                                          as db,
        (select count(*) from public.profiles)                       as profile_rows;
 ```
 
-- [ ] Supabase dashboard URL / SQL editor session names **`maharanimaa`** and the ref shown is **`gbxhmffsbsfhdrfuwurx`**.
+- [ ] Supabase dashboard URL / SQL editor session names **`maharanimaa`** and the ref shown is **`<project-ref>`**.
 - [ ] `pg_version` starts with **17**.
 - [ ] `order_rows` and `profile_rows` match what the owner expects of the live shop (a non-zero `order_rows` is a positive signal: an empty database is the wrong project).
-- [ ] **Vercel environment check:** open the production project → Settings → Environment Variables → confirm the Supabase URL the app uses contains `gbxhmffsbsfhdrfuwurx`.
+- [ ] **Vercel environment check:** open the production project → Settings → Environment Variables → confirm the Supabase URL the app uses contains `<project-ref>`.
   - The values are **not** to be copied into this document, a chat, a ticket or a screenshot. Report only *"matches"* or *"MISMATCH"*.
-  - If **MISMATCH**: **STOP.** Do not run any step. The application is pointed at a different database, and mutating `gbxhmffsbsfhdrfuwurx` would change a database the shop does not use.
+  - If **MISMATCH**: **STOP.** Do not run any step. The application is pointed at a different database, and mutating `<project-ref>` would change a database the shop does not use.
 - [ ] Recorded in the log: `matches` / `MISMATCH`.
 
 ---

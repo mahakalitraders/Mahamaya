@@ -56,7 +56,7 @@ catalogue reads"* executes `select id from public.products` as `anon` and assert
 `has_column_privilege('anon','public.products','cost_price','SELECT') = false`.
 
 **No migration was applied to production.** Read-only `list_migrations` on
-`fhrmsrumsraprvutrpeo` returns a history ending at `20261115155706`
+`<project-ref>` returns a history ending at `20261115155706`
 (`0103_security_advisor_remediation`). `0104`, `0105`, `0106`, `0107` and the new
 `0108` are **absent**. Confirmed by the connector, not by reading the repository.
 
@@ -569,7 +569,7 @@ still there and is still the owner's decision (§4).
 * No environment variable changed.
 * No deployment, no merge, no force-push.
 * No legal wording invented, no GSTIN/address/grievance detail altered.
-* The legacy project `maharanimaa` (`gbxhmffsbsfhdrfuwurx`) was not touched.
+* The legacy project `maharanimaa` (`<project-ref>`) was not touched.
 * PR #125 not touched. No Android/Flutter/Play Store work performed.
 
 ---

@@ -1,6 +1,6 @@
 -- ============================================================================
 -- ROLLBACK for 0132_reconcile_live_single_seller_state
--- TARGET PROJECT REF: gbxhmffsbsfhdrfuwurx
+-- TARGET PROJECT REF: <project-ref>
 -- ============================================================================
 -- WHAT THIS RESTORES
 --   1. handle_new_user() back to the 0129 definition (invitation-aware, with

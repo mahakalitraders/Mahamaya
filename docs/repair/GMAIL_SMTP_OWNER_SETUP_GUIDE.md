@@ -69,8 +69,8 @@ delete it on the same page and email sending stops immediately — that is your 
 
 ## Part 2 — Supabase: SMTP (10 minutes)
 
-1. Open <https://supabase.com/dashboard/project/fhrmsrumsraprvutrpeo>
-   (project **Maharani-mart**, ref `fhrmsrumsraprvutrpeo`)
+1. Open <https://supabase.com/dashboard/project/<project-ref>>
+   (project **Maharani-mart**, ref `<project-ref>`)
 2. Left sidebar → **Authentication**
 3. Click **Emails** (some versions: *Auth → Settings*, then scroll to **SMTP Settings**)
 4. Find **SMTP Settings** and toggle **Enable Custom SMTP** on
@@ -287,7 +287,7 @@ Nothing here deletes users, orders or data.
 
 | Item | Value |
 |---|---|
-| Supabase project | `Maharani-mart` (`fhrmsrumsraprvutrpeo`) |
+| Supabase project | `Maharani-mart` (`<project-ref>`) |
 | SMTP host | `smtp.gmail.com` |
 | SMTP port | `465` (fallback `587` + TLS) |
 | SMTP username | your full Gmail address |

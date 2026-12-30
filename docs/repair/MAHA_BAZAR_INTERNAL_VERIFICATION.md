@@ -36,7 +36,7 @@ For each item record PASS/FAIL, expected vs actual behavior and a redacted scree
 
 ## Production migration reconciliation (not performed here)
 
-The only approved production project is `fhrmsrumsraprvutrpeo`. The connected Supabase account returned 403 and its project list did not include it. Historical repository notes are snapshots, not current migration status. Connect an account authorized for read-only project metadata, Auth settings, migration history and database catalogs; inspect history (including timestamped versions), definitions, RLS/grants and non-sensitive counts. Compare the full ordered repository list and reconcile out-of-band changes before proposing any exact missing versions. Never insert history records or apply 0112 alone.
+The only approved production project is `<project-ref>`. The connected Supabase account returned 403 and its project list did not include it. Historical repository notes are snapshots, not current migration status. Connect an account authorized for read-only project metadata, Auth settings, migration history and database catalogs; inspect history (including timestamped versions), definitions, RLS/grants and non-sensitive counts. Compare the full ordered repository list and reconcile out-of-band changes before proposing any exact missing versions. Never insert history records or apply 0112 alone.
 
 Rehearse on an isolated production-like copy with a tested backup and documented restore; review every prerequisite, 0110's role-retirement effects, historical order provenance, idempotency and guarded rollback. Treat 0075/0076 as reserved rather than files to invent. Obtain separate owner approval for any production migration or configuration change. No production mutation is authorized by this plan.
 

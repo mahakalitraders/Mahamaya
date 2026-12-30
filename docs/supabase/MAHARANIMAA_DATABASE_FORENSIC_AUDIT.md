@@ -1,6 +1,6 @@
 # MAHARANIMAA — DATABASE FORENSIC AUDIT
 
-**Project:** `maharanimaa` — ref `gbxhmffsbsfhdrfuwurx` · PostgreSQL 17 · ap-south-1
+**Project:** `maharanimaa` — ref `<project-ref>` · PostgreSQL 17 · ap-south-1
 **Application:** Maha Bazar by Maharani · production `https://maharanitraders.vercel.app`
 **Business posture being audited:** single seller, own inventory. Legal seller **AJAY GENERAL** (Ajay Kumar). Sole Owner / Super Admin **Ayush Kumar**.
 **Audit dates:** 2026-12-11 (initial) and 2026-12-12 (verification pass)
@@ -169,7 +169,7 @@ So at INSERT time `email_confirmed_at` **and** `invited_at` are both NULL. `invi
 * It did not apply any migration, SQL, grant or policy to the live project.
 * It did not create, invite, deactivate or revoke any account.
 * It did not change a Supabase setting, Auth configuration, secret or key.
-* It did not run a write query of any kind against `gbxhmffsbsfhdrfuwurx`.
+* It did not run a write query of any kind against `<project-ref>`.
 * **Production changes: NONE.**
 
 Proceed with `PRODUCTION_EXECUTION_CHECKLIST.md`. The exact statements to run live are in `SAFE_PRODUCTION_SQL_REPAIR.md`.

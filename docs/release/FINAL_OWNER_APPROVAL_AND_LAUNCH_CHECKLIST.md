@@ -10,7 +10,7 @@ work items and the evidence to keep are in the same row.
 |---|---|
 | Release | website content module (0104–0106) + managed publication of 19 pages |
 | Pull request | **#134 — open, not merged** |
-| Supabase project | `fhrmsrumsraprvutrpeo` |
+| Supabase project | `<project-ref>` |
 | Production site | https://maharanitraders.vercel.app |
 | Verified live state | 0 migrations past 0103 · 0 pages published · 0 `auth.users` · 0 Super Admins · registry holds only `seller-agreement 1.0` |
 | Live production surface | all **19** public pages are live today (About, Contact, 17 policies) |

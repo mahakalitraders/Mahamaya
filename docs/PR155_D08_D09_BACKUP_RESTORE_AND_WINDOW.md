@@ -2,7 +2,7 @@
 
 **Status: PREPARED, NOT EXECUTED.** No backup has been taken, no restore has been
 performed, no migration window has been selected and production is untouched
-(PG 17.11, `fhrmsrumsraprvutrpeo`, ledger max `20261205083119`, 118 ledger rows,
+(PG 17.11, `<project-ref>`, ledger max `20261205083119`, 118 ledger rows,
 138 tables — read-only checks, re-verified 2026-12-09).
 
 This document exists so the owner can see exactly what is and is not ready.
@@ -251,7 +251,7 @@ is not safe once any profile holds it: stop and restore from the dump instead.
 
 | | Rehearsal (done here) | Production execution (not done, not scheduled) |
 | --- | --- | --- |
-| Where | PGlite/PostgreSQL 17, `scripts/pr155-pg17-rehearsal.mjs` | project `fhrmsrumsraprvutrpeo`, `ap-south-1` |
+| Where | PGlite/PostgreSQL 17, `scripts/pr155-pg17-rehearsal.mjs` | project `<project-ref>`, `ap-south-1` |
 | What | replays 0001 → 0130, rollbacks, idempotency, failure modes | `supabase db push --include-all` during the agreed window |
 | Risk | none — disposable | user-visible downtime, irreversible DDL |
 | Authorisation | none needed | **owner's explicit written authorisation, separate from the window date** |

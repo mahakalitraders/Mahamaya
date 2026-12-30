@@ -222,7 +222,7 @@ def ver(cmd):
     except Exception: return 'unavailable'
 manifest = {
     "project": "Maharani-mart",
-    "project_ref": "fhrmsrumsraprvutrpeo",
+    "project_ref": "<project-ref>",
     "created_at_utc": subprocess.run(['date','-u','+%Y-%m-%dT%H:%M:%SZ'], capture_output=True, text=True).stdout.strip(),
     "server_version": server_version,
     "archive": archive,

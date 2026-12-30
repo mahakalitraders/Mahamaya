@@ -7,7 +7,7 @@ what is **missing**. Nothing here claims production readiness.
 | --- | --- |
 | Branch | `arena/b0a314f0-maharani-mart` |
 | Base | `fff8096e72139963bf02f5e379254ae3d56f2d74` (`main`) |
-| Production | Supabase `fhrmsrumsraprvutrpeo`, PG 17.11, `ap-south-1`, `ACTIVE_HEALTHY` |
+| Production | Supabase `<project-ref>`, PG 17.11, `ap-south-1`, `ACTIVE_HEALTHY` |
 | Production ledger | ends at `0122_gaya_delivery_pins` |
 | Accounts in production | **0** (`auth.users`, `profiles`, `sellers` all empty) |
 | Migrations applied to production by this PR | **none** |

@@ -2,7 +2,7 @@
 
 **Status label for the PR as a whole:** see `docs/PR155_FINAL_HANDOVER.md`.
 **Audit date:** 2026-12-08 (UTC). Every production fact below was read **read-only** from project
-`fhrmsrumsraprvutrpeo` during this session; nothing was written.
+`<project-ref>` during this session; nothing was written.
 
 | Field | Value |
 | --- | --- |
@@ -10,7 +10,7 @@
 | Branch | `arena/b0a314f0-maharani-mart` |
 | Base commit | `fff8096e72139963bf02f5e379254ae3d56f2d74` (`main`) |
 | PR | #155 (open, unmerged) |
-| Production database | Supabase `fhrmsrumsraprvutrpeo`, PostgreSQL **17.11**, region `ap-south-1`, `ACTIVE_HEALTHY` |
+| Production database | Supabase `<project-ref>`, PostgreSQL **17.11**, region `ap-south-1`, `ACTIVE_HEALTHY` |
 | Production ledger | migrations `0001` … `0122_gaya_delivery_pins`; **0123–0129 are not in the ledger** |
 
 ---

@@ -6,7 +6,7 @@
 
 Earlier, the same flow also surfaced as `42501 account_invite_email_unverified`.
 
-**Project:** `maharanimaa` — ref `gbxhmffsbsfhdrfuwurx`
+**Project:** `maharanimaa` — ref `<project-ref>`
 **Conclusion up front:** there are **two independent server-side defects**, not one. Neither is a Supabase setting, an email template, an SMTP problem, or a client bug. Both are in the signup trigger. Both are fixed in the repository (0132 + 0133) and **neither is applied to production**.
 
 ---
@@ -156,6 +156,6 @@ The obvious alternative — *"only trust the Auth server"* — does not work. Go
 
 ## 7. What this does NOT claim
 
-* It does not claim the live Auth server has been tested — PGlite is a stub, and the GoTrue behaviour above is read from its source, not exercised against `gbxhmffsbsfhdrfuwurx`.
+* It does not claim the live Auth server has been tested — PGlite is a stub, and the GoTrue behaviour above is read from its source, not exercised against `<project-ref>`.
 * It does not claim the invitation **email** will be delivered: SMTP/rate limits are a hosted-Auth concern outside this repair, and nothing here was sent.
 * It does not claim any of this is live. **Production changes: NONE.**

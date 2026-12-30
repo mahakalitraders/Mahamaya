@@ -1,6 +1,6 @@
 # MIGRATION RECONCILIATION PLAN
 
-**Target:** `maharanimaa` — ref `gbxhmffsbsfhdrfuwurx`
+**Target:** `maharanimaa` — ref `<project-ref>`
 **Goal:** take the live project from *single-seller in policy, multi-seller-capable at two doors* to *single-seller everywhere*, without replaying history and without touching business data.
 **Production changes so far: NONE.** Everything below is a plan plus SQL that lives in this repository, unapplied.
 

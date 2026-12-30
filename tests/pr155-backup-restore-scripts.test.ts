@@ -84,7 +84,7 @@ describe('PR #155 D-08 backup and restore scripts', () => {
     // Guard order is deliberate: the tool check fires first here, but the source
     // must still carry the hosted-project refusal and the baseline requirement.
     const source = readFileSync(RESTORE, 'utf8');
-    expect(source).toMatch(/fhrmsrumsraprvutrpeo/);
+    expect(source).toMatch(/\*supabase\.co\*/);
     expect(source).toMatch(/the rehearsal must target an isolated local PostgreSQL 17/i);
     expect(source).toMatch(/BASELINE_FILE is not set or missing/);
     expect(source).toMatch(/no baseline recorded, NOT VERIFIED/);

@@ -1,7 +1,7 @@
 # FINAL SQL & PAGE AUDIT — Maharani Traders
 
-**Project in scope:** `fhrmsrumsraprvutrpeo` (Maharani-mart).
-**Legacy project `gbxhmffsbsfhdrfuwurx` / `maharanimaa`:** not referenced, not
+**Project in scope:** `<project-ref>` (Maharani-mart).
+**Legacy project `<project-ref>` / `maharanimaa`:** not referenced, not
 connected, not modified.
 **Date:** 2026-10-24 · **Branch:** `arena/b405a872-maharani-mart`
 **Supersedes:** `docs/SQL_AND_PAGE_AUDIT_2026-10-24.md` (same analysis, kept in
@@ -32,7 +32,7 @@ git history; this file is the single authoritative deliverable).
 **Minimum evidence needed to move from "repository-only" to "verified":**
 
 1. Output of `supabase/audits/migration_and_security_verification_readonly.sql`
-   (11 read-only SELECT blocks; run in the SQL editor of `fhrmsrumsraprvutrpeo`).
+   (11 read-only SELECT blocks; run in the SQL editor of `<project-ref>`).
 2. Vercel → Project → Cron Jobs / Settings → Environment Variables: whether a
    cron for `/api/cron/cleanup` is enabled and whether `CRON_SECRET` is set.
 3. The deployed `NEXT_PUBLIC_SUPABASE_URL` value (URL only, never keys), to prove
@@ -71,7 +71,7 @@ git history; this file is the single authoritative deliverable).
 
 **Legend.** *Replay* = applies cleanly in order on PostgreSQL 16. *Re-run* =
 the same file can be applied a second time. *Production* = state of
-`fhrmsrumsraprvutrpeo`, which is **unknown** (see §0) except where the repo
+`<project-ref>`, which is **unknown** (see §0) except where the repo
 itself documents otherwise.
 
 ### 2.1 Summary
@@ -478,7 +478,7 @@ have been deleted.
 
 **Step 1 — produce evidence (read-only, no approval needed beyond DB access).**
 Run `supabase/audits/migration_and_security_verification_readonly.sql` in the
-SQL editor of `fhrmsrumsraprvutrpeo`. Attach queries 1–10. Confirm:
+SQL editor of `<project-ref>`. Attach queries 1–10. Confirm:
 * query 1 lists the versions actually applied;
 * query 2 shows `0074`/`0077`/`0078` as `NOT APPLIED` (expected);
 * query 3 shows banner columns per 0074 or not at all (drift check);
@@ -488,7 +488,7 @@ SQL editor of `fhrmsrumsraprvutrpeo`. Attach queries 1–10. Confirm:
   `NO CALLER CHECK — REVIEW` row).
 
 **Step 2 — bind the target.** Confirm Vercel `NEXT_PUBLIC_SUPABASE_URL` is
-`https://fhrmsrumsraprvutrpeo.supabase.co` and that Preview ≠ Production. If
+`https://<project-ref>.supabase.co` and that Preview ≠ Production. If
 Preview and Production share the ref, run **no** write test against Preview.
 
 **Step 3 — backup.** Verified restorable backup (PITR or a restore rehearsal on
@@ -611,7 +611,7 @@ branch's own work. All three are fixed here; nothing was applied to production.
 
 ### 10.4 Still unverified (cannot be proven from this repository)
 
-* Whether `0074`/`0077`/`0078`/`0079` are applied in `fhrmsrumsraprvutrpeo` — needs E1.
+* Whether `0074`/`0077`/`0078`/`0079` are applied in `<project-ref>` — needs E1.
 * Whether the retention cron runs — needs E3/E4 (see `docs/OWNER_SECURITY_EVIDENCE_PACK.md`).
 * Live RLS/Storage/PostgREST behaviour and the multi-connection concurrency guarantees — PGlite is single-connection.
 * Whether PR #107's renumbering (to 0080+) has happened.

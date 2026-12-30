@@ -136,7 +136,7 @@ These are not code problems and cannot be closed by writing code.
 
 | Blocker | Evidence | Consequence |
 |---|---|---|
-| **Production Supabase project unreachable** | `get_project("fhrmsrumsraprvutrpeo")` → **403** on every attempt; the project is absent from the connected account | migrations `0118`–`0121` cannot be applied or verified by me |
+| **Production Supabase project unreachable** | `get_project("<project-ref>")` → **403** on every attempt; the project is absent from the connected account | migrations `0118`–`0121` cannot be applied or verified by me |
 | **`NEXT_PUBLIC_SUPABASE_URL` in Vercel is write-only** | `get_env_var tiWTXGjIuqk45qIP` → `type: sensitive, decrypted: false`; store `store_eAvaTn4INHhuJmf4`, integration `oac_VqOgBHqhEoFTPzGkPd7L0iH6` | I cannot confirm **which** database production targets. It is not guessed here |
 | **GitHub Actions secrets unreadable** | `gh secret list` → 403 | Android signing section of §4 cannot be closed |
 | **Production content ≠ this branch** | `maharanitraders.vercel.app/legal` publishes **one** policy (GST/Pricing/Invoice v1.0, effective 14 Nov 2026); `/legal/marketplace-disclaimer` falls through to the generic "not available right now" page | the new policy set and this branch's work are **not** live; nothing in this report should be read as "deployed" |

@@ -161,7 +161,7 @@ if (Select-String -LiteralPath $baselinePath -Pattern '=MISSING' -Quiet) { Say '
 # -------------------------------------------------------------------- manifest
 $manifest = [ordered]@{
     project                    = 'Maharani-mart'
-    project_ref                = 'fhrmsrumsraprvutrpeo'
+    project_ref                = '<project-ref>'
     created_at_utc             = (Get-Date).ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ssZ')
     server_version             = $serverVersion
     archive                    = $archiveName

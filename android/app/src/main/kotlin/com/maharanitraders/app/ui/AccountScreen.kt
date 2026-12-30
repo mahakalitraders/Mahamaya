@@ -173,7 +173,7 @@ fun AccountScreen(
 
     item {
       Text(
-        text = "Maha Bazar by Maharani · version ${BuildConfig.VERSION_NAME}",
+        text = "Created by Maharani Creator · version ${BuildConfig.VERSION_NAME}",
         style = MaterialTheme.typography.labelSmall,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
         modifier = Modifier.padding(bottom = MaharaniDimens.spaceMd),

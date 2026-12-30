@@ -3,7 +3,7 @@
 **Date:** 2026-11-16 (UTC)  
 **Starting Commit SHA (`main`):** `ecf1731c6a91c34e6dd956e3f3526bf4503f08aa` (PR #134)  
 **Repair Branch:** `arena/8b4db142-maharani-mart`  
-**Official Supabase Project:** `Maharani-mart` (`fhrmsrumsraprvutrpeo`)  
+**Official Supabase Project:** `Maharani-mart` (`<project-ref>`)  
 **Production URL:** `https://maharanitraders.vercel.app`
 
 ---
@@ -30,7 +30,7 @@ GitHub Actions `Web CI` on `main` (run `43837455809`) failed at `Unit and integr
 
 ---
 
-## 2. Supabase Auth Configuration Audit (`fhrmsrumsraprvutrpeo`)
+## 2. Supabase Auth Configuration Audit (`<project-ref>`)
 
 | Setting | Current Verified Value | Recommended Production Value | Risk / Notes |
 | --- | --- | --- | --- |
@@ -56,7 +56,7 @@ GitHub Actions `Web CI` on `main` (run `43837455809`) failed at `Unit and integr
 - **`0104_site_content_management.sql`:** **PASS** — Verified by `tests/site-content-db.test.ts` and `tests/migration-replay-0104-0106.test.ts`; draft content is protected behind admin checks and published-content RPCs.
 - **`0105_seed_site_content.sql`:** **PASS** — Verified by `tests/site-content-seed.test.ts`; idempotent seeding of 19 pages and 70 sections as drafts with no auto-publication.
 - **`0106_first_super_admin_bootstrap.sql`:** **PASS** — Verified by `tests/super-admin-bootstrap-db.test.ts`; restricted to database-owner-controlled bootstrap with allowlist/email verification and append-only audit events.
-- **Note:** None of `0104`–`0107` have been applied to live Supabase `fhrmsrumsraprvutrpeo` (remains at `0103`).
+- **Note:** None of `0104`–`0107` have been applied to live Supabase `<project-ref>` (remains at `0103`).
 
 ---
 
@@ -65,14 +65,14 @@ GitHub Actions `Web CI` on `main` (run `43837455809`) failed at `Unit and integr
 1. Configure custom SMTP in Supabase Auth (`smtp_host`, `smtp_port`, `smtp_user`, `smtp_pass`, `smtp_sender_name`, `smtp_admin_email`).
 2. Update `site_url` to `https://maharanitraders.vercel.app` and `uri_allow_list` to exact callback URLs.
 3. Enable CAPTCHA (`security_captcha_enabled = true`) and set `password_min_length >= 8`.
-4. Approve and apply pending migrations `0104`, `0105`, `0106`, `0107` to `fhrmsrumsraprvutrpeo`.
+4. Approve and apply pending migrations `0104`, `0105`, `0106`, `0107` to `<project-ref>`.
 5. Provide SMS provider credentials if Phone OTP is required for launch.
 
 ---
 
 ## 6. Production Changes NOT Performed
 
-- No SQL migrations applied to `fhrmsrumsraprvutrpeo`.
+- No SQL migrations applied to `<project-ref>`.
 - No live Supabase Auth settings modified.
 - No production users, sellers, retailers, or Super Admin accounts created.
 - No legal pages published, no Vercel deployment triggered, no PR merged.

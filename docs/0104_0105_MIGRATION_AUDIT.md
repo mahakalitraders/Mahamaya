@@ -1,9 +1,9 @@
 # Migrations 0104 / 0105 — read-only audit (2026-11-15)
 
 **Status: NOT APPLIED.** Verified against the official project
-`Maharani-mart` (`fhrmsrumsraprvutrpeo`) on 2026-11-15 with read-only queries.
+`Maharani-mart` (`<project-ref>`) on 2026-11-15 with read-only queries.
 No DDL was executed. The legacy project `maharanimaa`
-(`gbxhmffsbsfhdrfuwurx`) was not touched.
+(`<project-ref>`) was not touched.
 
 Everything below separates **verified** (a command or query produced it) from
 **reviewed** (read from the SQL in this repository).
@@ -26,7 +26,7 @@ Everything below separates **verified** (a command or query produced it) from
 
 ## 2. Verified live-project state (read-only)
 
-`list_migrations(fhrmsrumsraprvutrpeo)` — the live history ends at:
+`list_migrations(<project-ref>)` — the live history ends at:
 
 ```
 0102  anonymous_read_policies_fail_closed
@@ -268,7 +268,7 @@ data-loss flag is set in the same transaction.
    seller agreement)?
 3. **Choose the apply channel** (CLI vs SQL editor) and confirm the transaction
    wrapper for `0104` (R5).
-4. Give explicit approval to apply `0104` then `0105` to `fhrmsrumsraprvutrpeo`.
+4. Give explicit approval to apply `0104` then `0105` to `<project-ref>`.
    Nothing in this document was applied.
 5. After applying, deploy the web app; the `/admin/content` module and the
    published routes only work once the migration exists.

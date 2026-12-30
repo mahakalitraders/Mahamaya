@@ -2471,7 +2471,7 @@ $approval_reporting$;
 -- ============================================================================
 -- OWNER ACTION REQUIRED (not performed by this migration, by design)
 -- ============================================================================
--- 1. Apply this migration to the hosted project (`fhrmsrumsraprvutrpeo`) only
+-- 1. Apply this migration to the hosted project (`<project-ref>`) only
 --    after reviewing it on a disposable database.
 -- 2. Review the NOTICE emitted by block 7. If any deactivated seller profile is
 --    a real person who also trades legitimately, the owner must deliberately

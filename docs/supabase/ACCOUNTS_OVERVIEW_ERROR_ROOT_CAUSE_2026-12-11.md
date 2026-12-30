@@ -1,13 +1,13 @@
 # Accounts & Access — production error root cause (2026-12-11)
 >
 > **⚠️ PROJECT IDENTITY CORRECTION (2026-12-13) — read before acting on this file.**
-> This document describes the Supabase project **`fhrmsrumsraprvutrpeo`**
+> This document describes the Supabase project **`<project-ref>`**
 > (`Maharani-mart`). `PRODUCTION_SUPABASE_PROJECT_IDENTITY_AUDIT.md` has since
 > established that this project is **abandoned and empty** (0 profiles, 0 orders,
 > 0 products) and is **not** production. The live production database is
-> **`gbxhmffsbsfhdrfuwurx`** (`maharanimaa`), which holds all 16 accounts and 5
+> **`<project-ref>`** (`maharanimaa`), which holds all 16 accounts and 5
 > orders and — unlike this project — has **no `supabase_migrations` ledger**.
-> The observations below remain true *for `fhrmsrumsraprvutrpeo`*; they must not
+> The observations below remain true *for `<project-ref>`*; they must not
 > be read as statements about production. Do not run migrations against, or infer
 > production state from, the project named here.
 
@@ -16,7 +16,7 @@ Production error, verbatim, from `https://maharanitraders.vercel.app/admin/accou
 > Account overview unavailable: Could not find the function
 > public.super_admin_account_overview without parameters in the schema cache
 
-Project: **Maharani-mart**, ref **`fhrmsrumsraprvutrpeo`** (PostgreSQL 17.11,
+Project: **Maharani-mart**, ref **`<project-ref>`** (PostgreSQL 17.11,
 `ap-south-1`). All production inspection was **read-only**: `list_migrations`
 plus `SELECT`-only queries through the Supabase connector's `execute_query`.
 No DDL, DML, migration, grant, policy, configuration or schema-cache change
@@ -28,7 +28,7 @@ was made against production. Production remains **unchanged**.
 
 | Check | Query / method | Result |
 |---|---|---|
-| Migration ledger | `list_migrations` on `fhrmsrumsraprvutrpeo` | Last recorded version: **`0122_gaya_delivery_pins`** (`20261205083119`). **No `0123`–`0130` entries exist.** |
+| Migration ledger | `list_migrations` on `<project-ref>` | Last recorded version: **`0122_gaya_delivery_pins`** (`20261205083119`). **No `0123`–`0130` entries exist.** |
 | Function existence | `select … from pg_proc p join pg_namespace n … where p.proname in ('super_admin_account_overview','create_account_invite','revoke_account_invite','current_user_role')` | Only `public.current_user_role()` exists. **`super_admin_account_overview` is absent from `pg_proc`** — it was never created. |
 | Frontend call shape | `app/admin/accounts/page.tsx` | `supabase.rpc('super_admin_account_overview')` — **zero arguments**. |
 | Intended definition | `supabase/migrations/0129_account_invitations_and_ca_reporting.sql` | `create or replace function public.super_admin_account_overview()` — **zero arguments**, `returns table (user_id, email, role, is_active, created_at, last_sign_in_at)`, `security definer`, `set search_path = public, pg_temp`, EXECUTE granted to `authenticated` only. |

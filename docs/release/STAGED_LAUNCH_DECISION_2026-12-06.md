@@ -103,7 +103,7 @@ Run on this branch, 6 December 2026:
 
 Ordered, minimal, and each one reversible. **None performed.**
 
-1. **Confirm which Supabase project is production.** `maharanitraders.vercel.app` builds from `main@7c8cf82`; the Vercel integration stores its Supabase values as sensitive secrets that cannot be read back. `gbxhmffsbshrfuwurx` has 103 products / 12 retailers / 5 orders but **no `categories.compliance_scope` column and no per-product compliance tables** (0086 onward unapplied). `fhrmsrumsraprvutrpeo` has migrations through 0122 but **zero** products/sellers/retailers. Neither is proven to be live production. Activation cannot be described accurately until this is resolved.
+1. **Confirm which Supabase project is production.** `maharanitraders.vercel.app` builds from `main@7c8cf82`; the Vercel integration stores its Supabase values as sensitive secrets that cannot be read back. `gbxhmffsbshrfuwurx` has 103 products / 12 retailers / 5 orders but **no `categories.compliance_scope` column and no per-product compliance tables** (0086 onward unapplied). `<project-ref>` has migrations through 0122 but **zero** products/sellers/retailers. Neither is proven to be live production. Activation cannot be described accurately until this is resolved.
 2. **Apply the missing migrations** to the confirmed database (0086 onward for `gbx…`) — a schema migration, separately authorized, rehearsed on a restorable copy, with rollback files present.
 3. **Classify every live category** as Cosmetics or FMCG with a reason (C20), or as `food_blocked`/`unapproved` where that is the truth.
 4. **Approve product compliance reviews** only where the pack/label evidence actually exists (C07, C08). This publishes products; it does not create approvals.

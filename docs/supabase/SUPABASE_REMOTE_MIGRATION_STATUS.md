@@ -1,13 +1,13 @@
 # Official Supabase remote migration status — 2026-10-30
 >
 > **⚠️ PROJECT IDENTITY CORRECTION (2026-12-13) — read before acting on this file.**
-> This document describes the Supabase project **`fhrmsrumsraprvutrpeo`**
+> This document describes the Supabase project **`<project-ref>`**
 > (`Maharani-mart`). `PRODUCTION_SUPABASE_PROJECT_IDENTITY_AUDIT.md` has since
 > established that this project is **abandoned and empty** (0 profiles, 0 orders,
 > 0 products) and is **not** production. The live production database is
-> **`gbxhmffsbsfhdrfuwurx`** (`maharanimaa`), which holds all 16 accounts and 5
+> **`<project-ref>`** (`maharanimaa`), which holds all 16 accounts and 5
 > orders and — unlike this project — has **no `supabase_migrations` ledger**.
-> The observations below remain true *for `fhrmsrumsraprvutrpeo`*; they must not
+> The observations below remain true *for `<project-ref>`*; they must not
 > be read as statements about production. Do not run migrations against, or infer
 > production state from, the project named here.
 
@@ -15,7 +15,7 @@
 
 ### Confirmed: official remote metadata
 
-- The Supabase project list again identified `Maharani-mart` as `fhrmsrumsraprvutrpeo`; only this project's migration-history endpoint was queried. The history response again contained 73 records, 0001–0060 and 0062–0074, and no 0075–0087. This rechecks **history only**; it does not show failed attempts or prove the schema has no out-of-band changes.
+- The Supabase project list again identified `Maharani-mart` as `<project-ref>`; only this project's migration-history endpoint was queried. The history response again contained 73 records, 0001–0060 and 0062–0074, and no 0075–0087. This rechecks **history only**; it does not show failed attempts or prove the schema has no out-of-band changes.
 - The detailed function ACL values below come from the **previous** read-only catalog query, not a new query. Because this follow-up explicitly forbids executing SQL, no SQL — including SELECT — was executed here. Their present-day effective ACLs, owners, exact grant origin and function bodies have **not been rechecked** and could have changed since that earlier snapshot.
 
 ### Confirmed: repository and branch findings
@@ -43,7 +43,7 @@ The remote columns below are effective EXECUTE results from the previous catalog
 
 ## Scope and method
 
-- Official project **Maharani-mart**, ref **`fhrmsrumsraprvutrpeo`**, was verified in the connected Supabase project list before any database query. No query was sent to the legacy project.
+- Official project **Maharani-mart**, ref **`<project-ref>`**, was verified in the connected Supabase project list before any database query. No query was sent to the legacy project.
 - The connected Supabase **list_migrations** endpoint returned authoritative migration-history records for 0001–0060 and 0062–0074 inclusive, with matching source migration names. It returned no other versions. The history table metadata shows only `version`, `statements`, and `name`; **no application timestamp or failure status column** was available. History establishes a recorded version, not proof that all objects remain unchanged or that SQL file contents match what ran.
 - System catalogs, information_schema, Storage bucket configuration and policies were queried read-only for a **selected subset**, not all objects; no customer, seller, retailer, or other business records were read. No writes, migrations, repairs, deployments, or configuration changes were performed.
 - Snapshot taken 2026-10-30 UTC. Status reflects the returned project and history at inspection time; recheck before any future action. **A complete comparison of every object, its full definition, grant, dependency and data implications has not been completed.**
