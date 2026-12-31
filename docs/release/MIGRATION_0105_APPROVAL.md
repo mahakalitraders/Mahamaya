@@ -157,7 +157,7 @@ publishing any page.
 
 | Decision | Tick | Name | Date |
 |---|---|---|---|
-| Apply 0105 (19 drafts) to `fhrmsrumsraprvutrpeo` | ☐ approve ☐ reject | | |
+| Apply 0105 (19 drafts) to `<project-ref>` | ☐ approve ☐ reject | | |
 | The nine stage-1 pages keep today's live wording (see `STAGE1_PAGE_REVIEW.md`) | ☐ approve ☐ reject | | |
 | The ten stage-2 pages may exist as drafts before CA review | ☐ approve ☐ reject | | |
 

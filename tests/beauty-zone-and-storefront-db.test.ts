@@ -10,14 +10,14 @@ const root = process.cwd();
 const read = (p: string) => readFileSync(join(root, p), 'utf8');
 
 describe('Beauty Zone taxonomy classifier', () => {
-  it('includes cosmetics compliance scope, beauty/personal-care names (EN & HI), and descendants while blocking food', () => {
+  it('includes beauty/personal-care names (EN & HI) and their descendants', () => {
     const categories = [
-      { id: 'cat-cos', name: 'General Assortment', parent_id: null, compliance_scope: 'cosmetics' },
-      { id: 'cat-child', name: 'Lipsticks & Gloss', parent_id: 'cat-cos', compliance_scope: 'unapproved' },
-      { id: 'cat-skin', name: 'Skincare & Serums', parent_id: null, compliance_scope: 'fmcg' },
-      { id: 'cat-hi', name: 'सौंदर्य और त्वचा देखभाल', parent_id: null, compliance_scope: 'fmcg' },
-      { id: 'cat-home', name: 'Floor Cleaners & Mops', parent_id: null, compliance_scope: 'fmcg' },
-      { id: 'cat-food', name: 'Herbal Beauty Tea', parent_id: null, compliance_scope: 'food_blocked' },
+      { id: 'cat-cos', name: 'Beauty & Personal Care', parent_id: null },
+      { id: 'cat-child', name: 'Lipsticks & Gloss', parent_id: 'cat-cos' },
+      { id: 'cat-skin', name: 'Skincare & Serums', parent_id: null },
+      { id: 'cat-hi', name: 'सौंदर्य और त्वचा देखभाल', parent_id: null },
+      { id: 'cat-home', name: 'Floor Cleaners & Mops', parent_id: null },
+      { id: 'cat-food', name: 'Herbal Tea', parent_id: null },
     ];
 
     const matched = resolveBeautyCategoryIds(categories);
@@ -26,7 +26,8 @@ describe('Beauty Zone taxonomy classifier', () => {
     expect(matched.has('cat-skin')).toBe(true);
     expect(matched.has('cat-hi')).toBe(true);
     expect(matched.has('cat-home')).toBe(false);
-    // Food-blocked categories are strictly excluded even if the name contains "Beauty"
+    // No classification any more (0134): a non-beauty food name simply does not
+    // match the keyword rules — there is no scope-based exclusion left to pin.
     expect(matched.has('cat-food')).toBe(false);
     expect(isBeautyCategory(categories[5]!)).toBe(false);
   });

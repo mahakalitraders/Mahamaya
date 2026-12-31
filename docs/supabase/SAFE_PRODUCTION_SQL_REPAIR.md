@@ -1,4 +1,4 @@
-# SAFE PRODUCTION SQL REPAIR — `maharanimaa` (`gbxhmffsbsfhdrfuwurx`)
+# SAFE PRODUCTION SQL REPAIR — `maharanimaa` (`<project-ref>`)
 
 **This file contains NO secrets.** No service-role key, JWT, database password, OTP or personal credential appears anywhere below, and none may be added.
 **Every statement here is unapplied.** Production changes so far: **NONE**.
@@ -9,7 +9,7 @@ Sections §2, §6 and §7 are cited by `supabase/migrations/0132_reconcile_live_
 
 ## §0. How to run any of this
 
-1. Open the Supabase SQL editor on the **correct project** — verify the ref in the URL is `gbxhmffsbsfhdrfuwurx` (see `PRODUCTION_EXECUTION_CHECKLIST.md` step 1).
+1. Open the Supabase SQL editor on the **correct project** — verify the ref in the URL is `<project-ref>` (see `PRODUCTION_EXECUTION_CHECKLIST.md` step 1).
 2. Paste **one** section at a time. Sections are not a single transaction; each is self-guarded.
 3. Copy the output of every `select` into the execution log.
 4. If any `raise exception` fires, **stop**. Nothing after it in that section ran, and the section is written so a partial section is safe.
@@ -323,7 +323,7 @@ select public.create_order_atomic(
 
 ## §11. Stop conditions — abort the whole window if any is true
 
-1. The project ref in the SQL editor is not `gbxhmffsbsfhdrfuwurx`.
+1. The project ref in the SQL editor is not `<project-ref>`.
 2. §1d shows `is_active_seller_member` or `seller_account_invites` present.
 3. More than one seller has `status = 'active'`.
 4. `create_order_atomic` is missing, is not `SECURITY DEFINER`, or does **not** carry the server-only gate.

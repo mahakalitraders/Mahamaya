@@ -1,7 +1,7 @@
 -- ============================================================================
 -- 0133: INVITATION SIGNUP — NONCE-BOUND PROOF (replaces invited_at as the proof)
 -- ============================================================================
--- TARGET PROJECT REF: gbxhmffsbsfhdrfuwurx (Supabase project `maharanimaa`,
+-- TARGET PROJECT REF: <project-ref> (Supabase project `maharanimaa`,
 --   PostgreSQL 17, ap-south-1). Maha Bazar by Maharani.
 --
 -- THE REPORTED DEFECT (Error D)

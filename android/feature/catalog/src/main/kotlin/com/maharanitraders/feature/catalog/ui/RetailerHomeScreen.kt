@@ -1,6 +1,8 @@
 package com.maharanitraders.feature.catalog.ui
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -10,6 +12,8 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -38,6 +42,9 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -75,6 +82,8 @@ import com.maharanitraders.core.designsystem.i18n.MaharaniText
 import com.maharanitraders.core.designsystem.theme.AccentTone
 import com.maharanitraders.core.designsystem.theme.MaharaniDimens
 import com.maharanitraders.core.designsystem.theme.MaharaniPalette
+import com.maharanitraders.core.designsystem.theme.MartBrand
+import com.maharanitraders.feature.catalog.R
 import com.maharanitraders.core.designsystem.theme.MaharaniThemeTokens
 import com.maharanitraders.core.model.CatalogBrand
 import com.maharanitraders.core.model.CatalogCategory
@@ -391,7 +400,7 @@ fun HomeContent(
               // rooted app route ([homeBannerTarget]); unknown campaigns stay artwork.
               BannerCarousel(banners = home.banners, onOpenRoute = onOpenBanner)
             } else {
-              WelcomePanel()
+              WelcomePanel(onShopNow = onOpenCatalog)
             }
           }
 
@@ -485,7 +494,7 @@ fun HomeContent(
             item(span = full) {
               Column(verticalArrangement = Arrangement.spacedBy(MaharaniDimens.spaceSm)) {
                 SectionHeader(
-                  title = "Featured brands",
+                  title = "Top Brands",
                   subtitle = "The houses you stock",
                   actionLabel = "View all",
                   onAction = { onOpenDirectory(CatalogTab.BRANDS) },
@@ -589,10 +598,16 @@ fun HomeContent(
             }
           }
 
+          // The bulk-buy banner sits below the rails, above the product grid:
+          // the storefront's closing brand moment before the catalogue proper.
+          item(span = full) {
+            BulkBuyBanner(onClick = onOpenDeals)
+          }
+
           if (home.products.isNotEmpty()) {
             item(span = full) {
               SectionHeader(
-                title = "Browse products",
+                title = "Recommended for Your Store",
                 subtitle = "Wholesale rates priced for your shop",
                 actionLabel = "View all",
                 onAction = onOpenCatalog,
@@ -633,49 +648,151 @@ fun HomeContent(
  * invented campaign — an empty banner list is a normal server answer.
  */
 @Composable
-private fun WelcomePanel(modifier: Modifier = Modifier) {
-  val tokens = MaharaniThemeTokens.colors
+private fun WelcomePanel(onShopNow: () -> Unit = {}, modifier: Modifier = Modifier) {
   Surface(
-    shape = RoundedCornerShape(MaharaniDimens.radiusCard),
-    color = MaterialTheme.colorScheme.surface,
+    shape = RoundedCornerShape(MaharaniDimens.radiusHero),
+    color = MartBrand.Orange600,
     shadowElevation = MaharaniDimens.cardElevation,
     modifier = modifier
       .fillMaxWidth()
       .testTag(HomeScreenTags.WELCOME),
   ) {
+    Box(
+      modifier = Modifier
+        .fillMaxWidth()
+        .height(208.dp)
+        .clip(RoundedCornerShape(MaharaniDimens.radiusHero)),
+    ) {
+      // The goddess artwork sits on the right (flipped: the source art has her
+      // on the left); the empty orange field then holds the copy, exactly like
+      // the approved storefront hero.
+      Image(
+        painter = painterResource(R.drawable.hero_goddess),
+        contentDescription = null,
+        contentScale = ContentScale.Crop,
+        modifier = Modifier
+          .fillMaxSize()
+          .graphicsLayer(scaleX = -1f),
+      )
+      Column(
+        modifier = Modifier
+          .align(Alignment.CenterStart)
+          .fillMaxWidth(0.64f)
+          .padding(MaharaniDimens.spaceLg),
+        verticalArrangement = Arrangement.spacedBy(MaharaniDimens.spaceXxs),
+      ) {
+        Text(
+          text = "Maharani Mart",
+          style = MaterialTheme.typography.headlineMedium,
+          fontWeight = FontWeight.ExtraBold,
+          color = Color.White,
+          maxLines = 1,
+        )
+        Text(
+          text = "Wholesale Shopping Made Easy",
+          style = MaterialTheme.typography.titleMedium,
+          fontWeight = FontWeight.Bold,
+          color = Color.White,
+          maxLines = 2,
+        )
+        Text(
+          text = "Quality Products • Best Prices • Trusted Platform",
+          style = MaterialTheme.typography.bodySmall,
+          color = Color.White.copy(alpha = 0.92f),
+          maxLines = 2,
+        )
+        Box(
+          modifier = Modifier
+            .padding(top = MaharaniDimens.spaceSm)
+            .clip(RoundedCornerShape(50.dp))
+            .background(Color.White)
+            .clickable(onClick = onShopNow)
+            .padding(horizontal = MaharaniDimens.spaceLg, vertical = MaharaniDimens.spaceSm),
+        ) {
+          Text(
+            text = "Shop Now →",
+            style = MaterialTheme.typography.labelLarge,
+            fontWeight = FontWeight.Bold,
+            color = MartBrand.OrangeDeep,
+          )
+        }
+      }
+    }
+  }
+}
+
+/**
+ * The deep-purple "Bulk Buy. Bigger Savings." banner under the brand rail:
+ * the goddess artwork cropped on the left, the wholesale promise, and one
+ * pill that opens today's deals. Pure brand surface — it carries no price,
+ * no claim and no server data, so it draws identically for every shop.
+ */
+@Composable
+private fun BulkBuyBanner(onClick: () -> Unit, modifier: Modifier = Modifier) {
+  Surface(
+    shape = RoundedCornerShape(MaharaniDimens.radiusHero),
+    color = MaharaniPalette.Violet800,
+    shadowElevation = MaharaniDimens.cardElevation,
+    modifier = modifier
+      .fillMaxWidth()
+      .testTag("home_bulk_banner"),
+  ) {
     Row(
       modifier = Modifier
         .fillMaxWidth()
-        .clip(RoundedCornerShape(MaharaniDimens.radiusCard))
-        .background(
-          Brush.verticalGradient(
-            listOf(tokens.actionContainer, MaterialTheme.colorScheme.surface),
-          ),
-        )
-        .padding(MaharaniDimens.spaceLg),
+        .height(128.dp)
+        .clip(RoundedCornerShape(MaharaniDimens.radiusHero))
+        .background(MartBrand.BannerPurple),
       verticalAlignment = Alignment.CenterVertically,
-      horizontalArrangement = Arrangement.spacedBy(MaharaniDimens.spaceMd),
     ) {
-      Box(
+      Image(
+        painter = painterResource(R.drawable.hero_goddess),
+        contentDescription = null,
+        contentScale = ContentScale.Crop,
         modifier = Modifier
-          .size(46.dp)
-          .clip(CircleShape)
-          .background(tokens.brandMarkSurface),
-        contentAlignment = Alignment.Center,
+          .width(112.dp)
+          .fillMaxHeight(),
+      )
+      Column(
+        modifier = Modifier
+          .weight(1f)
+          .padding(horizontal = MaharaniDimens.spaceMd, vertical = MaharaniDimens.spaceMd),
+        verticalArrangement = Arrangement.spacedBy(MaharaniDimens.spaceXxs),
       ) {
-        CrownGlyph(modifier = Modifier.size(26.dp), tint = tokens.brandMark)
-      }
-      Column(verticalArrangement = Arrangement.spacedBy(MaharaniDimens.spaceXxs)) {
+        Row {
+          Text(
+            text = "Bulk Buy. ",
+            style = MaterialTheme.typography.titleMedium,
+            fontWeight = FontWeight.ExtraBold,
+            color = Color.White,
+          )
+          Text(
+            text = "Bigger Savings.",
+            style = MaterialTheme.typography.titleMedium,
+            fontWeight = FontWeight.ExtraBold,
+            color = MartBrand.OrangeLight,
+          )
+        }
         Text(
-          text = "Wholesale, priced for your shop",
-          style = MaterialTheme.typography.titleMedium,
-          color = MaterialTheme.colorScheme.onSurface,
-        )
-        Text(
-          text = "Live stock, pack sizes and slab rates — the same numbers checkout uses.",
+          text = "Your Trusted B2B Partner",
           style = MaterialTheme.typography.bodySmall,
-          color = MaterialTheme.colorScheme.onSurfaceVariant,
+          color = Color.White.copy(alpha = 0.88f),
         )
+        Box(
+          modifier = Modifier
+            .padding(top = MaharaniDimens.spaceSm)
+            .clip(RoundedCornerShape(50.dp))
+            .background(Color.White)
+            .clickable(onClick = onClick)
+            .padding(horizontal = MaharaniDimens.spaceMd, vertical = MaharaniDimens.spaceSm),
+        ) {
+          Text(
+            text = "Explore More →",
+            style = MaterialTheme.typography.labelLarge,
+            fontWeight = FontWeight.Bold,
+            color = MaharaniPalette.Violet800,
+          )
+        }
       }
     }
   }

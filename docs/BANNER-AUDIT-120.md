@@ -212,7 +212,7 @@ rule rather than by reading the form.
 Honest disclosure, per the brief:
 
 1. **#33/#34 on the live database.** Proven in PGlite, not against
-   `fhrmsrumsraprvutrpeo`. Nothing has been run there.
+   `<project-ref>`. Nothing has been run there.
 2. **Android rendering.** The Kotlin change is reviewed and compiled by CI (see
    the run referenced in the final report), but not observed on a device by a
    human in this session.

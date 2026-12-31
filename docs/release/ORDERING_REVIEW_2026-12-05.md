@@ -4,7 +4,7 @@
 
 ## Access and evidence
 
-The owner identified production as `fhrmsrumsraprvutrpeo`. Supabase's project and migration-list APIs returned 403 for that reference. The connected account's project list did not include it. Therefore the production migration ledger, complaints and support tickets, product reviews, identity evidence, delivery areas, RLS/grants/storage, legal acceptance, account status, stock, pricing and payment configuration were **not inspected**. Connect an account with access to that project's organization. Do not interpret historical documentation as proof of its current state.
+The owner identified production as `<project-ref>`. Supabase's project and migration-list APIs returned 403 for that reference. The connected account's project list did not include it. Therefore the production migration ledger, complaints and support tickets, product reviews, identity evidence, delivery areas, RLS/grants/storage, legal acceptance, account status, stock, pricing and payment configuration were **not inspected**. Connect an account with access to that project's organization. Do not interpret historical documentation as proof of its current state.
 
 The owner states that Maha Bazar by Maharani is a platform owned by Aayush Kumar, and that Ajay General is its sole seller, with Ajay Kumar as proprietor. That statement is not a GST registration check or proof of the platform's legal operator. Do not present GST as verified until authoritative active-status evidence and the appropriate review are available. Historical seeded legal content can describe the platform and seller inconsistently; it needs a reviewed forward correction before publication. Do not rewrite an applied migration to fix it.
 

@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const root = join(__dirname, '..');
@@ -38,77 +38,29 @@ function categoryClient(row: unknown, error: { message: string } | null = null) 
   };
 }
 
-describe('category compliance gate — readable, field-specific failures', () => {
-  it('accepts a saleable Cosmetics category', async () => {
+describe('category gate — readable, field-specific failures', () => {
+  it('accepts an existing active category', async () => {
     const { client } = categoryClient({
       id: CATEGORY_ID,
       name: 'Serums',
       is_active: true,
-      compliance_scope: 'cosmetics',
     });
     await expect(checkAllowedCatalogCategory(client as never, CATEGORY_ID)).resolves.toEqual({
       ok: true,
-      scope: 'cosmetics',
     });
   });
 
-  it('accepts a saleable non-food FMCG category', async () => {
-    const { client } = categoryClient({
-      id: CATEGORY_ID,
-      name: 'Detergents',
-      is_active: true,
-      compliance_scope: 'fmcg',
-    });
-    await expect(checkAllowedCatalogCategory(client as never, CATEGORY_ID)).resolves.toEqual({
-      ok: true,
-      scope: 'fmcg',
-    });
-  });
-
-  it('names categories.compliance_scope_reason when the category is unclassified', async () => {
-    // This is the exact reported defect: an unclassified category produced the
-    // generic “could not be verified for compliance” message.
-    const { client } = categoryClient({
-      id: CATEGORY_ID,
-      name: 'General',
-      is_active: true,
-      compliance_scope: 'unapproved',
-    });
-    const result = await checkAllowedCatalogCategory(client as never, CATEGORY_ID);
-    expect(result.ok).toBe(false);
-    if (result.ok) throw new Error('expected refusal');
-    expect(result.field).toBe('categories.compliance_scope_reason');
-    expect(result.cause).toBe('unapproved_scope');
-    expect(result.error).toContain('categories.compliance_scope');
-    expect(result.error).toContain('A Super Admin must classify it');
-    expect(result.error).not.toBe('The selected category could not be verified for compliance.');
-  });
-
-  it('treats a NULL scope as unclassified rather than as a read failure', async () => {
-    const { client } = categoryClient({
-      id: CATEGORY_ID,
-      name: 'Legacy',
-      is_active: true,
-      compliance_scope: null,
-    });
-    const result = await checkAllowedCatalogCategory(client as never, CATEGORY_ID);
-    expect(result.ok).toBe(false);
-    if (result.ok) throw new Error('expected refusal');
-    expect(result.cause).toBe('unapproved_scope');
-  });
-
-  it('refuses food with a food-specific explanation', async () => {
+  it('accepts a category regardless of its name (0134 retired classification)', async () => {
+    // Before 0134 a "Beverages" row could be refused as food_blocked/unapproved;
+    // category names are no longer a legal classification at all.
     const { client } = categoryClient({
       id: CATEGORY_ID,
       name: 'Beverages',
       is_active: true,
-      compliance_scope: 'food_blocked',
     });
-    const result = await checkAllowedCatalogCategory(client as never, CATEGORY_ID);
-    expect(result.ok).toBe(false);
-    if (result.ok) throw new Error('expected refusal');
-    expect(result.cause).toBe('food_blocked');
-    expect(result.error).toMatch(/food/i);
+    await expect(checkAllowedCatalogCategory(client as never, CATEGORY_ID)).resolves.toEqual({
+      ok: true,
+    });
   });
 
   it('names categories.is_active when the category is inactive', async () => {
@@ -116,7 +68,6 @@ describe('category compliance gate — readable, field-specific failures', () =>
       id: CATEGORY_ID,
       name: 'Retired',
       is_active: false,
-      compliance_scope: 'fmcg',
     });
     const result = await checkAllowedCatalogCategory(client as never, CATEGORY_ID);
     expect(result.ok).toBe(false);
@@ -166,38 +117,22 @@ describe('product creation path is not blocked by the retired dashboard', () => 
   });
 
   it('the product form lists active categories and does not pre-filter by scope', () => {
-    // A category with a missing classification must still be visible so the
-    // operator can select it and be told exactly what to fix; hiding it made the
-    // cause invisible.
     const source = read('app/admin/products/new/page.tsx');
     expect(source).toContain("from('categories').select('id, name').eq('is_active', true)");
     expect(source).not.toContain('compliance_scope');
   });
 
-  it('Super Admin can classify a category from the catalog edit screen', () => {
+  it('the category edit screen has no compliance classification UI (0134)', () => {
     const page = read('app/admin/catalog/categories/[id]/page.tsx');
-    expect(page).toContain('CategoryComplianceScopeForm');
-    expect(page).toContain("viewer.role === 'super_admin'");
-    expect(page).toContain('compliance_scope_reason');
-
-    const form = read('components/admin/category-compliance-scope-form.tsx');
-    for (const scope of ['cosmetics', 'fmcg', 'food_blocked', 'unapproved']) {
-      expect(form).toContain(`value: '${scope}'`);
-    }
-    expect(form).toContain('complianceScopeReason');
+    expect(page).not.toContain('CategoryComplianceScopeForm');
+    expect(page).not.toContain('compliance_scope');
+    expect(page).not.toContain('Compliance classification');
+    expect(existsSync(join(root, 'components/admin/category-compliance-scope-form.tsx'))).toBe(false);
   });
 
-  it('the classification action writes only the scope columns and requires a reason', () => {
+  it('no server action exposes category compliance classification (0134)', () => {
     const source = read('lib/admin/master-data-actions.ts');
-    const start = source.indexOf('export async function setCategoryComplianceScopeAction');
-    expect(start).toBeGreaterThan(-1);
-    const body = source.slice(start, source.indexOf('export async function deleteCategoryAction'));
-    expect(body).toContain("requirePermission('master_data.manage')");
-    expect(body).toContain('compliance_scope_reason');
-    // It must not invent tax data.
-    expect(body).not.toContain('gst_percent');
-    expect(body).not.toContain('hsn_code');
-    expect(body).not.toContain('gstin');
-    expect(body).toContain("reason.length < 3");
+    expect(source).not.toContain('setCategoryComplianceScopeAction');
+    expect(source).not.toContain('compliance_scope');
   });
 });

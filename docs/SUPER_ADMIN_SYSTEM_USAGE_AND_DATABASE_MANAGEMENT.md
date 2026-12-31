@@ -170,5 +170,5 @@ reversal, suspension or closure workflows instead.
 - New tests: `tests/system-usage.test.ts`,
   `tests/database-management.test.ts`, `tests/super-admin-system-ai.test.ts`.
 - Live Supabase metrics could not be verified: the connected Supabase
-  account does not have access to project `fhrmsrumsraprvutrpeo` (403), and
+  account does not have access to project `<project-ref>` (403), and
   no production migration was applied.

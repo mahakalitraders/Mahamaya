@@ -3,7 +3,7 @@
  * built to the SHAPE OF THE LIVE PROJECT, not to the merged repository chain.
  *
  * WHY A SECOND SHAPE
- *   `maharanimaa` (gbxhmffsbsfhdrfuwurx) is not the database this repository's
+ *   `maharanimaa` (<project-ref>) is not the database this repository's
  *   migration chain describes. The forensic audit (docs/supabase/
  *   MAHARANIMAA_DATABASE_FORENSIC_AUDIT.md) established, from the live
  *   catalogue on 2026-12-12:
@@ -119,7 +119,7 @@ async function liveShape(options: { withSellerOffers?: boolean } = {}): Promise<
 
   // 1) The LIVE create_order_atomic is a pack-only body that carries NO seller
   //    reference at all and reads lines as (pack_id uuid, quantity integer) —
-  //    verified against gbxhmffsbsfhdrfuwurx on 2026-12-12 (24 659 bytes, zero
+  //    verified against <project-ref> on 2026-12-12 (24 659 bytes, zero
   //    occurrences of `seller_offer` / `fulfilment_type` / `SELLER_OFFERS_RETIRED`,
   //    three occurrences of the recordset below, no 0127 marker, no
   //    `seller_offer_id`). The repository's 0110/0127 bodies are DIFFERENT

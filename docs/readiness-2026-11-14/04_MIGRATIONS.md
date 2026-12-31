@@ -1,6 +1,6 @@
 # Migrations — state, review and application checklist
 
-## Live state (read from project `fhrmsrumsraprvutrpeo` on 14 Nov 2026)
+## Live state (read from project `<project-ref>` on 14 Nov 2026)
 
 Applied: 0001 … 0093. Numbers 0061, 0075 and 0076 do not exist in the
 repository or in the live history (gaps, not missing work).

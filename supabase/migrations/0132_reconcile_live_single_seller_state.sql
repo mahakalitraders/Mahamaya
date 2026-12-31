@@ -1,13 +1,13 @@
 -- ============================================================================
--- 0132: RECONCILE THE LIVE SINGLE-SELLER STATE (maharanimaa / gbxhmffsbsfhdrfuwurx)
+-- 0132: RECONCILE THE LIVE SINGLE-SELLER STATE (maharanimaa / <project-ref>)
 -- ============================================================================
--- TARGET PROJECT REF: gbxhmffsbsfhdrfuwurx (Supabase project `maharanimaa`,
+-- TARGET PROJECT REF: <project-ref> (Supabase project `maharanimaa`,
 --   PostgreSQL 17, ap-south-1). Maha Bazar by Maharani, legal seller
 --   AJAY GENERAL, sole Super Admin Ayush Kumar.
 --
 -- WHY THIS FILE EXISTS (read docs/supabase/MAHARANIMAA_DATABASE_FORENSIC_AUDIT.md)
 --   The 0126 → 0131 window was written against a DIFFERENT database
---   (`Maharani-mart`, ref fhrmsrumsraprvutrpeo, ledger stopped at 0122) and was
+--   (`Maharani-mart`, ref <project-ref>, ledger stopped at 0122) and was
 --   never applied there. The live `maharanimaa` database took a shorter,
 --   partly out-of-band path: it carries 0118's single-seller cardinality,
 --   0128's role helpers, 0129's invitation lifecycle and a MULTI-SELLER signup
@@ -143,7 +143,7 @@ $stop_conditions$;
 -- 2. SIGNUP — retailer-only, seller branches removed, 0129 invites preserved
 -- ---------------------------------------------------------------------------
 -- Every branch below is taken from the LIVE definition read on 2026-12-12
--- (pg_get_functiondef on gbxhmffsbsfhdrfuwurx) so nothing incidental is lost:
+-- (pg_get_functiondef on <project-ref>) so nothing incidental is lost:
 --   * 0129 invitation consumption (business_admin / chartered_accountant) is
 --     KEPT — removing it would fix the seller hole by re-breaking invitations;
 --   * the `invited_at` proof (GoTrue admin invite) is KEPT;
@@ -367,7 +367,7 @@ begin
     -- a seller offer at all (`seller_offer`, `fulfilment_type`, `sellers`), and
     -- its line payload must be exactly `(pack_id uuid, quantity integer)` —
     -- i.e. it can only ever accept this store's own packs. Measured on
-    -- gbxhmffsbsfhdrfuwurx on 2026-12-12: 24 659 bytes, zero seller references,
+    -- <project-ref> on 2026-12-12: 24 659 bytes, zero seller references,
     -- `jsonb_to_recordset(p_order_items) as r(pack_id uuid, quantity integer)`
     -- three times, and NO `seller_offer_id`, NO `SELLER_OFFERS_RETIRED` and NO
     -- 0127 marker. (The repository's 0110 body is a DIFFERENT function from the

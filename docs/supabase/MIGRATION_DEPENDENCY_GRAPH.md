@@ -1,6 +1,6 @@
 # MIGRATION DEPENDENCY GRAPH
 
-**Target project:** `maharanimaa` — ref `gbxhmffsbsfhdrfuwurx` (PG 17, ap-south-1)
+**Target project:** `maharanimaa` — ref `<project-ref>` (PG 17, ap-south-1)
 **Scope:** which migrations produce which object, what the live project actually has, and which edges make 0126 / 0127 / 0130 impossible as written.
 
 ---

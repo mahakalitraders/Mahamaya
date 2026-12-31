@@ -1,7 +1,7 @@
 # Dual Login (Password + Email OTP) & Gmail SMTP Readiness — Implementation Report
 
 **Project:** Maharani Traders (`mahakali108/Maharani-mart`)
-**Supabase project:** `Maharani-mart` — ref `fhrmsrumsraprvutrpeo`
+**Supabase project:** `Maharani-mart` — ref `<project-ref>`
 **Branch:** `arena/a1a3a8cb-maharani-mart` (PR #136)
 **Date:** 2026-11-16
 **Status:** **PARTIAL — code complete and verified locally; production activation is BLOCKED on owner-controlled Supabase Auth changes.**
@@ -217,7 +217,7 @@ attack surface (every exported action in a `'use server'` module is a reachable 
 
 ## 7. Live Auth configuration audit
 
-Read on 2026-11-16 from project `fhrmsrumsraprvutrpeo` (read-only connector). **Nothing below was changed.**
+Read on 2026-11-16 from project `<project-ref>` (read-only connector). **Nothing below was changed.**
 
 | Setting | Live value | Recommended production value | Why | Owner-approved change? |
 |---|---|---|---|---|

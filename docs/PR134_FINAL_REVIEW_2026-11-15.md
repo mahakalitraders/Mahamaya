@@ -11,7 +11,7 @@
 > See `docs/repair/MAHA_BAZAR_BUSINESS_IDENTITY_REPORT.md`.
 
 Branch `arena/1c8f9eed-maharani-mart`, PR [#134](https://github.com/mahakali108/Maharani-mart/pull/134),
-Supabase project `fhrmsrumsraprvutrpeo` (the official project — no other project was
+Supabase project `<project-ref>` (the official project — no other project was
 connected, read or written).
 
 **Nothing in this review was applied, merged, deployed, signed or published.** Every
@@ -28,7 +28,7 @@ session and quoted with its result.
 | Is PR #134 reviewable and mergeable as *code*? | **Yes — with the caveats in §1.8.** Review complete; no blocking defect found. Not merged, per instruction. |
 | Is migration `0104` safe to apply? | **Yes, in the order in §7**, after owner approval. The draft-read hole found earlier is closed and now proven closed by an executed test. |
 | Is migration `0105` safe to apply? | **Yes — as changed in this session.** It now seeds **19 drafts and publishes nothing**, and cannot publish: it had been publishing all 19 with a backdated timestamp. |
-| Has anything been applied to the live database? | **No.** `0104` and `0105` have never touched `fhrmsrumsraprvutrpeo`. |
+| Has anything been applied to the live database? | **No.** `0104` and `0105` have never touched `<project-ref>`. |
 | Is the Android app verified on a device? | **No.** It compiles, its unit tests and lint pass in CI, and it has been verified only by automated tests — never installed on a phone or run against a live server (§6). |
 | Are the 19 policy texts approved? | **No.** All 19 are `owner_review_pending`; 10 of them have never been public at all (§8). |
 
@@ -330,11 +330,11 @@ at all (`permission denied`), so the draft text is unreachable, not merely filte
 
 ---
 
-## 4. Live Supabase verification (`fhrmsrumsraprvutrpeo`, read-only)
+## 4. Live Supabase verification (`<project-ref>`, read-only)
 
 | Check | Result |
 | --- | --- |
-| Project identity | `fhrmsrumsraprvutrpeo` — the official project. No other project was opened. |
+| Project identity | `<project-ref>` — the official project. No other project was opened. |
 | Migration history (tail) | `0100`, `0101`, `0102` (`anonymous_read_policies_fail_closed`), then **`20261115155706` = `0103_security_advisor_remediation`**. Nothing after it. |
 | Is 0103 applied? | **Yes** — recorded under the CLI's timestamp version (not `0103`). Independently confirmed by schema: all four audited views carry `security_invoker=true`. |
 | Are 0104 / 0105 applied, fully or partially? | **No.** `to_regclass('public.site_pages')` is NULL, and there is no `site_page_*` / `published_page*` / `is_super_admin` object in `pg_proc`. |
@@ -404,7 +404,7 @@ was blind to a class whose doc comment contained a `)`), both fixed, both re-ver
 
 ## 7. Safe SQL application order
 
-Run as the owner, on `fhrmsrumsraprvutrpeo` only, with `0104` and `0105` in **one
+Run as the owner, on `<project-ref>` only, with `0104` and `0105` in **one
 transaction each**. Use the CLI (`supabase db push --linked`) rather than the SQL
 editor: the editor does not wrap a file in a transaction.
 
@@ -413,7 +413,7 @@ editor: the editor does not wrap a file in a transaction.
 #    (Owner action — this review cannot enable or verify PITR.)
 
 # 1. 0104 — schema + RLS + functions. Nothing becomes readable.
-supabase link --project-ref fhrmsrumsraprvutrpeo
+supabase link --project-ref <project-ref>
 supabase db push --linked --include-all        # applies 0104 only (0105 next run if preferred)
 
 # verify: expect 4 tables, 4 RLS-enabled, anon has no privilege, functions present
@@ -498,7 +498,7 @@ anywhere, and the platform does not claim one.
 
 ## 10. What this review did not do
 
-* No SQL was executed on `fhrmsrumsraprvutrpeo` except read-only `SELECT`s.
+* No SQL was executed on `<project-ref>` except read-only `SELECT`s.
 * Nothing was merged; PR #134 stays open.
 * Nothing was deployed to Vercel; no Vercel project setting was changed.
 * No Android artifact was signed; nothing was uploaded to Play.

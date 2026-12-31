@@ -2,7 +2,7 @@
 
 **Release Target**: PR #118 & Phase 2B Scope  
 **Environment Status**: Local verification complete; Production migration STRICTLY PROHIBITED  
-**Audited Database Target Ref**: `fhrmsrumsraprvutrpeo` (Identity verification only; NO WRITES)  
+**Audited Database Target Ref**: `<project-ref>` (Identity verification only; NO WRITES)  
 **Date**: 2026-10-27  
 
 ---
@@ -11,7 +11,7 @@
 
 | Gate Item | Requirement | Verification Method | Status | Responsible |
 | :--- | :--- | :--- | :---: | :--- |
-| **G1: Production Isolation** | No migrations, SQL scripts, or data mutations executed against remote Supabase project `fhrmsrumsraprvutrpeo`. | Environment connection audit; read-only verification. | **PASS** | Lead Engineer |
+| **G1: Production Isolation** | No migrations, SQL scripts, or data mutations executed against remote Supabase project `<project-ref>`. | Environment connection audit; read-only verification. | **PASS** | Lead Engineer |
 | **G2: Remote CI Billing** | GitHub Actions workflows must run and pass on branch `arena/906f17a9-maharani-mart`. | `gh run view 40272469053`. | **BLOCKED** | Repository Owner |
 | **G3: Git Branch Hygiene** | Working tree clean, zero uncommitted changes, zero merge conflicts with `main`. | `git status`, `git merge-base`. | **PASS** | Lead Engineer |
 | **G4: Local Test Suite** | 100% test pass rate across all unit, integration, and PGlite database test suites. | `npm test` (159 files, 2,726+ tests). | **PASS** | QA Engineer |

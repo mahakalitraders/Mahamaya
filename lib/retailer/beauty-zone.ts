@@ -2,7 +2,6 @@ export interface BeautyTaxonomyNode {
   id: string;
   name: string;
   parent_id: string | null;
-  compliance_scope?: string | null;
   image_url?: string | null;
 }
 
@@ -12,22 +11,21 @@ const BEAUTY_ASCII_KEYWORDS =
 const BEAUTY_HINDI_KEYWORDS =
   /(?:ब्यूटी|सौंदर्य|कॉस्मेटिक|मेकअप|स्किन|त्वचा|केश|बाल|शैम्पू|साबुन|इत्र|पर्सनल\s*केयर)/;
 
+/**
+ * Beauty-zone membership is purely merchandising: a category matches when its
+ * EN/HI name carries a beauty or personal-care term. (Category compliance
+ * classification was retired by migration 0134 — there is no scope column to
+ * consult, and a food-sounding name is simply not a beauty name.)
+ */
 export function isBeautyCategory(cat: BeautyTaxonomyNode): boolean {
-  if (cat.compliance_scope === 'food_blocked') return false;
-  return (
-    cat.compliance_scope === 'cosmetics' ||
-    BEAUTY_ASCII_KEYWORDS.test(cat.name) ||
-    BEAUTY_HINDI_KEYWORDS.test(cat.name)
-  );
+  return BEAUTY_ASCII_KEYWORDS.test(cat.name) || BEAUTY_HINDI_KEYWORDS.test(cat.name);
 }
 
 /**
  * Resolves the set of active category IDs belonging to Beauty, Cosmetics,
  * Makeup, Skincare, and Personal Care using real DB taxonomy:
- *   1. Any category explicitly classified as `compliance_scope = 'cosmetics'`.
- *   2. Any non-food category (`compliance_scope` not `'food_blocked'`) whose
- *      name or ancestor name matches beauty/personal-care merchandising terms.
- *   3. All active descendant subcategories of matched parent categories.
+ *   1. Any category whose name matches beauty/personal-care terms (EN or HI).
+ *   2. All active descendant subcategories of matched parent categories.
  */
 export function resolveBeautyCategoryIds(categories: readonly BeautyTaxonomyNode[]): Set<string> {
   const byId = new Map(categories.map((c) => [c.id, c]));
@@ -44,7 +42,7 @@ export function resolveBeautyCategoryIds(categories: readonly BeautyTaxonomyNode
   while (changed) {
     changed = false;
     for (const cat of categories) {
-      if (matched.has(cat.id) || cat.compliance_scope === 'food_blocked') continue;
+      if (matched.has(cat.id)) continue;
       if (cat.parent_id && matched.has(cat.parent_id) && byId.has(cat.parent_id)) {
         matched.add(cat.id);
         changed = true;
@@ -58,4 +56,3 @@ export function resolveBeautyCategoryIds(categories: readonly BeautyTaxonomyNode
 export function currentEpochMs(): number {
   return Date.now();
 }
-

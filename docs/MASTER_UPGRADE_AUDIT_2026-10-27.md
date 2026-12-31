@@ -5,7 +5,7 @@
 **Head at audit start:** `3346181dcb6570a1c70517c086abc533bc474f7f` (`main` merge of PR #118)
 **Implementation head:** `7d0a8fd` (branch tip, pushed to origin); commits `fcddf9e` → `e6d2afb` → `26bac6b` → `7d0a8fd`
 **Working tree at audit start:** clean
-**Supabase project:** `fhrmsrumsraprvutrpeo` (only). The legacy project was never contacted.
+**Supabase project:** `<project-ref>` (only). The legacy project was never contacted.
 **Production changes applied by this work:** **none** (no deploy, no migration, no cron, no setting, no data).
 
 This document is the Phase A audit, the Phase B/C implementation record and the
@@ -281,7 +281,7 @@ licence or verification result is fabricated. Unconfigured values render as
 
 ## 8. Known limitations and remaining risks
 
-1. **Migrations are review-only.** Nothing is applied to `fhrmsrumsraprvutrpeo`.
+1. **Migrations are review-only.** Nothing is applied to `<project-ref>`.
    Feature code that calls `admin_*` RPCs (0081) will error until the owner
    approves applying 0081–0084, DB first.
 2. **Seller-offer category pricing does not exist.** Category prices apply to
@@ -339,7 +339,7 @@ evidence is supplied and reviewed.
 
 ## 10. Actions NOT performed (production)
 
-* No migration was applied to `fhrmsrumsraprvutrpeo` (or any project).
+* No migration was applied to `<project-ref>` (or any project).
 * No deployment, no Vercel project change, no cron enabled, no `CRON_SECRET`
   changed, no secret read or written.
 * No production data was read, altered or deleted; no cleanup job was run.

@@ -269,6 +269,19 @@ describe('prohibited-colour audit', () => {
     // Every other source file remains fully audited.
     const marketingPaletteFile = 'app/marketing-tokens.generated.css';
 
+    // Exact, documented exception: MartBrand.kt declares the approved
+    // Maharani Mart orange ramp. Its three burnt-orange stops sit inside the
+    // prohibited hue band by construction, so they are allow-listed by hex;
+    // any other colour literal in that file or anywhere else is still audited.
+    // (The light banner accent is not in the band and needs no exception.)
+    const martBrandFile =
+      'android/core/designsystem/src/main/kotlin/com/maharanitraders/core/designsystem/theme/MartBrand.kt';
+    const martBrandHexes = new Set([
+      'FF7C2D12', // OrangeDeep (header ramp start)
+      'FF9A3412', // Orange600 (header ramp mid / cart actions)
+      'FFC2410C', // Orange500 (header ramp end)
+    ]);
+
     for (const file of uiSources) {
       const relativePath = relative(ROOT, file);
       const source = readFileSync(file, 'utf8');
@@ -280,10 +293,16 @@ describe('prohibited-colour audit', () => {
         const rgb = [0, 2, 4].map((index) => Number.parseInt(hex.slice(index, index + 2), 16));
         if (isProhibitedChromaticRed(rgb[0]!, rgb[1]!, rgb[2]!)) violations.push(`${relative(ROOT, file)}: #${encoded}`);
       }
-      for (const match of source.matchAll(/\b0x(?:[\da-f]{2})?([\da-f]{6})\b/gi)) {
+      for (const match of source.matchAll(/\b0x([\da-f]{8})\b/gi)) {
+        if (relativePath === martBrandFile && martBrandHexes.has(match[1]!.toUpperCase())) continue;
+        const hex = match[1]!;
+        const rgb = [2, 4, 6].map((index) => Number.parseInt(hex.slice(index, index + 2), 16));
+        if (isProhibitedChromaticRed(rgb[0]!, rgb[1]!, rgb[2]!)) violations.push(`${relative(ROOT, file)}: 0x${match[1]}`);
+      }
+      for (const match of source.matchAll(/\b0x([\da-f]{6})\b/gi)) {
         const hex = match[1]!;
         const rgb = [0, 2, 4].map((index) => Number.parseInt(hex.slice(index, index + 2), 16));
-        if (isProhibitedChromaticRed(rgb[0]!, rgb[1]!, rgb[2]!)) violations.push(`${relative(ROOT, file)}: 0x${match[0].slice(2)}`);
+        if (isProhibitedChromaticRed(rgb[0]!, rgb[1]!, rgb[2]!)) violations.push(`${relative(ROOT, file)}: 0x${match[1]}`);
       }
       for (const match of source.matchAll(redRgb)) {
         const rgb = match.slice(1, 4).map(Number);

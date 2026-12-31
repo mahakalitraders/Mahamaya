@@ -34,10 +34,6 @@ const DRAFT_ERRORS: { code: string; message: string }[] = [
     message: 'A draft cannot be handed to another account.',
   },
   {
-    code: 'CATALOG_CATEGORY_BLOCKED',
-    message: 'Only Cosmetics and non-food FMCG categories can hold products on this platform.',
-  },
-  {
     code: 'PRODUCT_COMPLIANCE_REQUIRED',
     message:
       'This product still needs an approved compliance review before it can go live. Approving the draft added it to the catalogue as inactive.',

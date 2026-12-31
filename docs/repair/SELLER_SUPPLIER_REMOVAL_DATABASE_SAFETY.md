@@ -244,12 +244,12 @@ the rollback re-opens RPCs that the application no longer restricts.
 
 | Action | Performed? |
 | --- | --- |
-| Apply `0110` to `fhrmsrumsraprvutrpeo` | **No** |
+| Apply `0110` to `<project-ref>` | **No** |
 | `supabase db push` | **No** |
 | Repair production migration history | **No** |
 | Change production Auth / SMTP / env / Storage policy | **No** |
 | Delete any production row or table | **No** |
-| Access legacy project `gbxhmffsbsfhdrfuwurx` | **Never** |
+| Access legacy project `<project-ref>` | **Never** |
 | Merge the PR | **No** |
 
 The verification notice `0110` will print on the real database

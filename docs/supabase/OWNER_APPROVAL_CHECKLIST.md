@@ -40,7 +40,7 @@ Approve each separately. **Do not approve B-2 before B-1's postconditions pass.*
 | C-1 | **Super Admin identity** | current sole Super Admin is `maakalienterprisesb2b@gmail.com`, with an **empty `full_name`** and a project name ("Maa kali enterprises") that differs from the trading names the owner described | account identity / business-legal identity is a company decision, not a technical one |
 | C-2 | create `business_admin` for `Maharaniownerb2b@gmail.com` | yes, via the admin UI only, after B-1/B-2 | creates a real privileged account |
 | C-3 | create `chartered_accountant` for `mahanicab2b@gmail.com` | yes, same conditions | same |
-| C-4 | delete the abandoned project `fhrmsrumsraprvutrpeo` | **do not delete yet** — it is the only ledger in the account and the only full-schema copy of the multi-seller chain | destructive, irreversible |
+| C-4 | delete the abandoned project `<project-ref>` | **do not delete yet** — it is the only ledger in the account and the only full-schema copy of the multi-seller chain | destructive, irreversible |
 | C-5 | 0123 / 0124 scope (business-identity evidence, tax policy draft) | not on the go-live path; decide later | statutory/business scope |
 | C-6 | 0130 / 0086 (product drafts, compliance enforcement) | keep deferred | needs a redesigned catalog write path |
 | C-7 | any change to Vercel↔Supabase linkage | **none needed** — Task D proved the binding is already correct | platform ownership |

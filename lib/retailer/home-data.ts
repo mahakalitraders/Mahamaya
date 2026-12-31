@@ -31,7 +31,6 @@ import {
 
 export interface HomeCategoryRow extends CategoryCardData {
   parent_id: string | null;
-  compliance_scope?: string | null;
 }
 export interface HomeOrderItem extends OrderItemQuantityRow {
   id: string;
@@ -214,7 +213,7 @@ export async function loadRetailerHome(
     // `products(count)` aggregate embed and its embedded-resource filter are
     // opt-in PostgREST features that fail the ENTIRE read when unavailable.
     // The counts are derived from real product rows below.
-    supabase.from('categories').select('id, name, image_url, parent_id, compliance_scope')
+    supabase.from('categories').select('id, name, image_url, parent_id')
       .eq('is_active', true).order('sort_order').returns<HomeCategoryRow[]>(),
     supabase.from('brands')
       .select('id, name, logo_url, cover_url, description, is_featured, display_order, promo_headline, promo_body, promo_cta_label, promo_link_url, created_at')

@@ -2,8 +2,8 @@
 
 **Date:** 2026-11-16  
 **Pull Request:** `#137` (`arena/db779fee-maharani-mart`)  
-**Official Production Supabase Project (Read-Only Audited):** `fhrmsrumsraprvutrpeo` (`Maharani-mart`)  
-**Legacy Project (Untouched):** `gbxhmffsbsfhdrfuwurx` (`maharanimaa`) — NEVER referenced or modified.  
+**Official Production Supabase Project (Read-Only Audited):** `<project-ref>` (`Maharani-mart`)  
+**Legacy Project (Untouched):** `<project-ref>` (`maharanimaa`) — NEVER referenced or modified.  
 **Production Changes Made:** **NONE** (read-only inspection only).
 
 ---
@@ -12,7 +12,7 @@
 
 - **GitHub Check Run Evidence:** Check run `#133450841369` (`Supabase Preview` on `main` `a99e8f65df5fe69fbe71384994c6da3cb4f2d786`) failed with the verbatim error:
   > `Remote migration versions not found in local migrations directory.`
-- **Read-Only Live DB Evidence (`fhrmsrumsraprvutrpeo`):**
+- **Read-Only Live DB Evidence (`<project-ref>`):**
   - `supabase_migrations.schema_migrations` contains `0001` through `0102` (with documented historical gaps `0061`, `0075`, `0076`), followed by:
     - `version = '20261115155706'`, `name = '0103_security_advisor_remediation'` (6,296 bytes — matching local `supabase/migrations/0103_security_advisor_remediation.sql`).
   - Repository migrations use 4-digit sequential prefixes (`0001_...` through `0109_...`). Because the remote ledger stores `20261115155706` instead of `0103`, Supabase CLI's migration diff detects an unknown remote version that also sorts lexicographically AFTER `0104`–`0109`.
@@ -23,7 +23,7 @@
 
 ### Owner-Only Production Reconciliation & Rollout Runbook (DO NOT RUN WITHOUT OWNER APPROVAL + BACKUP)
 
-1. Take a fresh logical backup of `fhrmsrumsraprvutrpeo` and confirm zero unexpected schema drift via `supabase/audits/migration_and_security_verification_readonly.sql`.
+1. Take a fresh logical backup of `<project-ref>` and confirm zero unexpected schema drift via `supabase/audits/migration_and_security_verification_readonly.sql`.
 2. Reconcile the `0103` migration ledger entry using Supabase CLI (`supabase migration repair`) ONLY after verifying `20261115155706` matches `0103_security_advisor_remediation.sql` byte-for-byte:
    - Mark `20261115155706` as reverted in ledger metadata ONLY (do NOT execute `0103.down.sql`) and record `0103` as applied:
      ```bash
@@ -74,7 +74,7 @@
 
 ---
 
-## 4. Live Supabase Auth, Email OTP & SMTP Gaps (`fhrmsrumsraprvutrpeo` — Read-Only Audit)
+## 4. Live Supabase Auth, Email OTP & SMTP Gaps (`<project-ref>` — Read-Only Audit)
 
 | Setting | Current Live Production Value | Required Production Value (Owner Dashboard Action) |
 |---|---|---|
@@ -92,7 +92,7 @@
 
 - **Scope Lock Verified:** Cosmetics & non-food FMCG only (`categories` live food-blocked = `0`, zero food categories; marketplace seller registration/publishing, paid memberships, paid seller ads, and live payment collection remain **DISABLED**).
 - **CRITICAL LIVE COMPLIANCE FINDING (`data_retention_rules`):**
-  - Read-only inspection of `fhrmsrumsraprvutrpeo` confirmed **6 `business_120` rules are currently `enabled = true`** (`orders`, `payment_collections`, `retailer_wallet_ledger`, `return_requests`, `stock_movements`, `order_stock_allocations`, 120-day deletion via daily `/api/cron/cleanup`).
+  - Read-only inspection of `<project-ref>` confirmed **6 `business_120` rules are currently `enabled = true`** (`orders`, `payment_collections`, `retailer_wallet_ledger`, `return_requests`, `stock_movements`, `order_stock_allocations`, 120-day deletion via daily `/api/cron/cleanup`).
   - **Indian CGST Act, 2017 Section 36** requires retention of books of account, tax invoices, credit/debit notes, and payment records for **72 months (6 years)** from the due date of furnishing the annual return.
   - **Owner Action Required Before Live Commercial Orders:** Disable all `business_120` rules in `data_retention_rules` (or replace with immutable 6+ year cold archival) before issuing commercial GST invoices! (Currently 0 live orders exist, so zero data has been deleted.)
 - **Pre-Launch Owner/CA/Legal Sign-Off Items (No Details Invented):**
@@ -105,11 +105,11 @@
 
 ---
 
-## 6. Free-Plan & Resource Audit (`fhrmsrumsraprvutrpeo` + Vercel)
+## 6. Free-Plan & Resource Audit (`<project-ref>` + Vercel)
 
 | Resource | Measured Value / Status | Free-Plan Limit / Notes |
 |---|---|---|
-| Supabase DB Size (`fhrmsrumsraprvutrpeo`) | **19.63 MB** | 500 MB Free limit (~3.9% used) |
+| Supabase DB Size (`<project-ref>`) | **19.63 MB** | 500 MB Free limit (~3.9% used) |
 | Supabase Auth Users / MAU | **0 users** (0 MAU) | 50,000 MAU Free limit |
 | Supabase Storage | **11 buckets**, **0 objects** (0 bytes) | 1 GB Free limit |
 | Supabase Edge Functions | **0 functions** | 500K invocations/mo Free limit |

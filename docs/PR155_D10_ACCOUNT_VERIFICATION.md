@@ -7,7 +7,7 @@ document is the checklist that must be completed **before** the owner authorises
 the first invitation, and the record of what the verification will look like when
 it is done. Nothing here has been executed against production.
 
-Read-only re-verification of the hosted project (`fhrmsrumsraprvutrpeo`,
+Read-only re-verification of the hosted project (`<project-ref>`,
 2026-12-11T14:57:45Z):
 
 | Reading | Value |

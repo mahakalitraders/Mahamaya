@@ -257,7 +257,7 @@ jobs:
           # never drift from what the build actually configured. The package id
           # is ALSO pinned here: renaming it must fail loudly in two places.
           EXPECTED_PKG=$(sed -n 's/.*applicationId = "\([^"]*\)".*/\1/p' android/app/build.gradle.kts | head -1)
-          test "$EXPECTED_PKG" = "com.maharanitraders.app"
+          test "$EXPECTED_PKG" = "in.mahamayatraders.app"
 
           # versionCode/versionName are DERIVED from android/version.properties
           # by build.gradle.kts (there is deliberately no literal versionCode =
@@ -358,7 +358,7 @@ jobs:
           do
             [ -f "$APK" ] || continue
             BADGING=$("$AAPT" dump badging "$APK")
-            printf '%s\n' "$BADGING" | grep -F "package: name='com.maharanitraders.app'" >/dev/null
+            printf '%s\n' "$BADGING" | grep -F "package: name='in.mahamayatraders.app'" >/dev/null
             ACTUAL=$(printf '%s\n' "$BADGING" | sed -n "s/^package: .*versionCode='\([^']*\)' versionName='\([^']*\)'.*/\1 \2/p")
             echo "$(basename "$APK"): $ACTUAL"
             if [ "$ACTUAL" != "${EXPECTED_CODE} ${EXPECTED_NAME}" ]; then
@@ -373,7 +373,7 @@ jobs:
             echo ""
             echo "| Field | Value |"
             echo "|---|---|"
-            echo "| applicationId | \`com.maharanitraders.app\` |"
+            echo "| applicationId | \`in.mahamayatraders.app\` |"
             echo "| versionName | \`${EXPECTED_NAME}\` |"
             echo "| versionCode | \`${EXPECTED_CODE}\` |"
             echo "| Source | \`android/version.properties\` (verified against the built artifacts) |"

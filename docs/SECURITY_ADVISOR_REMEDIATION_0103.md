@@ -3,7 +3,7 @@
 ## Scope
 
 This repair follows the read-only audit of the official Supabase project
-`fhrmsrumsraprvutrpeo` on 2026-11-15. The repository and remote migration
+`<project-ref>` on 2026-11-15. The repository and remote migration
 history matched exactly: 99 files and 99 applied versions, through 0102.
 There are no unapplied repository migrations. Version labels 0061, 0075 and
 0076 are absent from both sides; they are numbering gaps, not failed runs.

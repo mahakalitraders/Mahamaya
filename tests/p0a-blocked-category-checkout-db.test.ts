@@ -12,9 +12,9 @@
  *   1. The live `create_order_atomic` ALREADY refuses an inactive product/pack
  *      (`PACK_UNAVAILABLE`), so `products.is_active = false` is a sufficient
  *      data-level restriction and a lingering cart cannot complete.
- *   2. There is no mechanical category policy today — production has no
- *      `categories.compliance_scope`. The guard below is the smallest change
- *      that closes that gap without pre-empting the deferred 0086/0130 work.
+ *   2. There is no mechanical category policy: the `categories.compliance_scope`
+ *      classification was retired by migration 0134, so checkout safety rests
+ *      on product/pack availability (fact 1), not on category classification.
  */
 import { randomUUID } from 'node:crypto';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';

@@ -2,7 +2,7 @@
 
 **Pull request:** [#134](https://github.com/mahakali108/Maharani-mart/pull/134), branch
 `arena/1c8f9eed-maharani-mart`, **open, not merged**.
-**Live project:** `fhrmsrumsraprvutrpeo` — inspected read-only; **unchanged**.
+**Live project:** `<project-ref>` — inspected read-only; **unchanged**.
 **Executed in this pass:** nothing against production. No migration, no publication, no
 deploy, no signing, no Play Store action.
 **Package:** `docs/release/` — seven companion documents, referenced per section.
@@ -223,7 +223,7 @@ Nothing here is a code problem; each needs a person.
 
 ## 8. What this pass did not do
 
-No `INSERT`, `UPDATE`, `DELETE` or DDL against `fhrmsrumsraprvutrpeo`; no publication;
+No `INSERT`, `UPDATE`, `DELETE` or DDL against `<project-ref>`; no publication;
 no merge; no deploy; no Vercel setting changed; no keystore created; no APK signed; no
 Play Console action; no device or emulator run. Every SQL statement in `docs/release/`
 is a proposal, and the statements that were executed were executed only against a

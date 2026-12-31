@@ -53,7 +53,7 @@
 ## 3. Uploading a release (Super Admin)
 
 1. Build and sign the APK with the **existing production upload identity**.
-   `applicationId` must remain `com.maharanitraders.app`, `versionName` must be
+   `applicationId` must remain `in.mahamayatraders.app`, `versionName` must be
    plain `MAJOR.MINOR.PATCH`, and `versionCode` must increase in
    `android/version.properties`.
 2. Open **Super Admin → APP DISTRIBUTION & UPDATES**.
@@ -100,7 +100,7 @@ rejected. The native app still verifies bytes and certificate before install.
   HTTPS. Bytes go to app-private storage under a temporary name.
 - Before the installer is opened, the app verifies:
   1. exact byte count and SHA-256 against the published values;
-  2. the APK's package name equals `com.maharanitraders.app`;
+  2. the APK's package name equals `in.mahamayatraders.app`;
   3. the APK version code/name equals the release row and is newer than the
      installed build;
   4. the APK signing certificate equals **both** the installed app's certificate

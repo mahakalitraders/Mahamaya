@@ -1,7 +1,7 @@
 # PR #155 — PostgreSQL 17 Migration Rehearsal
 
 The repository's Vitest harness runs **PGlite 0.2.17**, which is built from the **PostgreSQL 16**
-lineage. Production (`fhrmsrumsraprvutrpeo`) is **PostgreSQL 17.11**. Every previous statement in this PR
+lineage. Production (`<project-ref>`) is **PostgreSQL 17.11**. Every previous statement in this PR
 that called the migration rehearsal "PG16" was correct, and it was a real gap.
 
 This document closes it: the migrations were replayed on **PostgreSQL 17.5** (PGlite 0.3.14), in-process,

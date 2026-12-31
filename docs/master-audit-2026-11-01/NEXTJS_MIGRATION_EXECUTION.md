@@ -396,7 +396,7 @@ This report is the only new audit document in this stage; earlier audit document
 
 ## Final stabilization addendum — 2026-11-04
 
-**Decision: draft review only; DO NOT MERGE OR DEPLOY.** Existing history above is preserved and reflects earlier runs. Current branch is `arena/2ab6a8a1-maharani-mart`, base is `main`; no production service or data was changed. Official Supabase project reference is `fhrmsrumsraprvutrpeo`; no live project was accessed in these checks.
+**Decision: draft review only; DO NOT MERGE OR DEPLOY.** Existing history above is preserved and reflects earlier runs. Current branch is `arena/2ab6a8a1-maharani-mart`, base is `main`; no production service or data was changed. Official Supabase project reference is `<project-ref>`; no live project was accessed in these checks.
 
 ### Security patch and redirect parity
 

@@ -32,7 +32,7 @@ function Die([string]$m) { Write-Error "CANNOT RUN: $m"; exit 2 }
 if (-not (Get-Command psql -ErrorAction SilentlyContinue)) { Die 'psql not found — install the PostgreSQL 17 client. No verification was performed.' }
 if (-not $DatabaseUrl) { Die 'DATABASE_URL is not set. No verification was performed.' }
 if (-not $BaselineFile -or -not (Test-Path -LiteralPath $BaselineFile)) { Die 'BASELINE_FILE is not set or missing. Refusing to verify against guessed numbers.' }
-if ($DatabaseUrl -match 'fhrmsrumsraprvutrpeo|supabase\.(co|com)') { Die 'DATABASE_URL looks like the hosted project; the rehearsal must target an isolated local PostgreSQL 17.' }
+if ($DatabaseUrl -match 'supabase\.(co|com)') { Die 'DATABASE_URL looks like the hosted project; the rehearsal must target an isolated local PostgreSQL 17.' }
 
 $baseline = @{}
 Get-Content -LiteralPath $BaselineFile | Where-Object { $_ -match '^[A-Z_]+=' } | ForEach-Object {

@@ -2,8 +2,8 @@
 
 **Audience:** the owner of the AJAY GENERAL proprietorship (trading under the
 MAHARANI TRADERS brand; app name Maha Bazar by Maharani).
-**Project:** `Maharani-mart` — Supabase ref `fhrmsrumsraprvutrpeo`.
-**Never use** the legacy project `maharanimaa` (`gbxhmffsbsfhdrfuwurx`).
+**Project:** `Maharani-mart` — Supabase ref `<project-ref>`.
+**Never use** the legacy project `maharanimaa` (`<project-ref>`).
 
 > **This guide describes a procedure. Nothing in it has been executed.**
 > No production Super Admin exists, no allowlist row exists, and migrations
@@ -78,7 +78,7 @@ auditable. It is **not applied yet**; step 2 below applies it.
 
 ## 3. Pre-flight (read-only, owner)
 
-Run these in the Supabase **SQL editor** for `fhrmsrumsraprvutrpeo`. They change
+Run these in the Supabase **SQL editor** for `<project-ref>`. They change
 nothing.
 
 ```sql

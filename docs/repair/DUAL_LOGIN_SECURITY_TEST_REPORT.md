@@ -249,7 +249,7 @@ both. Privileged accounts need TOTP.
 
 ## 5. Live configuration gaps (security-relevant)
 
-Read from `fhrmsrumsraprvutrpeo` on 2026-11-16. **Nothing was changed.**
+Read from `<project-ref>` on 2026-11-16. **Nothing was changed.**
 
 | Setting | Live | Risk if left | Severity |
 |---|---|---|---|

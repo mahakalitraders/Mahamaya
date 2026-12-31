@@ -93,9 +93,9 @@ export function ProductCompliancePanel({ report }: { report: ComplianceGateRepor
               Category: <span className="font-medium text-ink-950">{report.categoryName ?? 'None'}</span>
             </p>
             <p className="text-ink-700">
-              Scope:{' '}
+              Review scope:{' '}
               <span className="font-medium text-ink-950">
-                {scope ? label(scope) : 'Not classified'}
+                {scope ? label(scope) : 'Unclassified product'}
               </span>
             </p>
             <p className="text-ink-700">
@@ -140,7 +140,7 @@ export function ProductCompliancePanel({ report }: { report: ComplianceGateRepor
         <div className="space-y-3 p-4 pt-0 text-sm">
           <p className="text-ink-600">
             Current: <strong>{label(report.regulatoryClassification)}</strong>. Sale eligibility requires
-            this to match the category scope — Cosmetics or Non-food FMCG.
+            this to be Cosmetics or Non-food FMCG, with an approved review behind it.
           </p>
           <div className="flex flex-col gap-2 sm:flex-row sm:items-end">
             <label className="block">
@@ -182,8 +182,7 @@ export function ProductCompliancePanel({ report }: { report: ComplianceGateRepor
       {!scope ? (
         <Card>
           <div className="p-4 text-sm text-ink-600">
-            Classify this product&apos;s category as <strong>Cosmetics</strong> or <strong>FMCG</strong> in
-            Categories before a compliance review can be recorded.
+            Classify this product as <strong>Cosmetics</strong> or <strong>Non-food FMCG</strong> before a compliance review can be recorded.
           </div>
         </Card>
       ) : (

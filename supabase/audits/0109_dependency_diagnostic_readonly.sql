@@ -4,7 +4,7 @@
 --   supplier, membership, banner and control-center tables (0001–0108).
 --   CONTEXT: PL/pgSQL function inline_code_block line 15 at RAISE
 --
--- Project this is written for: `fhrmsrumsraprvutrpeo` (Maharani-mart).
+-- Project this is written for: `<project-ref>` (Maharani-mart).
 --
 -- SAFETY: every statement below is a SELECT (or a WITH ... SELECT). There is no
 -- INSERT, UPDATE, DELETE, MERGE, TRUNCATE, ALTER, DROP, CREATE, GRANT, REVOKE,
@@ -15,8 +15,8 @@
 --
 -- HOW TO USE
 --   1. Open the SQL editor for the project shown in the dashboard header and
---      CONFIRM the project ref is `fhrmsrumsraprvutrpeo` (the legacy project
---      `gbxhmffsbsfhdrfuwurx` must not be used for this project's migrations).
+--      CONFIRM the project ref is `<project-ref>` (the legacy project
+--      `<project-ref>` must not be used for this project's migrations).
 --   2. Run each numbered block separately and keep the output.
 --   3. Block 1 is the verdict. If any row says PRESENT where you expect MISSING
 --      (or the reverse), the error you saw did not come from this database.

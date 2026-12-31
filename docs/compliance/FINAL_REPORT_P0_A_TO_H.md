@@ -2,7 +2,7 @@
 
 **Branch:** `arena/57cd7a11-maharani-mart` · **PR:** #157 (open, unmerged)
 **Started from:** `9ba9c03` · **Date:** 2026-12-13
-**Production project:** `maharanimaa` / `gbxhmffsbsfhdrfuwurx`
+**Production project:** `maharanimaa` / `<project-ref>`
 
 > **No production action of any kind was performed.** No SQL, no data change, no
 > product deactivation, no account or role change, no invitation, no seller

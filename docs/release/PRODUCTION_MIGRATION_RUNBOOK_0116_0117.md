@@ -6,8 +6,8 @@ improvisation.
 
 | Item | Value |
 |---|---|
-| Official project | `Maharani-mart` — ref `fhrmsrumsraprvutrpeo` |
-| Legacy project | `gbxhmffsbsfhdrfuwurx` — **never** target this |
+| Official project | `Maharani-mart` — ref `<project-ref>` |
+| Legacy project | `<project-ref>` — **never** target this |
 | Repository | `mahakali108/Maharani-mart` |
 | Migrations in scope | `0116_app_distribution.sql`, `0117_super_admin_system_usage.sql`, `0118_single_seller_enforcement.sql`, `0119_revised_document_versions.sql` |
 
@@ -73,9 +73,9 @@ contain preflights that will abort on drift — that is intended.
 Rehearsed on staging first, then repeated here during the approved window.
 
 ```bash
-# 0. Prove which project you are pointing at. Must print fhrmsrumsraprvutrpeo.
+# 0. Prove which project you are pointing at. Must print <project-ref>.
 supabase projects list
-supabase link --project-ref fhrmsrumsraprvutrpeo
+supabase link --project-ref <project-ref>
 
 # 1. Take the recorded history BEFORE changing anything (expect 0001-0102 + 0103).
 supabase migration list --linked > docs/release/ledger-before.txt
@@ -164,7 +164,7 @@ the base tables, and refuses to discard real banner history without an explicit
 unsafe direction).
 
 **Backup restoration has NOT been rehearsed.** It cannot be: the connected
-Supabase account cannot reach `fhrmsrumsraprvutrpeo` (HTTP 403), so no backup
+Supabase account cannot reach `<project-ref>` (HTTP 403), so no backup
 exists that this environment could restore. That step must be performed by the
 owner against the official project, and it is the first blocking item in §2.
 
@@ -189,6 +189,6 @@ the verified backup if a data change must be undone.
 - It does not claim legal or tax clearance.
 - It has not been executed. No production state was read or written while
   producing it: the connected Supabase account cannot access
-  `fhrmsrumsraprvutrpeo` (HTTP 403), so every statement above is derived from the
+  `<project-ref>` (HTTP 403), so every statement above is derived from the
   repository's migration sources and the previously recorded read-only audit,
   not from a fresh live inspection.

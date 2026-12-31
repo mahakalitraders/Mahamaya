@@ -1,6 +1,6 @@
 # Supabase security and migration audit
 
-2026-11-01. **No live connection, SQL, migration or data access in this audit.** Owner identified desired ref `fhrmsrumsraprvutrpeo`; prior checked-in evidence says it was independently listed, but this audit did not independently verify current project configuration/owner confirmation. The legacy project is out of scope and must never be targeted. Do not treat any ref in documentation as permission to connect.
+2026-11-01. **No live connection, SQL, migration or data access in this audit.** Owner identified desired ref `<project-ref>`; prior checked-in evidence says it was independently listed, but this audit did not independently verify current project configuration/owner confirmation. The legacy project is out of scope and must never be targeted. Do not treat any ref in documentation as permission to connect.
 
 ## Evidence and severity
 

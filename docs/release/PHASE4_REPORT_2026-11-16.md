@@ -11,7 +11,7 @@
 > See `docs/repair/MAHA_BAZAR_BUSINESS_IDENTITY_REPORT.md`.
 
 **Status: review package complete. Nothing was applied, published, deployed, created,
-signed or merged.** No SQL was executed against `fhrmsrumsraprvutrpeo` in this phase;
+signed or merged.** No SQL was executed against `<project-ref>` in this phase;
 every live statement was a read. The single checklist the owner signs is
 `docs/release/FINAL_OWNER_APPROVAL_AND_LAUNCH_CHECKLIST.md`.
 
@@ -19,7 +19,7 @@ every live statement was a read. The single checklist the owner signs is
 |---|---|
 | Branch | `arena/1c8f9eed-maharani-mart` |
 | Pull request | **#134 — open, not merged** |
-| Supabase project | `fhrmsrumsraprvutrpeo` (official) |
+| Supabase project | `<project-ref>` (official) |
 | Production site | https://maharanitraders.vercel.app |
 | Android | unsigned debug builds only; no device testing, no Play Console |
 

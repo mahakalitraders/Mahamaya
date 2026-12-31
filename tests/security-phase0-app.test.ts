@@ -34,7 +34,7 @@ import { updateProductAction } from '@/lib/admin/products-actions';
 import { notifyOrderEvent } from '@/lib/notifications/notify';
 
 const UID = '00000000-0000-4000-8000-000000000001';
-/** A real uuid, because `categories.id` is `uuid` and the compliance gate refuses a non-uuid id. */
+/** A real uuid, because `categories.id` is `uuid` and the category gate refuses a non-uuid id. */
 const CATEGORY_ID = '00000000-0000-4000-8000-0000000000c1';
 const read = (file: string) => readFileSync(path.join(process.cwd(), file), 'utf8');
 
@@ -274,8 +274,8 @@ describe('P0-3 catalogue pricing permissions', () => {
       hsnCode: '3401',
       leadTimeDays: '2',
       moq: '1',
-      // Every product save must name an owner-classified category (0086 gate).
-      // A real uuid: `categories.id` is `uuid`, and the compliance gate refuses
+      // Every product save must name an existing, active category.
+      // A real uuid: `categories.id` is `uuid`, and the category gate refuses
       // a non-uuid id before it issues a read.
       categoryId: CATEGORY_ID,
       ...overrides,
@@ -284,11 +284,11 @@ describe('P0-3 catalogue pricing permissions', () => {
     return form;
   }
 
-  /** An active category a Super Admin has classified as FMCG. */
-  const ALLOWED_CATEGORY = { id: CATEGORY_ID, is_active: true, compliance_scope: 'fmcg' };
+  /** An existing, active category. */
+  const ALLOWED_CATEGORY = { id: CATEGORY_ID, is_active: true };
 
-  it('refuses a product save with no category or an unclassified one, before any write', async () => {
-    for (const categories of [[], [{ id: CATEGORY_ID, is_active: true, compliance_scope: 'unapproved' }]]) {
+  it('refuses a product save with no category or an inactive one, before any write', async () => {
+    for (const categories of [[], [{ id: CATEGORY_ID, is_active: false }]]) {
       const db = sessionClient({
         profiles: [{ id: UID, role: 'admin', full_name: 'Admin', is_active: true }],
         products: [{ id: 'p1' }],

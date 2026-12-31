@@ -3,79 +3,46 @@ import 'server-only';
 import type { createClient } from '@/lib/supabase/server';
 
 /**
- * CATEGORY / PRODUCT SALE-SCOPE GATE
- * ----------------------------------
- * The owner reported: “The selected category could not be verified for
- * compliance.” That single string was returned for THREE unrelated situations:
+ * CATEGORY GATE FOR PRODUCT WRITES
+ * -------------------------------
+ * Products may be created in any existing, active category. Category-level
+ * compliance classification (`categories.compliance_scope`, migration 0086)
+ * was retired by migration 0134 at the owner's request: a category name is
+ * not a legal classification, and the scope gate blocked ordinary catalog
+ * work. What remains is the useful part — tell the operator exactly which
+ * field is wrong (missing category, unknown id, inactive category, unreadable
+ * row) instead of a generic compliance failure.
  *
- *   (a) the category row genuinely does not exist (or the read failed);
- *   (b) the category exists but its compliance scope has not been decided;
- *   (c) the caller's session could not read the category at all.
- *
- * The product form told the operator “could not be verified”, which is not
- * actionable and looks like a broken product form even when the real cause is
- * “this category has no classification yet”. This module reports the exact
- * missing field, and — importantly — treats an unclassified category as a
- * *configuration* problem the Super Admin fixes in the catalog screen, not as
- * a reason to refuse unrelated products.
- *
- * Nothing here infers a scope from a category or product name. A name is not a
- * legal classification; `food_blocked` is refused absolutely.
+ * Product-level regulatory classification and compliance reviews (0087) are
+ * a separate workflow and are unchanged; see product-review-actions.ts.
  */
-
-/** The only product scopes that may contain saleable retail products. */
-export const ALLOWED_CATALOG_SCOPES = ['cosmetics', 'fmcg'] as const;
-export type AllowedCatalogScope = (typeof ALLOWED_CATALOG_SCOPES)[number];
-
-export type CategoryScopeDecision =
-  | 'cosmetics'
-  | 'fmcg'
-  | 'food_blocked'
-  | 'unapproved';
-
-export const CATEGORY_SCOPE_LABELS: Record<CategoryScopeDecision, string> = {
-  cosmetics: 'Cosmetics',
-  fmcg: 'FMCG (non-food)',
-  food_blocked: 'Food — not sold on this platform',
-  unapproved: 'Not classified yet',
-};
-
-export const CATEGORY_SCOPE_HINTS: Record<CategoryScopeDecision, string> = {
-  cosmetics: 'Cosmetics and personal-care categories. Requires a recorded scope reason.',
-  fmcg: 'Non-food fast-moving consumer goods. Requires a recorded scope reason.',
-  food_blocked: 'Food and beverages are outside this marketplace’s stated scope.',
-  unapproved: 'Draft taxonomy. A Super Admin must classify it before products can be published.',
-};
 
 type CategoryComplianceRow = {
   id: string;
   name: string | null;
   is_active: boolean;
-  compliance_scope: string | null;
 };
 
 export type ComplianceGate =
-  | { ok: true; scope: AllowedCatalogScope }
+  | { ok: true }
   | {
       ok: false;
       error: string;
       /** The exact column the operator must fix, for a field-level message. */
       field:
         | 'categoryId'
-        | 'categories.compliance_scope'
-        | 'categories.is_active'
-        | 'categories.compliance_scope_reason';
+        | 'categories'
+        | 'categories.is_active';
       /** Machine-readable cause so the UI can offer the fix, not just complain. */
-      cause: 'missing' | 'inactive' | 'unapproved_scope' | 'food_blocked' | 'unsupported_scope' | 'unreadable';
+      cause: 'missing' | 'inactive' | 'unreadable';
     };
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 /**
- * Friendly server-action guard for product form/import callers.
- *
- * Database triggers in 0086 remain the final authority; this only turns a raw
- * Postgres refusal into a message naming the field that is actually missing.
+ * Friendly server-action guard for product form/import callers: the category
+ * must exist and be active. (Category compliance classification was retired
+ * by migration 0134; there is no scope left to check.)
  */
 export async function checkAllowedCatalogCategory(
   supabase: Awaited<ReturnType<typeof createClient>>,
@@ -111,7 +78,7 @@ export async function checkAllowedCatalogCategory(
   }
 
   const { data, error } = await categories
-    .select('id, name, is_active, compliance_scope')
+    .select('id, name, is_active')
     .eq('id', id)
     .maybeSingle<CategoryComplianceRow>();
 
@@ -119,7 +86,7 @@ export async function checkAllowedCatalogCategory(
     return {
       ok: false,
       error: `The category could not be read (${error.message}). Check that the category still exists and try again.`,
-      field: 'categories.compliance_scope',
+      field: 'categories',
       cause: 'unreadable',
     };
   }
@@ -127,7 +94,7 @@ export async function checkAllowedCatalogCategory(
     return {
       ok: false,
       error: 'That category no longer exists. Pick another category.',
-      field: 'categories.compliance_scope',
+      field: 'categories',
       cause: 'missing',
     };
   }
@@ -140,33 +107,7 @@ export async function checkAllowedCatalogCategory(
     };
   }
 
-  const scope = (data.compliance_scope ?? 'unapproved') as CategoryScopeDecision;
-  if (scope === 'food_blocked') {
-    return {
-      ok: false,
-      error: `“${data.name ?? data.id}” is classified as food, which this marketplace does not sell. Choose a cosmetics or non-food FMCG category.`,
-      field: 'categories.compliance_scope',
-      cause: 'food_blocked',
-    };
-  }
-  if (scope === 'unapproved') {
-    return {
-      ok: false,
-      error: `The category “${data.name ?? data.id}” has no compliance classification yet (comment: categories.compliance_scope is “unapproved”, and categories.compliance_scope_reason is empty). A Super Admin must classify it as Cosmetics or FMCG, with a reason, on the category’s edit screen.`,
-      field: 'categories.compliance_scope_reason',
-      cause: 'unapproved_scope',
-    };
-  }
-  if (!ALLOWED_CATALOG_SCOPES.includes(scope as AllowedCatalogScope)) {
-    return {
-      ok: false,
-      error: `The category “${data.name ?? data.id}” has an unrecognised compliance scope (“${scope}”). A Super Admin must set it to Cosmetics or FMCG.`,
-      field: 'categories.compliance_scope',
-      cause: 'unsupported_scope',
-    };
-  }
-
-  return { ok: true, scope: scope as AllowedCatalogScope };
+return { ok: true };
 }
 
 /**
@@ -188,7 +129,7 @@ export async function checkProductCanBeSold(
     return {
       ok: false,
       error:
-        'This product cannot be published yet. It needs (1) a category classified as Cosmetics or FMCG by a Super Admin and (2) an approved, unexpired product compliance review on the product page. Both are recorded there, not in a platform-wide checklist.',
+        'This product cannot be published yet. It needs an approved, unexpired product compliance review and a regulatory classification (Cosmetics or non-food FMCG) recorded on the product page.',
     };
   }
   return { ok: true };

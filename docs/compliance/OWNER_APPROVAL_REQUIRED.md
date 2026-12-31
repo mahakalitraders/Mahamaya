@@ -22,7 +22,7 @@ Each item has: **what will happen**, **why**, **the exact command/action**, **ro
 **Why:** Supabase Free plan has **no point-in-time recovery**. A manual dump is the only recovery path. Without it, every subsequent change is irreversible.
 
 **Proposed action (owner performs; agent cannot — the connector is SELECT-only):**
-1. Follow `docs/supabase/D08_OWNER_BACKUP_GUIDE.md` to dump `gbxhmffsbsfhdrfuwurx`.
+1. Follow `docs/supabase/D08_OWNER_BACKUP_GUIDE.md` to dump `<project-ref>`.
 2. Record: artifact filename, **SHA-256**, timestamp, retention period.
 3. **Restore into an isolated project** and verify `products=103`, `orders=5`, `profiles=16`.
 

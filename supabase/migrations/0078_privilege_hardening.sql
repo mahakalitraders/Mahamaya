@@ -2,7 +2,7 @@
 -- 0078 — forward-only privilege hardening found by the repository SQL audit.
 --
 -- REVIEW ONLY. This file is NOT applied to any Supabase project. Applying it
--- to project `fhrmsrumsraprvutrpeo` is an owner decision and needs the
+-- to project `<project-ref>` is an owner decision and needs the
 -- read-only evidence in docs/SQL_AND_PAGE_AUDIT_2026-10-24.md §7 first.
 --
 -- Nothing here rewrites history, renumbers a migration, deletes a row, drops a

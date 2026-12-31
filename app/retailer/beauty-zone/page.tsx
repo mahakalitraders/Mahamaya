@@ -51,7 +51,7 @@ export default async function RetailerBeautyZonePage({
   const [catRes, brandRes, favIds, topSalesRes] = await Promise.all([
     supabase
       .from('categories')
-      .select('id, name, image_url, parent_id, compliance_scope')
+      .select('id, name, image_url, parent_id')
       .eq('is_active', true)
       .order('sort_order')
       .returns<BeautyTaxonomyNode[]>(),

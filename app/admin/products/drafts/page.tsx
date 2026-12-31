@@ -66,7 +66,6 @@ export default async function ProductDraftsPage() {
   const { data: categoryRows } = await supabase
     .from('categories')
     .select('id, name')
-    .in('compliance_scope', ['cosmetics', 'fmcg'])
     .order('name');
   const { data: brandRows } = await supabase.from('brands').select('id, name').order('name');
 

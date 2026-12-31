@@ -274,7 +274,7 @@ describe('P0-3 catalogue pricing (SEC-6)', () => {
   it('staff cannot create products, packs or pricing tiers', async () => {
     expect(
       await errorOf(db, staff, (tx) =>
-        // in an owner-classified category and inactive, so the row-level policy is what refuses it
+        // in an active category and inactive, so the row-level policy is what refuses it
         tx.query(`insert into products (sku_code, name, unit, base_price, category_id, is_active) values ('S-NEW', 'Staff Product', 'pcs', 1, $1, false)`, [draft.categoryId])
       )
     ).toMatch(/row-level security/);

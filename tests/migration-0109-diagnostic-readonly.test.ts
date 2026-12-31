@@ -15,7 +15,7 @@
  * and execution inside a `set transaction read only` transaction must succeed.
  *
  * Environment limit: PGlite is PostgreSQL 16 (WASM) with stubbed auth/storage;
- * the same blocks were executed against fhrmsrumsraprvutrpeo (PostgreSQL 17.11)
+ * the same blocks were executed against <project-ref> (PostgreSQL 17.11)
  * during the investigation — see docs/repair/MIGRATION_0109_DEPENDENCY_REPORT.md.
  */
 import { readFileSync } from 'node:fs';

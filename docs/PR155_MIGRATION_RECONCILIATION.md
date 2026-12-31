@@ -1,6 +1,6 @@
 # PR #155 — Migration Reconciliation (0123 → 0130)
 
-Production project `fhrmsrumsraprvutrpeo`, PostgreSQL **17.11**, read-only inspection on 2026-12-08.
+Production project `<project-ref>`, PostgreSQL **17.11**, read-only inspection on 2026-12-08.
 Ledger (`supabase_migrations.schema_migrations`) ends at **`0122_gaya_delivery_pins`**. Migrations
 **0123–0130 are not in the ledger**, yet several of their objects exist in the database — applied
 out-of-band, or applied and never recorded. This document reconciles, object by object, *what the

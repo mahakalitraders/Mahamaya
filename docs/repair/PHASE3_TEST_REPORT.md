@@ -88,6 +88,6 @@ All repository-wide automated security, migration, and UI contract suites ran an
 ## 4. What Was NOT Tested Against Production
 
 Per strict safety policy:
-- No migrations (`0104`–`0109`) were executed on production Supabase (`fhrmsrumsraprvutrpeo`).
+- No migrations (`0104`–`0109`) were executed on production Supabase (`<project-ref>`).
 - No production Auth users, RLS policies, environment variables, or Vercel deployments were modified.
 - No live seller accounts, paid membership plans, paid seller ads, or live payment collections were activated.

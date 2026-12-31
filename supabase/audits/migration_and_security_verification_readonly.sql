@@ -1,5 +1,5 @@
 -- ============================================================================
--- READ-ONLY audit queries — project `fhrmsrumsraprvutrpeo` (Maharani-mart).
+-- READ-ONLY audit queries — project `<project-ref>` (Maharani-mart).
 --
 -- Every statement below is a SELECT (or a VALUES/CTE inside one). There is no
 -- INSERT, UPDATE, DELETE, DDL, GRANT, REVOKE, storage write or function call

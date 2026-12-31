@@ -102,9 +102,9 @@ already written: `0132` §5 revoke.
 `MIGRATION_DEPENDENCY_AND_RECONCILIATION_FINAL.md`.
 
 **The premise-breaking discovery:** production
-(`gbxhmffsbsfhdrfuwurx`) has **no `supabase_migrations` ledger at all**. The only
+(`<project-ref>`) has **no `supabase_migrations` ledger at all**. The only
 ledger in the account belongs to the **abandoned** project
-(`fhrmsrumsraprvutrpeo`, 118 rows, stops at `0122`). So production's 225
+(`<project-ref>`, 118 rows, stops at `0122`). So production's 225
 functions / 114 tables / 590 policies were applied **out-of-band** and must be
 reconciled by **inspecting objects**, not history. `supabase db push` on
 production is **forbidden**.
@@ -133,9 +133,9 @@ Standing decisions honoured and now **justified by measurement**: 0126 skip,
 
 | question | answer |
 |---|---|
-| which ref does production use? | **`gbxhmffsbsfhdrfuwurx`** (`maharanimaa`) |
-| which ref holds the data? | **`gbxhmffsbsfhdrfuwurx`** — 16 profiles, 5 orders, 103 products |
-| the other ref? | `fhrmsrumsraprvutrpeo` — **empty shell** (0 profiles, 0 orders) |
+| which ref does production use? | **`<project-ref>`** (`maharanimaa`) |
+| which ref holds the data? | **`<project-ref>`** — 16 profiles, 5 orders, 103 products |
+| the other ref? | `<project-ref>` — **empty shell** (0 profiles, 0 orders) |
 | do they match? | **Yes** — same project |
 | stop condition? | **No** |
 | secret read? | **None** — env values are `sensitive` and were never decrypted |

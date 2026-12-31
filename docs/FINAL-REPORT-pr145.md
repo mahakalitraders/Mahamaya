@@ -96,7 +96,7 @@ Review and approval request: **`docs/MIGRATION-0114-0115-REVIEW.md`**.
   defaults, artwork CHECK rejecting `javascript:`/`data:`, the containment
   predicate, and **staff refused / admin and super admin allowed**.
 - Applied to production: **no**. No SQL has been run against
-  `fhrmsrumsraprvutrpeo`. Migration 0114 is likewise still unapplied; it is *not* a
+  `<project-ref>`. Migration 0114 is likewise still unapplied; it is *not* a
   dependency of this PR's work, only of switching the studio's ten slots on.
 
 ## 6. Quantity-first — audited, no defects found

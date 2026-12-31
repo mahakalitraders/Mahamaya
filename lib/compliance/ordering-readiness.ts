@@ -48,7 +48,7 @@ export const ORDERING_NOT_ENABLED_MESSAGE =
 
 /** Shown when only a specific product is ineligible. Never a blanket refusal. */
 export const PRODUCT_NOT_ELIGIBLE_MESSAGE =
-  'One or more items in this order cannot be sold yet because the product review or its category classification is incomplete. Remove the item, or ask the Super Admin to complete that product’s review.';
+  'One or more items in this order cannot be sold yet because the product review is incomplete. Remove the item, or ask the Super Admin to complete that product’s review.';
 
 const REQUIRED_SETTING_KEYS = ['business_profile', 'contact_grievance'] as const;
 

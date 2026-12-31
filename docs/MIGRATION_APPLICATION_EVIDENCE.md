@@ -15,7 +15,7 @@ which contains no credentials.
 ## 1. Target project identity
 
 The approving message must name the project explicitly (for example
-"apply 0074 to project `fhrmsrumsraprvutrpeo`"), so the change is bound to one
+"apply 0074 to project `<project-ref>`"), so the change is bound to one
 identifiable target and cannot be applied to "whatever is linked".
 
 Evidence to attach:

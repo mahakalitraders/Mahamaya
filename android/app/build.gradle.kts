@@ -116,7 +116,12 @@ android {
   }
 
   defaultConfig {
-    applicationId = "com.maharanitraders.app"
+    // Deliberately different from the namespace above: the original id
+    // (com.maharanitraders.app) was already registered to another app, and
+    // the owner chose the Mahamaya Traders identity. The namespace is
+    // untouched - it only names generated R/BuildConfig packages, never
+    // the store identity.
+    applicationId = "in.mahamayatraders.app"
     minSdk = 24
     targetSdk = 36
     versionCode = maharaniVersionCode

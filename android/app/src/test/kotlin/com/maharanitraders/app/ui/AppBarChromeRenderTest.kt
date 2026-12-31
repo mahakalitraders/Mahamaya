@@ -126,7 +126,7 @@ class AppBarChromeRenderTest {
   }
 
   @Test
-  fun `the ramp runs magenta to deep purple, not the other way round`() {
+  fun `the ramp runs burnt orange to mart orange, not the other way round`() {
     compose.setContent {
       MaharaniTheme {
         MahaBazarAppBarSurface(modifier = Modifier.fillMaxWidth()) {
@@ -137,11 +137,13 @@ class AppBarChromeRenderTest {
 
     val bitmap = draw()
     val y = min(bitmap.height - 1, 108)
-    // Magenta has more red than blue; deep purple has more blue than red. The
-    // gradient must begin on the magenta end, which is the approved identity.
+    // Burnt orange at the start (the deep, quiet end), brightening to mart
+    // orange at the end. The gradient must begin on the burnt end, which is
+    // the approved identity: every stop keeps white legible (previous test).
     val start = bitmap.getPixel(4, y)
     val end = bitmap.getPixel(bitmap.width - 5, y)
     assertThat(Color(start).red).isGreaterThan(Color(start).blue)
-    assertThat(Color(end).blue).isGreaterThan(Color(end).red)
+    assertThat(Color(end).red).isGreaterThan(Color(start).red)
+    assertThat(Color(end).blue).isLessThan(Color(end).red)
   }
 }

@@ -1,7 +1,7 @@
 # Security audit, repairs and independent review — 14 November 2026
 
 Scope: repository `mahakali108/Maharani-mart` at `main` `80007cc`, and the live
-Supabase project `fhrmsrumsraprvutrpeo` inspected **read-only** (catalogue
+Supabase project `<project-ref>` inspected **read-only** (catalogue
 queries only; no row of business data was read, written or changed).
 
 Nothing in this report was applied to production. Migrations 0094 and 0095 are

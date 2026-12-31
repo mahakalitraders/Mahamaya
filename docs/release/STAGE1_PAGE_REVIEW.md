@@ -311,7 +311,7 @@ run the census query in `ROLLBACK_AND_RECOVERY.md` §6.
 ## 7. Explicit statement of non-execution
 
 No migration was applied, no page was published, nothing was deployed, and no
-account was created. The live project `fhrmsrumsraprvutrpeo` still contains zero
+account was created. The live project `<project-ref>` still contains zero
 `site_page*` objects, one registry row (`seller-agreement 1.0`), zero acceptances,
 zero `auth.users` and zero `profiles`. Every statement in this document is a
 proposal awaiting the approval in `MIGRATION_0104_APPROVAL.md`,

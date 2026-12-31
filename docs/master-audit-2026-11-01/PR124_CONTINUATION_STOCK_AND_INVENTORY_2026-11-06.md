@@ -20,7 +20,7 @@ This is draft work, not a deployment or a production verification. Do not merge 
 
 ## Read-only production metadata observed on 2026-11-06
 
-Official project `fhrmsrumsraprvutrpeo` reported DB/Auth/Storage/REST healthy. Migration history lists through 0087 (0088/0089 are not deployed). Metadata query reported 104 public tables, all 104 with RLS enabled; 27 Auth tables (16 with RLS enabled); and 10 Storage tables (10 with RLS enabled). Auth internal tables are managed infrastructure; the count alone neither proves a defect nor proves their security. Earlier queries reported zero Auth users/profiles and zero Storage objects in 11 buckets at the time observed; this is not proof of backup, absence of historical data elsewhere, or a basis for a reset. No data mutations were made.
+Official project `<project-ref>` reported DB/Auth/Storage/REST healthy. Migration history lists through 0087 (0088/0089 are not deployed). Metadata query reported 104 public tables, all 104 with RLS enabled; 27 Auth tables (16 with RLS enabled); and 10 Storage tables (10 with RLS enabled). Auth internal tables are managed infrastructure; the count alone neither proves a defect nor proves their security. Earlier queries reported zero Auth users/profiles and zero Storage objects in 11 buckets at the time observed; this is not proof of backup, absence of historical data elsewhere, or a basis for a reset. No data mutations were made.
 
 Production metadata table names cover at least the following, and each requires owner-approved classification and dependency review rather than a blanket deletion:
 

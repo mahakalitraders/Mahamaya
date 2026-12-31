@@ -3,7 +3,7 @@
 **Sprint:** MAHA BAZAR — FINAL LAUNCH READINESS SPRINT (phase 3)
 **Date:** 2026-12-13
 **Scope:** Section 4. **Evidence only. No product, stock, price, cart or order was modified.**
-**Production project:** Supabase `maharanimaa` / ref `gbxhmffsbsfhdrfuwurx` (ap-south-1, PostgreSQL 17.6.1)
+**Production project:** Supabase `maharanimaa` / ref `<project-ref>` (ap-south-1, PostgreSQL 17.6.1)
 **Evidence method:** read-only `SELECT` via Supabase MCP `execute_query`, plus repository source inspection.
 
 > **Standing constraint honoured:** the six products were **not** classified by name alone, and no ingredient, manufacturer, licence or tax rate was invented. Every field below is marked **VERIFIED** (read from production or source), **ASSUMED** (inferred, unverified) or **MISSING**.
@@ -211,7 +211,7 @@ These matter because they mean the six products cannot be *silently* oversold or
 
 The seven `product_images.image_url` values are **public** Supabase Storage URLs. Reading them would give real label evidence — the single most valuable missing input.
 
-**They could not be fetched.** Outbound network access from this sandbox is restricted to an allowlist (`github.com`, `codeload.github.com`, `api.github.com`, `registry.npmjs.org`, `pypi.org`, `files.pythonhosted.org`). Requests to `gbxhmffsbsfhdrfuwurx.supabase.co:443` are dropped at the TLS handshake (`SSL_ERROR_SYSCALL` from curl, `EOF` from Python `urllib`).
+**They could not be fetched.** Outbound network access from this sandbox is restricted to an allowlist (`github.com`, `codeload.github.com`, `api.github.com`, `registry.npmjs.org`, `pypi.org`, `files.pythonhosted.org`). Requests to `<project-ref>.supabase.co:443` are dropped at the TLS handshake (`SSL_ERROR_SYSCALL` from curl, `EOF` from Python `urllib`).
 
 **This is reported as an unverified item, not silently dropped.** To close it, the owner can either:
 - open each URL in a browser and transcribe the statutory label, or

@@ -1,6 +1,6 @@
 -- ============================================================================
 -- ROLLBACK for 0133_invite_nonce_signup_proof
--- TARGET PROJECT REF: gbxhmffsbsfhdrfuwurx
+-- TARGET PROJECT REF: <project-ref>
 -- ============================================================================
 -- WHAT THIS RESTORES
 --   handle_new_user() back to the exact 0129/0132 definition: the invitation

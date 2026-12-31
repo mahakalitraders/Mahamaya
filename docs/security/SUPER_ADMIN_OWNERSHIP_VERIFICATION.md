@@ -2,7 +2,7 @@
 
 **Status:** `⛔ OWNERSHIP UNVERIFIED — production account is in active use by another identity`
 **Date:** 2026-12-13 · **Base HEAD:** `9ba9c03`
-**Production project:** `gbxhmffsbsfhdrfuwurx`
+**Production project:** `<project-ref>`
 **Production changes: NONE.** No role change, no account created, no credential
 reset, **no login attempted**.
 

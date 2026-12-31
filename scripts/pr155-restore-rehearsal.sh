@@ -44,7 +44,7 @@ say "baseline: $BASELINE_FILE"
 # Refuse to verify production: a restore rehearsal must never point at the live
 # project. This is a substring check on the pooler/db host, not a guarantee.
 case "$DATABASE_URL" in
-  *fhrmsrumsraprvutrpeo*|*supabase.co*|*supabase.com*)
+  *supabase.co*|*supabase.com*)
     die "DATABASE_URL looks like the hosted project. The rehearsal must target an isolated local PostgreSQL 17." ;;
 esac
 

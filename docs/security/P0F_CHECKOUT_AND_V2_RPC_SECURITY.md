@@ -2,7 +2,7 @@
 
 **Status:** `✅ v2 IS NOT EXPLOITABLE — grant over-broad, guard holds; 0132 closes it`
 **Date:** 2026-12-13 · **Base HEAD:** `9ba9c03`
-**Production project:** `gbxhmffsbsfhdrfuwurx`
+**Production project:** `<project-ref>`
 **Production changes: NONE. No grant was altered.**
 **Tests added:** `tests/p0f-v2-rpc-guard-db.test.ts` — **11/11 passing**
 

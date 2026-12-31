@@ -1,4 +1,4 @@
-# ROLLBACK AND RECOVERY PLAN — `maharanimaa` (`gbxhmffsbsfhdrfuwurx`)
+# ROLLBACK AND RECOVERY PLAN — `maharanimaa` (`<project-ref>`)
 
 **Nothing in this plan has been executed.** Production changes so far: **NONE**.
 

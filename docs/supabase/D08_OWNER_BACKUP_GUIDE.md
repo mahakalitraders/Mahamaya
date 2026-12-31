@@ -2,7 +2,7 @@
 
 **Status:** `⛔ D-08 BLOCKED — owner must execute; no artifact exists yet`
 **Date:** 2026-12-13 · **Base HEAD:** `9ba9c03`
-**Production project:** `maharanimaa` / `gbxhmffsbsfhdrfuwurx` · **PostgreSQL 17.6.1.155**
+**Production project:** `maharanimaa` / `<project-ref>` · **PostgreSQL 17.6.1.155**
 **Production changes: NONE. No dump, restore or schema action was attempted.**
 
 This is the step-by-step the owner follows. Everything here is **owner-run on the

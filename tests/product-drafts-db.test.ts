@@ -61,20 +61,15 @@ async function makeRole(db: Db, role: string, name = `${role} fixture`): Promise
   return id;
 }
 
-async function seedCategory(db: Db, scope: string, superAdminId: string): Promise<string> {
+async function seedCategory(db: Db, scope: string): Promise<string> {
+  // Category compliance classification was retired by 0134: any active
+  // category may hold products, so there is no scope to stamp. The `scope`
+  // label survives only to keep fixture names readable across the suite.
   const { rows } = await db.query<{ id: string }>(
     `insert into categories (name, is_active) values ($1, true) returning id`,
     [`Draft ${scope} ${Math.random().toString(36).slice(2, 8)}`]
   );
-  const id = rows[0]!.id;
-  await as(db, superAdminId, (tx) =>
-    tx.query(
-      `update categories set compliance_scope = $2, compliance_scope_reason = 'Fixture: owner-reviewed test category'
-        where id = $1`,
-      [id, scope]
-    )
-  );
-  return id;
+  return rows[0]!.id;
 }
 
 let actors: Actors;
@@ -96,9 +91,9 @@ beforeAll(async () => {
   const salesman = await createUser(db, 'salesman', 'Salesman fixture');
   const retailer = await createUser(db, 'retailer', 'Retailer fixture');
   const chartered_accountant = await makeRole(db, 'chartered_accountant', 'CA fixture');
-  const cosmeticsCategory = await seedCategory(db, 'cosmetics', superAdmin);
-  const fmcgCategory = await seedCategory(db, 'fmcg', superAdmin);
-  const foodCategory = await seedCategory(db, 'food_blocked', superAdmin);
+  const cosmeticsCategory = await seedCategory(db, 'cosmetics');
+  const fmcgCategory = await seedCategory(db, 'fmcg');
+  const foodCategory = await seedCategory(db, 'food_blocked');
   const { rows: brandRows } = await db.query<{ id: string }>(
     `insert into brands (name) values ($1) returning id`,
     [`Draft brand ${Math.random().toString(36).slice(2, 8)}`]
@@ -364,17 +359,22 @@ describe('submit_product_draft', () => {
     expect(rows[0]!.submitted_at).not.toBeNull();
   });
 
-  it('refuses a draft with no category, and refuses a food-blocked category', async () => {
+  it('refuses a draft with no category; any active category can be submitted', async () => {
     const { db, businessAdmin, foodCategory } = actors;
     const noCategory = await createDraftAs(db, businessAdmin);
     expect(await errText(db, businessAdmin, (tx) => tx.query(`select public.submit_product_draft($1)`, [noCategory]))).toMatch(
       /DRAFT_INCOMPLETE/
     );
 
+    // 0134 retired category classification: even the category that used to be
+    // seeded as food_blocked submits like any other active category.
     const food = await createDraftAs(db, businessAdmin, { categoryId: foodCategory });
-    expect(await errText(db, businessAdmin, (tx) => tx.query(`select public.submit_product_draft($1)`, [food]))).toMatch(
-      /CATALOG_CATEGORY_BLOCKED/
+    await submitAs(db, businessAdmin, food);
+    const { rows } = await db.query<{ status: string }>(
+      `select status from product_drafts where id = $1`,
+      [food]
     );
+    expect(rows[0]!.status).toBe('submitted');
   });
 
   it.each(ROLE_FIELDS.filter((role) => role !== 'business_admin'))(
@@ -636,7 +636,7 @@ describe('rollback', () => {
     rollbackDb = await createMigratedDb();
     rollbackSuperAdmin = await createUser(rollbackDb, 'super_admin', 'Owner (rollback fixture)');
     rollbackBusinessAdmin = await makeRole(rollbackDb, 'business_admin', 'BA (rollback fixture)');
-    rollbackCategory = await seedCategory(rollbackDb, 'cosmetics', rollbackSuperAdmin);
+    rollbackCategory = await seedCategory(rollbackDb, 'cosmetics');
   }, 180_000);
 
   it('removes 0130 and leaves products, packs and the rest of the chain intact', async () => {
