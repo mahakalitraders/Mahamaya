@@ -136,7 +136,7 @@ interface ManifestOptions {
 }
 
 function binaryManifest(options: ManifestOptions = {}): Buffer {
-  const packageName = options.packageName ?? 'in.maharanitraders.app';
+  const packageName = options.packageName ?? 'in.mahamayatraders.app';
   const versionCode = options.versionCode ?? 2;
   const versionName = options.versionName ?? '1.0.1';
   const minSdk = options.minSdk ?? 24;
@@ -283,7 +283,7 @@ function makeApk(options: ManifestOptions & { certificate?: Buffer; signed?: boo
 }
 
 const expected = {
-  packageName: 'in.maharanitraders.app',
+  packageName: 'in.mahamayatraders.app',
   versionCode: 2,
   versionName: '1.0.1',
 };
@@ -296,7 +296,7 @@ describe('APK inspection', () => {
 
     expect(result.ok).toBe(true);
     if (!result.ok) return;
-    expect(result.packageName).toBe('in.maharanitraders.app');
+    expect(result.packageName).toBe('in.mahamayatraders.app');
     expect(result.versionCode).toBe(2);
     expect(result.versionName).toBe('1.0.1');
     expect(result.minSdk).toBe(24);

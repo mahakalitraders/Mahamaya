@@ -176,7 +176,7 @@ describe('2. the Gradle build derives the version instead of hardcoding it', () 
   });
 
   it('keeps the shipped application identity stable', () => {
-    expect(GRADLE).toContain('applicationId = "in.maharanitraders.app"');
+    expect(GRADLE).toContain('applicationId = "in.mahamayatraders.app"');
     expect(GRADLE).toContain('namespace = "com.maharanitraders.app"');
   });
 });
@@ -341,7 +341,7 @@ describe('4. CI verifies the real artifact and cannot mislabel an unsigned build
     expect(WORKFLOW).toContain('testDebugUnitTest');
     expect(WORKFLOW).toContain('lintDebug');
     expect(WORKFLOW).toContain('assembleDebug');
-    expect(WORKFLOW).toContain("package: name='in.maharanitraders.app'");
+    expect(WORKFLOW).toContain("package: name='in.mahamayatraders.app'");
   });
 });
 

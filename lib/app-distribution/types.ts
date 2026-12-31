@@ -17,7 +17,7 @@
  * android/app/build.gradle.kts. (That file's namespace is a different,
  * internal-only value and stays as-is.)
  */
-export const ANDROID_PACKAGE_NAME = 'in.maharanitraders.app' as const;
+export const ANDROID_PACKAGE_NAME = 'in.mahamayatraders.app' as const;
 export const ANDROID_MIN_SDK = 24 as const;
 export const ANDROID_MIN_VERSION_LABEL = 'Android 7.0 (Nougat) or newer' as const;
 export const APP_RELEASE_BUCKET = 'app-releases' as const;

@@ -278,7 +278,7 @@ describe('6. Native Android APK build prerequisites', () => {
   it('the Android deliverable is the native Kotlin project, with the wrapper fully retired', () => {
     // Native project must exist and declare the shipped identity.
     const gradle = read('android/app/build.gradle.kts');
-    expect(gradle).toContain('applicationId = "in.maharanitraders.app"');
+    expect(gradle).toContain('applicationId = "in.mahamayatraders.app"');
     expect(read('android/settings.gradle.kts')).toContain('include(":app")');
     expect(read('android/gradle/wrapper/gradle-wrapper.properties')).toContain('gradle-9.1.0-bin.zip');
 
@@ -319,7 +319,7 @@ describe('6. Native Android APK build prerequisites', () => {
     expect(workflow).toContain('assembleDebug');
     expect(workflow).toContain('testDebugUnitTest');
     expect(workflow).toContain('lintDebug');
-    expect(workflow).toContain("in.maharanitraders.app");
+    expect(workflow).toContain("in.mahamayatraders.app");
     expect(workflow).not.toMatch(/npx\s+cap\s|cap\s+add\s+android/);
   });
 });
