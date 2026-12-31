@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { UPI_ID_REGEX } from '@/lib/payments/upi';
 
 export type BusinessType = 'proprietorship' | 'partnership' | 'llp' | 'pvt_ltd' | 'public_ltd' | 'other';
 export type VerificationStatus = 'unverified' | 'pending_verification' | 'verified' | 'rejected';
@@ -9,6 +10,13 @@ export interface BusinessProfileConfig {
   businessType: BusinessType;
   gstin: string | null;
   pan: string | null;
+  /**
+   * Business UPI ID (VPA) shown to retailers as a "Pay via UPI" deep link
+   * on their orders. Null hides the button entirely. Owner-set in Business
+   * Settings; payments settle directly in the business bank account and
+   * are confirmed by staff through the existing payment workflow.
+   */
+  upiId: string | null;
   registrationState: string;
   registeredAddress: string;
   verificationStatus: VerificationStatus;
@@ -160,6 +168,15 @@ export const businessProfileSchema = z.object({
     .regex(/^[A-Z]{5}[0-9]{4}[A-Z]{1}$/, 'Enter a valid 10-character PAN.')
     .nullable()
     .or(z.literal('')),
+  // Optional for stored payloads written before this field existed; the
+  // save action normalizes blank/null to null (button hidden).
+  upiId: z
+    .string()
+    .trim()
+    .regex(UPI_ID_REGEX, 'Enter a valid UPI ID (for example shop@paytm), or leave it blank.')
+    .nullable()
+    .or(z.literal(''))
+    .optional(),
   registrationState: z.string().trim().min(2, 'Registration state is required.'),
   registeredAddress: z
     .string()

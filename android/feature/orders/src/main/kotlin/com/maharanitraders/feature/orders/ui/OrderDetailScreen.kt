@@ -7,6 +7,8 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -28,6 +30,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -55,6 +58,7 @@ object OrderDetailTags {
   const val DELIVERY = "order_detail_delivery"
   const val ERROR = "order_detail_error"
   const val CANCEL = "order_detail_cancel"
+  const val PAY_UPI = "order_detail_pay_upi"
   /** The list of lines a reorder could not add, each with the server's reason. */
   const val REORDER_SKIPPED = "order_detail_reorder_skipped"
 }
@@ -143,6 +147,7 @@ fun OrderDetailContent(
   onOpenCancel: () -> Unit = {},
   modifier: Modifier = Modifier,
 ) {
+  val context = LocalContext.current
   val order = state.order
   if (state.loading && order == null) {
     LoadingState("Loading this order…", modifier)
@@ -201,6 +206,20 @@ fun OrderDetailContent(
         }
         order.coinsRefundedPaise?.takeIf { it > 0 && !order.coinsRefunded }?.let { refunded ->
           DetailAmountRow("Coins refunded", refunded)
+        }
+        order.payment?.takeIf { it.upiId.isNotBlank() && it.amountPaise > 0 }?.let { payment ->
+          Spacer(Modifier.height(MaharaniDimens.spaceSm))
+          Button(
+            onClick = { openUpiPayment(context, payment, note = "Order ${order.orderNumber}") },
+            modifier = Modifier.fillMaxWidth().testTag(OrderDetailTags.PAY_UPI),
+          ) {
+            Text("Pay via UPI")
+          }
+          Text(
+            "Opens your UPI app with the amount filled in. Share the payment reference with your salesman to confirm this order's payment.",
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+          )
         }
       }
     }

@@ -69,6 +69,7 @@ export async function updateBusinessProfileAction(
       ...parsed.data,
       gstin: parsed.data.gstin || null,
       pan: parsed.data.pan || null,
+      upiId: parsed.data.upiId || null,
       updatedAt: new Date().toISOString(),
       updatedBy: user.id,
     };

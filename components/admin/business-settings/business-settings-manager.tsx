@@ -189,6 +189,18 @@ export function BusinessSettingsManager({
             />
           </div>
 
+          <div>
+            <label className="text-xs font-semibold text-slate-700">UPI ID for retailer payments</label>
+            <input
+              type="text"
+              placeholder="e.g. maharanitraders@paytm"
+              value={business.upiId ?? ''}
+              onChange={(e) => setBusiness({ ...business, upiId: e.target.value.trim() })}
+              className="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm font-mono text-slate-900 focus:border-primary-500 focus:outline-none"
+            />
+            <p className="mt-1 text-[11px] text-slate-500">Retailers see a “Pay via UPI” button on their orders when this is set. Leave blank to hide it.</p>
+          </div>
+
           <div className="sm:col-span-2">
             <label className="text-xs font-semibold text-slate-700">Registered Office Address</label>
             <textarea

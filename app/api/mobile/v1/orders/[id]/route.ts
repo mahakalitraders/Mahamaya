@@ -7,7 +7,10 @@ import {
   type MobileOrderStatusEntry,
 } from '@/lib/mobile/order-data';
 import { getOrderCoinMovement } from '@/lib/coins/server';
-import { createClient } from '@/lib/supabase/server';
+import { createClient, createServiceRoleClient } from '@/lib/supabase/server';
+import { isValidUpiId } from '@/lib/payments/upi';
+import { toPaise } from '@/lib/retailer/case-pricing';
+import type { MobileOrderPaymentInfo } from '@/lib/mobile/order-data';
 
 export const dynamic = 'force-dynamic';
 
@@ -77,7 +80,37 @@ export async function GET(
       logServerError('orders.detail.ledger', requestId, ledgerError);
     }
 
-    return jsonOk(serializeMobileOrder(data, { statusHistory, coinMovement }), { requestId });
+    // Optional "Pay via UPI" deep link (detail-only). The business UPI ID
+    // is owner-configured in Business Settings and read through the service
+    // role because the settings row is not retailer-readable. Any failure
+    // degrades to no payment block — the order itself is never at risk.
+    let payment: MobileOrderPaymentInfo | null = null;
+    if (data.grand_total > 0 && data.status !== 'cancelled' && data.status !== 'returned') {
+      try {
+        const service = createServiceRoleClient();
+        const { data: setting } = await service
+          .from('platform_settings' as never)
+          .select('value')
+          .eq('key', 'business_profile')
+          .maybeSingle();
+        const profile = ((setting as { value?: Record<string, unknown> } | null)?.value ?? {}) as Record<
+          string,
+          unknown
+        >;
+        const upiId = profile.upiId;
+        if (isValidUpiId(upiId)) {
+          payment = {
+            upiId,
+            payeeName: typeof profile.publicBrandName === 'string' ? profile.publicBrandName : '',
+            amountPaise: toPaise(Number(data.grand_total)),
+          };
+        }
+      } catch (settingsError) {
+        logServerError('orders.detail.paymentsettings', requestId, settingsError);
+      }
+    }
+
+    return jsonOk(serializeMobileOrder(data, { statusHistory, coinMovement, payment }), { requestId });
   } catch (cause) {
     logServerError('orders.detail', requestId, cause);
     return jsonError('database_unavailable', 'This order could not be loaded. Please try again.', {
