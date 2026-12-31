@@ -232,8 +232,10 @@ describe('Migration Validation — Production Baseline (0103) -> Upgrade (0104�
     // `invited_at` with a nonce-bound proof for invitations, because the Auth
     // server sets invited_at in a LATER update than the INSERT that fires the
     // signup trigger.
+    // 0134 retires the 0086 category compliance classification feature
+    // end-to-end (trigger, RLS term, eligibility coupling, columns).
     // Bumping this pin deliberately asserts the highest migration number.
-    expect(maxNum).toBe(133);
+    expect(maxNum).toBe(134);
 
     // Verify rollback scripts exist for schema/data migrations in 0104–0109
     // (0107 is a pure column-privilege security lockdown and intentionally omits a rollback)
