@@ -49,7 +49,7 @@ The release APK shrank 12 bytes against the previously recorded 2,849,737, which
 is the `versionName` change from `1.0.0-phase-b` to `1.0.0`. No code, dependency,
 ABI or resource was removed to reach these numbers.
 
-`applicationId` is asserted as `com.maharanitraders.app` by `aapt dump badging`,
+`applicationId` is asserted as `in.maharanitraders.app` by `aapt dump badging`,
 and `versionName`/`versionCode` are now read back out of the artifact and
 compared with `android/version.properties` (§2).
 
@@ -320,7 +320,7 @@ early — [reference](https://github.com/KingNarmar/horus_system/issues/199)):
 Technical, already satisfied and worth re-verifying on the signed artifact:
 
 - [x] `targetSdk = 36`, `compileSdk = 36`, `minSdk = 24`.
-- [x] `applicationId = com.maharanitraders.app`.
+- [x] `applicationId = in.maharanitraders.app`.
 - [x] R8 full mode + resource shrinking; `proguard-rules.pro` keep rules.
 - [x] `lint { abortOnError = true }` — lint errors fail the build.
 - [ ] Android 16 behaviour changes exercised on a real device: edge-to-edge

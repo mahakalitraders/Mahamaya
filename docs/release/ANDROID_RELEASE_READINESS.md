@@ -137,7 +137,7 @@ None of these has ever been executed. Each is a claim waiting to be tested; mark
 | # | Case | Expected | Run |
 |---|---|---|---|
 | A1 | Install the debug APK on a clean device (Android 7.0 / API 24 minimum) | installs, launches to splash then sign-in | ☐ |
-| A2 | Settings → Apps → version | `1.0.0`, package `com.maharanitraders.app` | ☐ |
+| A2 | Settings → Apps → version | `1.0.0`, package `in.maharanitraders.app` | ☐ |
 | A3 | Install over an older build with a higher `versionCode` | installs and keeps the session | ☐ |
 | A4 | Airplane mode, cold start | an explicit offline message, no crash, no blank screen | ☐ |
 

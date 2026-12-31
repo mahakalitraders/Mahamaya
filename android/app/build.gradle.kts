@@ -116,7 +116,11 @@ android {
   }
 
   defaultConfig {
-    applicationId = "com.maharanitraders.app"
+    // Deliberately different from the namespace above: the old id was
+    // already registered to another app, so store/device installs resolve
+    // to the wrong app. The namespace is untouched - it only names the
+    // generated R/BuildConfig packages, never the store identity.
+    applicationId = "in.maharanitraders.app"
     minSdk = 24
     targetSdk = 36
     versionCode = maharaniVersionCode

@@ -86,7 +86,7 @@ exactly the requested command. Its `android` job (after a `web` job that runs
    the same bundle as a PR comment (`### Android CI diagnostics — <sha>`);
 8. verifies APK identity:
    `"$ANDROID_HOME/build-tools/36.0.0/aapt" dump badging android/app/build/outputs/apk/debug/app-debug.apk`
-   must contain `package: name='com.maharanitraders.app'`;
+   must contain `package: name='in.maharanitraders.app'`;
 9. uploads artifacts `maharani-traders-debug-apk`
    (`android/app/build/outputs/apk/debug/app-debug.apk`),
    `android-build-diagnostics`, and `android-reports`
@@ -151,7 +151,7 @@ code alone:
 ls -l android/app/build/outputs/apk/debug/app-debug.apk
 "$ANDROID_HOME/build-tools/36.0.0/aapt" dump badging \
   android/app/build/outputs/apk/debug/app-debug.apk | head -3
-#   package: name='com.maharanitraders.app' versionCode='…' versionName='…'
+#   package: name='in.maharanitraders.app' versionCode='…' versionName='…'
 adb install -r android/app/build/outputs/apk/debug/app-debug.apk
 ```
 
@@ -263,7 +263,7 @@ Treat §2/§3 as the only path to a real verdict.
 
 - [ ] CI `android` job green on `arena/01a100c2-maharani-mart`
 - [ ] `maharani-traders-debug-apk` artifact downloaded, `aapt dump badging` shows
-      `package: name='com.maharanitraders.app'`
+      `package: name='in.maharanitraders.app'`
 - [ ] Installed on an API 24 and an API 36 device/emulator
 - [ ] Walked Home → Categories → Catalogue → PDP → Account against a real backend
       (banners, categories, brands, products, per-pack pricing, stock, slabs)

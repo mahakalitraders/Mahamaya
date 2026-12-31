@@ -92,7 +92,7 @@ export default async function DownloadPage({
                 </div>
                 <div className="rounded-2xl bg-ink-50 p-3">
                   <dt className="text-xs text-ink-500">Package</dt>
-                  <dd className="mt-0.5 break-all font-semibold text-ink-950">com.maharanitraders.app</dd>
+                  <dd className="mt-0.5 break-all font-semibold text-ink-950">in.maharanitraders.app</dd>
                 </div>
               </dl>
 

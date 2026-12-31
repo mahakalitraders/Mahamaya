@@ -140,7 +140,7 @@ describe('mobile safety of the premium upgrade surface', () => {
     }
 
     const gradle = read('android/app/build.gradle.kts');
-    expect(gradle).toContain('applicationId = "com.maharanitraders.app"');
+    expect(gradle).toContain('applicationId = "in.maharanitraders.app"');
     const manifest = read('android/app/src/main/AndroidManifest.xml');
     expect(manifest).not.toMatch(/android\.webkit|WebView|loadUrl\(/);
   });

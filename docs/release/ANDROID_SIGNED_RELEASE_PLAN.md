@@ -11,7 +11,7 @@ its size tables or its Play-account analysis — it points at them).
 
 | Fact | Value | Source |
 |---|---|---|
-| Application id | `com.maharanitraders.app` | `android/app/build.gradle.kts` |
+| Application id | `in.maharanitraders.app` | `android/app/build.gradle.kts` |
 | Version | `1.0.0`, `versionCode 1` | `android/version.properties` |
 | SDK | minSdk 24, targetSdk 36, compileSdk 36 | build file |
 | Default API base | `https://maharanitraders.vercel.app/` | build file |
@@ -123,7 +123,7 @@ A1–A4 and C1–C9 against it — a debug build is not evidence about a release
 | # | Case | Expected |
 |---|---|---|
 | A1 | Clean install, Android 7.0 (API 24) and Android 15/16 | installs, launches, no crash |
-| A2 | Settings → Apps → Maharani | version `1.0.0`, package `com.maharanitraders.app` |
+| A2 | Settings → Apps → Maharani | version `1.0.0`, package `in.maharanitraders.app` |
 | A3 | Install a build with a higher `versionCode` | installs, session survives |
 | A4 | Install a build signed with a different key | fails with `INSTALL_FAILED_UPDATE_INCOMPATIBLE` (proof the key matters) |
 | A5 | Airplane mode, cold start | explicit offline state, no blank screen |

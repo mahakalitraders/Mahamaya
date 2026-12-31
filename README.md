@@ -139,7 +139,7 @@ middleware.ts                  # Role-based route protection (runs on every requ
 ## 5b. Android app (`Maharani Traders`) — native Kotlin/Compose
 
 The Android deliverable is a **fully native Kotlin/Jetpack Compose application**
-(package `com.maharanitraders.app`) that talks to this Next.js backend over
+(package `in.maharanitraders.app`) that talks to this Next.js backend over
 `/api/mobile/v1` and reuses the existing Supabase Auth/Postgres/RLS/Storage. No
 business logic is duplicated in the app — the server stays authoritative for
 pricing, GST, stock, orders, coins, roles and RLS, and the app never receives a
