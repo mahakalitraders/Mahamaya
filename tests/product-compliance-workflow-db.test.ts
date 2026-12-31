@@ -19,20 +19,15 @@ import { as, createMigratedDb, createUser, errorOf, type Db } from './helpers/pg
  * creates the row then classifies it AS that Super Admin — the same path the
  * real admin UI takes.
  */
-async function seedCategory(db: Db, scope: string, superAdminId: string): Promise<string> {
+async function seedCategory(db: Db, scope: string): Promise<string> {
+  // Category compliance classification was retired by 0134: any active
+  // category may hold products, so there is no scope to stamp. The `scope`
+  // label survives only to keep fixture names readable across the suite.
   const { rows } = await db.query<{ id: string }>(
     `insert into categories (name, is_active) values ($1, true) returning id`,
     [`Category ${scope} ${Math.random().toString(36).slice(2, 8)}`],
   );
-  const id = rows[0]!.id;
-  await as(db, superAdminId, (tx) =>
-    tx.query(
-      `update categories set compliance_scope = $2, compliance_scope_reason = 'Fixture: owner-reviewed test category'
-        where id = $1`,
-      [id, scope],
-    ),
-  );
-  return id;
+  return rows[0]!.id;
 }
 
 async function seedProduct(db: Db, categoryId: string, createdBy: string): Promise<string> {
@@ -57,7 +52,7 @@ describe('product compliance review → publication', () => {
     const db: Db = await createMigratedDb();
     try {
       const admin = await createUser(db, 'super_admin');
-      const categoryId = await seedCategory(db, 'fmcg', admin);
+      const categoryId = await seedCategory(db, 'fmcg');
       const productId = await seedProduct(db, categoryId, admin);
 
       const { rows } = await db.query<{ eligible: boolean }>(
@@ -74,7 +69,7 @@ describe('product compliance review → publication', () => {
     const db: Db = await createMigratedDb();
     try {
       const admin = await createUser(db, 'super_admin');
-      const categoryId = await seedCategory(db, 'fmcg', admin);
+      const categoryId = await seedCategory(db, 'fmcg');
       const productId = await seedProduct(db, categoryId, admin);
 
       await db.query(
@@ -100,7 +95,7 @@ describe('product compliance review → publication', () => {
     const db: Db = await createMigratedDb();
     try {
       const admin = await createUser(db, 'super_admin');
-      const categoryId = await seedCategory(db, 'fmcg', admin);
+      const categoryId = await seedCategory(db, 'fmcg');
       const productId = await seedProduct(db, categoryId, admin);
 
       // 1. The review the new UI records.
@@ -172,7 +167,7 @@ describe('product compliance review → publication', () => {
     try {
       const superAdmin = await createUser(db, 'super_admin');
       const plainAdmin = await createUser(db, 'admin');
-      const categoryId = await seedCategory(db, 'fmcg', superAdmin);
+      const categoryId = await seedCategory(db, 'fmcg');
       const productId = await seedProduct(db, categoryId, superAdmin);
 
       await db.query(
@@ -204,7 +199,7 @@ describe('product compliance review → publication', () => {
     const db: Db = await createMigratedDb();
     try {
       const admin = await createUser(db, 'super_admin');
-      const categoryId = await seedCategory(db, 'fmcg', admin);
+      const categoryId = await seedCategory(db, 'fmcg');
       const productId = await seedProduct(db, categoryId, admin);
 
       await db.query(
@@ -229,7 +224,7 @@ describe('product compliance review → publication', () => {
     const db: Db = await createMigratedDb();
     try {
       const admin = await createUser(db, 'super_admin');
-      const categoryId = await seedCategory(db, 'fmcg', admin);
+      const categoryId = await seedCategory(db, 'fmcg');
       const productId = await seedProduct(db, categoryId, admin);
 
       const message = await errorOf(db, admin, (tx) =>
@@ -246,23 +241,32 @@ describe('product compliance review → publication', () => {
     }
   });
 
-  it('blocks a food category from being used for a product', async () => {
+  it('allows drafting a product in any active category, but it is not sale-eligible', async () => {
     const db: Db = await createMigratedDb();
     try {
       const admin = await createUser(db, 'super_admin');
-      const categoryId = await seedCategory(db, 'food_blocked', admin);
+      const categoryId = await seedCategory(db, 'food_blocked');
       const brandId = await seedBrand(db);
 
-      const message = await errorOf(db, admin, (tx) =>
-        tx.query(
+      const created = await as(db, admin, async (tx) => {
+        const { rows } = await tx.query<{ id: string }>(
           `insert into products (name, brand_id, category_id, unit, units_per_case, base_price, is_active, created_by)
-           values ('Food item', $1, $2, 'piece', 1, 50, false, $3)`,
+           values ('Food item', $1, $2, 'piece', 1, 50, false, $3) returning id`,
           [brandId, categoryId, admin],
-        ),
-      );
-      // 0086 refuses any product whose category is not owner-classified
-      // Cosmetics/FMCG; a food-blocked category is refused here.
-      expect(message).toMatch(/CATALOG_CATEGORY_BLOCKED|owner-classified|food/i);
+        );
+        return rows[0]!.id;
+      });
+      // 0134 retired category classification: drafting into any active
+      // category is allowed. What still blocks sale is the product's own
+      // regulatory classification/review, so it is not sale-eligible.
+      const eligible = await as(db, admin, async (tx) => {
+        const { rows } = await tx.query<{ eligible: boolean }>(
+          `select public.product_is_sale_eligible($1) as eligible`,
+          [created],
+        );
+        return rows[0]!.eligible;
+      });
+      expect(eligible).toBe(false);
     } finally {
       await db.close();
     }
@@ -293,7 +297,7 @@ describe('published product reaches the retailer catalogue', () => {
       // Approve the retailer so it is an active account (0052 policies).
       await db.query(`update retailers set status = 'active' where id = $1`, [retailer]);
 
-      const categoryId = await seedCategory(db, 'fmcg', admin);
+      const categoryId = await seedCategory(db, 'fmcg');
       const { rows: products } = await db.query<{ id: string }>(
         `insert into products (name, category_id, unit, units_per_case, base_price, is_active, created_by)
          values ('Catalogue product', $1, 'piece', 1, 100, false, $2) returning id`,

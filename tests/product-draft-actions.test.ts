@@ -352,7 +352,7 @@ describe('humaniseDraftError', () => {
     expect(humaniseDraftError('DRAFT_WORKFLOW_RPC_ONLY: nope')).toMatch(/cannot approve or publish itself/);
     expect(humaniseDraftError('DRAFT_LOCKED: nope')).toMatch(/read-only/);
     expect(humaniseDraftError('DRAFT_STATE: nope')).toMatch(/current state/);
-    expect(humaniseDraftError('CATALOG_CATEGORY_BLOCKED: nope')).toMatch(/Cosmetics and non-food FMCG/);
+    expect(humaniseDraftError('CATALOG_CATEGORY_BLOCKED: nope')).toBe('CATALOG_CATEGORY_BLOCKED: nope');
     expect(humaniseDraftError('DRAFT_PACKS_REQUIRED: nope')).toMatch(/pack needs a name/);
     expect(humaniseDraftError('some other database error')).toBe('some other database error');
     expect(humaniseDraftError(undefined)).toMatch(/Something went wrong/);

@@ -273,13 +273,8 @@ export async function createPack(
   { gstPercent = 18, moq = 1, unitsPerCase = 10, active = true, publish = true } = {}
 ): Promise<PackFixture> {
   const tag = randomUUID().slice(0, 8);
-  const reviewer = await fixtureSuperAdmin(db);
   const { rows: cat } = await db.query<{ id: string }>(`insert into categories (name) values ($1) returning id`, [`Cat ${tag}`]);
   const { rows: brand } = await db.query<{ id: string }>(`insert into brands (name) values ($1) returning id`, [`Brand ${tag}`]);
-  await as(db, reviewer, (tx) => tx.query(
-    `update categories set compliance_scope = 'fmcg', compliance_scope_reason = 'Fixture: owner-reviewed FMCG category' where id = $1`,
-    [cat[0]!.id]
-  ));
   const { rows: product } = await db.query<{ id: string }>(
     `insert into products (sku_code, name, unit, base_price, gst_percent, category_id, brand_id, is_active)
      values ($1, $2, 'pcs', 100, $3, $4, $5, false) returning id`,
@@ -342,14 +337,11 @@ export async function reviseProduct(db: Db, productId: string, edit: () => Promi
   await publishProduct(db, productId);
 }
 
-/** A category an owner has classified as FMCG, so products may be placed in it. */
+/** A plain active category fixture. (Category compliance classification was
+ * retired by 0134 — any active category may hold products, so there is no
+ * scope to stamp. The historical name is kept for fixture compatibility.) */
 export async function createClassifiedCategory(db: Db, name: string): Promise<string> {
-  const reviewer = await fixtureSuperAdmin(db);
   const { rows } = await db.query<{ id: string }>(`insert into categories (name) values ($1) returning id`, [name]);
-  await as(db, reviewer, (tx) => tx.query(
-    `update categories set compliance_scope = 'fmcg', compliance_scope_reason = 'Fixture: owner-reviewed FMCG category' where id = $1`,
-    [rows[0]!.id]
-  ));
   return rows[0]!.id;
 }
 

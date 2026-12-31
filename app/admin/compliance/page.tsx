@@ -16,7 +16,6 @@ import { redirect } from 'next/navigation';
  * The compliance work itself did not go away — it moved to `docs/compliance/`
  * (dated register, owners, deadlines, blockers) and to the per-record surfaces
  * that actually decide whether something can be sold:
- *   • /admin/catalog/categories/[id]  → category classification
  *   • /admin/products/[id]            → per-product compliance review
  *   • /admin/content/business         → seller identity + grievance contacts
  *   • /admin/products                  → publish-time eligibility refusal

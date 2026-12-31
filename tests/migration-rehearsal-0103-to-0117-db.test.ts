@@ -81,6 +81,9 @@ const LAUNCH_CHAIN = [
   // Invitation signup: the nonce-bound proof that replaces invited_at, which
   // the Auth server writes only AFTER the insert that fires the trigger.
   '0133_invite_nonce_signup_proof.sql',
+  // Retires the 0086 category compliance classification feature end-to-end:
+  // trigger, RLS term, sale-eligibility coupling and the columns themselves.
+  '0134_retire_category_compliance_classification.sql',
 ];
 
 /** Objects the production page and the two PRs depend on. */

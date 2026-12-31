@@ -29,11 +29,6 @@ async function seedApprovedProductAndSeller(): Promise<void> {
     [`Household care test category ${suffix}`]
   );
   const categoryId = categories[0]!.id;
-  await asSuper((tx) => tx.query(
-    `update categories set compliance_scope = 'fmcg', compliance_scope_reason = 'Owner-reviewed non-food test category'
-      where id = $1`, [categoryId]
-  ));
-
   const { rows: products } = await db.query<{ id: string }>(
     `insert into products (sku_code, name, unit, base_price, gst_percent, category_id, is_active)
      values ($1, $2, 'pcs', 100, 18, $3, false) returning id`,

@@ -73,14 +73,14 @@ export async function getProductComplianceGate(productId: string): Promise<Compl
   const [productRes, reviewRes, evidenceRes, eligibleRes] = await Promise.all([
     supabase
       .from('products' as never)
-      .select('id, name, is_active, regulatory_classification, categories ( name, compliance_scope )')
+      .select('id, name, is_active, regulatory_classification, categories ( name )')
       .eq('id', productId)
       .maybeSingle<{
         id: string;
         name: string;
         is_active: boolean;
         regulatory_classification: string;
-        categories: { name: string; compliance_scope: string } | null;
+        categories: { name: string } | null;
       }>(),
     supabase
       .from('product_compliance_reviews' as never)
@@ -116,33 +116,24 @@ export async function getProductComplianceGate(productId: string): Promise<Compl
     };
   }
 
-  const categoryScope = product.categories?.compliance_scope ?? null;
   const review = reviewRes.data ?? null;
   const evidence = (evidenceRes.data ?? []) as EvidenceRow[];
   const eligible = eligibleRes.data === true;
   const blockers: string[] = [];
 
-  if (!categoryScope || (categoryScope !== 'cosmetics' && categoryScope !== 'fmcg')) {
-    blockers.push(
-      'The category has no Cosmetics/FMCG compliance classification. Classify the category first.',
-    );
-  }
   const classification = product.regulatory_classification ?? 'unclassified';
+  // The review variant (evidence/applicability set) derives from the product's
+  // own regulatory classification since 0134 retired category classification.
+  const categoryScope =
+    classification === 'cosmetics' ? 'cosmetics' : classification === 'non_food_fmcg' ? 'fmcg' : null;
   if (classification === 'unclassified') {
     blockers.push(
       'The product has no regulatory classification. Classify it as Cosmetics or Non-food FMCG — 0087 requires this before a product can be sold.',
     );
   } else if (classification === 'food_blocked') {
     blockers.push('The product is classified as food, which this business does not sell.');
-  } else if (
-    categoryScope === 'cosmetics' && classification !== 'cosmetics'
-  ) {
-    blockers.push('The product classification does not match its Cosmetics category.');
-  } else if (
-    categoryScope === 'fmcg' && classification !== 'non_food_fmcg'
-  ) {
-    blockers.push('The product classification does not match its FMCG category.');
   }
+
   if (!review) {
     blockers.push('No compliance review has been recorded for this product.');
   } else {
@@ -193,7 +184,7 @@ export async function getProductComplianceGate(productId: string): Promise<Compl
   // say so instead of claiming the product is ready.
   if (!eligible && blockers.length === 0) {
     blockers.push(
-      'The database still reports this product as not sale-eligible. Check the category classification and that the review is approved and unexpired.',
+      'The database still reports this product as not sale-eligible. Check that the product classification is recorded and the review is approved and unexpired.',
     );
   }
 

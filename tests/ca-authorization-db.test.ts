@@ -231,17 +231,18 @@ describe('Business Admin gets the operational tier, not the admin tier', () => {
     expect(tier).toEqual({ staff: true, admin: false, ba: true });
   });
 
-  it('cannot create a product (creating a product sets its price)', async () => {
+  it('cannot create a saleable product (creating a product sets its price)', async () => {
     const error = await errorOf(db, businessAdmin, (tx) =>
       tx.query(
-        `insert into products (sku_code, name, unit, base_price, gst_percent)
-         values ($1, 'BA Product', 'pcs', 50, 18)`,
+        `insert into products (sku_code, name, unit, base_price, gst_percent, is_active)
+         values ($1, 'BA Product', 'pcs', 50, 18, true)`,
         [`BA-${randomUUID().slice(0, 8)}`]
       )
     );
-    // A catalogue validation trigger may fire before RLS; either way the write
-    // is refused and no product is created.
-    expect(error).toMatch(/CATALOG_CATEGORY_BLOCKED|row-level security|permission denied|only owner-classified/);
+    // Publication requires an approved compliance review (0134 kept that
+    // gate); RLS may also refuse the price-setting write. Either way the
+    // write is refused and no product is created.
+    expect(error).toMatch(/PRODUCT_COMPLIANCE_REQUIRED|row-level security|permission denied|Only an Admin/);
   });
 
   it('cannot change price, cost, GST or HSN on an existing product', async () => {

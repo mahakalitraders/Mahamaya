@@ -64,36 +64,44 @@ function numberOrNull(formData: FormData, key: string): number | null {
   return Number.isFinite(parsed) ? parsed : null;
 }
 
-/** Resolve the product's owner-classified compliance scope, or explain why not. */
+/**
+ * Resolve the product's regulatory sale scope for review, or explain why not.
+ * The scope derives from the product's own regulatory classification
+ * (migration 0134 retired category-level classification entirely).
+ */
 async function resolveScope(
   supabase: Awaited<ReturnType<typeof createClient>>,
   productId: string,
 ): Promise<{ ok: true; scope: 'cosmetics' | 'fmcg'; categoryId: string } | { ok: false; error: string }> {
   const { data, error } = await supabase
     .from('products' as never)
-    .select('id, category_id, categories ( id, is_active, compliance_scope )')
+    .select('id, category_id, regulatory_classification, categories ( id, is_active )')
     .eq('id', productId)
     .maybeSingle<{
       id: string;
       category_id: string;
-      categories: { id: string; is_active: boolean; compliance_scope: string } | null;
+      regulatory_classification: string;
+      categories: { id: string; is_active: boolean } | null;
     }>();
 
   if (error || !data) return { ok: false, error: 'The product could not be found.' };
   const category = data.categories;
   if (!category) return { ok: false, error: 'This product has no category, so it cannot be reviewed.' };
   if (!category.is_active) return { ok: false, error: 'The product category is inactive.' };
-  if (category.compliance_scope === 'food_blocked') {
+  if (data.regulatory_classification === 'food_blocked') {
     return { ok: false, error: 'Food products are not supported by this business scope.' };
   }
-  if (category.compliance_scope !== 'cosmetics' && category.compliance_scope !== 'fmcg') {
-    return {
-      ok: false,
-      error:
-        'This category has no compliance classification. Set the category scope to Cosmetics or FMCG first (Categories → compliance scope).',
-    };
+  if (data.regulatory_classification === 'cosmetics') {
+    return { ok: true, scope: 'cosmetics', categoryId: data.category_id };
   }
-  return { ok: true, scope: category.compliance_scope, categoryId: data.category_id };
+  if (data.regulatory_classification === 'non_food_fmcg') {
+    return { ok: true, scope: 'fmcg', categoryId: data.category_id };
+  }
+  return {
+    ok: false,
+    error:
+      'This product has no regulatory classification yet. A Super Admin must classify it as Cosmetics or non-food FMCG before it can be reviewed.',
+  };
 }
 
 /**
@@ -286,8 +294,8 @@ export async function uploadProductEvidenceAction(
 /**
  * Classify the product's regulatory scope (0087).
  *
- * WHY THIS IS HERE: 0087 made sale eligibility depend on
- * `products.regulatory_classification` matching the category scope, and on the
+ * WHY THIS IS HERE: sale eligibility depends on
+ * `products.regulatory_classification` being set by a Super Admin, and on the
  * Super Admin having reviewed that classification. Nothing in the application
  * ever wrote those columns, so even a perfectly approved compliance review could
  * never make a product sale-eligible. This action closes that gap.
@@ -320,7 +328,7 @@ export async function classifyProductAction(
     .eq('id', productId);
 
   if (error) {
-    // The database also refuses a classification that contradicts the category.
+    // The database trigger also enforces that only a Super Admin may classify.
     return { error: error.message };
   }
 
