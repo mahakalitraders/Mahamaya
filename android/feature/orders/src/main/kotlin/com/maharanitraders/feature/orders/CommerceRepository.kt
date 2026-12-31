@@ -347,6 +347,9 @@ private fun MobileOrderDto.toDomain() = RetailerOrder(
   coinsSpentPaise = coinsSpentPaise,
   coinsRefundedPaise = coinsRefundedPaise,
   coinsRefunded = coinsRefunded,
+  payment = payment?.let { dto ->
+    OrderPaymentInfo(upiId = dto.upiId, payeeName = dto.payeeName, amountPaise = dto.amountPaise)
+  },
 )
 
 private fun MobileOrderItemDto.toDomain() = OrderItem(

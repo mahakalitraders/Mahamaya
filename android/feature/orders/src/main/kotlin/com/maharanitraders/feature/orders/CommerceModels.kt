@@ -305,6 +305,13 @@ data class ReorderOutcome(
   val failures: List<ReorderLineFailure> = emptyList(),
 )
 
+/** Business UPI deep-link payment facts from the order detail endpoint. */
+data class OrderPaymentInfo(
+  val upiId: String,
+  val payeeName: String,
+  val amountPaise: Long,
+)
+
 data class RetailerOrder(
   val id: String,
   val orderNumber: String,
@@ -326,6 +333,8 @@ data class RetailerOrder(
   val coinsSpentPaise: Long? = null,
   val coinsRefundedPaise: Long? = null,
   val coinsRefunded: Boolean = false,
+  /** Detail-only UPI payment offer; null on list rows and when unconfigured. */
+  val payment: OrderPaymentInfo? = null,
 ) {
   /** The lines a reorder can replay; lines with no pack are skipped, not guessed. */
   val reorderableItems: List<OrderItem> get() = items.filter { it.isReorderable }

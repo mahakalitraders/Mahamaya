@@ -234,8 +234,10 @@ describe('Migration Validation — Production Baseline (0103) -> Upgrade (0104�
     // signup trigger.
     // 0134 retires the 0086 category compliance classification feature
     // end-to-end (trigger, RLS term, eligibility coupling, columns).
+    // 0135 corrects two stale platform-feature flags (wallet_credit,
+    // analytics) that shipped after the 0020 seed.
     // Bumping this pin deliberately asserts the highest migration number.
-    expect(maxNum).toBe(134);
+    expect(maxNum).toBe(135);
 
     // Verify rollback scripts exist for schema/data migrations in 0104–0109
     // (0107 is a pure column-privilege security lockdown and intentionally omits a rollback)

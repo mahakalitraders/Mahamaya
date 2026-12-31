@@ -30,6 +30,8 @@ import { OrderStatusTimeline, type TrackedStatus, type StatusHistoryEntry } from
 import { formatIndiaRelativeDateTime } from '@/lib/datetime/india';
 import { buildCanonicalProductName } from '@/lib/retailer/product-name';
 import { DIRECT_PAYMENT_DISCLOSURE } from '@/lib/orders/customer-status';
+import { getAuthoritativeBusinessProfile } from '@/lib/admin/business-settings/server';
+import { buildUpiPayUri, isValidUpiId } from '@/lib/payments/upi';
 
 type OrderStatus = 'pending' | 'confirmed' | 'processing' | 'packed' | 'dispatched' | 'delivered' | 'cancelled' | 'returned';
 
@@ -153,6 +155,27 @@ export default async function OrderDetailPage({
   ]);
 
   if (!order) notFound();
+
+  // Optional "Pay via UPI" deep link for this order. The business UPI ID is
+  // owner-configured in Business Settings; without one (or if the settings
+  // read fails) no button renders and settlement stays exactly as before:
+  // Coins + offline payment that staff confirm after the fact.
+  let upiPayUri: string | null = null;
+  if (order.grand_total > 0 && order.status !== 'cancelled' && order.status !== 'returned') {
+    try {
+      const businessProfile = await getAuthoritativeBusinessProfile();
+      if (isValidUpiId(businessProfile.upiId)) {
+        upiPayUri = buildUpiPayUri({
+          vpa: businessProfile.upiId,
+          payeeName: businessProfile.publicBrandName,
+          amountPaise: rupeesToPaise(order.grand_total),
+          note: `Order ${order.order_number}`,
+        });
+      }
+    } catch {
+      upiPayUri = null;
+    }
+  }
 
   // HISTORICAL ONLY. Orders placed while the marketplace existed can still have
   // sub-order children; newer orders have none because checkout writes a single
@@ -424,6 +447,21 @@ export default async function OrderDetailPage({
                     </span>
                   </div>
                 </>
+              ) : null}
+              {upiPayUri ? (
+                <div className="border-t border-dashed border-slate-200 pt-3">
+                  <a
+                    href={upiPayUri}
+                    className="flex h-10 items-center justify-center rounded-xl bg-primary-600 px-4 text-xs font-bold text-white transition hover:bg-primary-700"
+                  >
+                    Pay {formatInr(order.grand_total)} via UPI
+                  </a>
+                  <p className="mt-2 text-[10px] leading-4 text-slate-500">
+                    Opens your UPI app with this order amount filled in. After paying, please
+                    share the payment reference with your salesman so it can be confirmed
+                    against this order.
+                  </p>
+                </div>
               ) : null}
               <Link
                 href="/retailer/account/ledger"

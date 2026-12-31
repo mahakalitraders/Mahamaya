@@ -52,6 +52,19 @@ export interface MobileOrderExtras {
   statusHistory?: MobileOrderStatusEntry[];
   /** Coins this order spent/refunded, read from the wallet ledger. */
   coinMovement?: { spentPaise: number; refundedPaise: number; refunded: boolean } | null;
+  /**
+   * Detail-only UPI payment offer, built from the owner-configured business
+   * UPI ID. Null/absent hides the app's "Pay via UPI" button; the list
+   * payload never carries it.
+   */
+  payment?: MobileOrderPaymentInfo | null;
+}
+
+/** Business UPI deep-link facts for one order's grand total. */
+export interface MobileOrderPaymentInfo {
+  upiId: string;
+  payeeName: string;
+  amountPaise: number;
 }
 
 /** Convert database truth to a stable, money-safe native API representation. */
@@ -93,6 +106,7 @@ export function serializeMobileOrder(row: MobileOrderRow, extras: MobileOrderExt
 
   const withExtras: Record<string, unknown> = { ...payload };
   if (extras.statusHistory) withExtras.statusHistory = extras.statusHistory;
+  if (extras.payment) withExtras.payment = extras.payment;
   if (extras.coinMovement) {
     // The order's own net ledger movement, so the detail screen reports what
     // THIS order spent — or what was
@@ -106,5 +120,6 @@ export function serializeMobileOrder(row: MobileOrderRow, extras: MobileOrderExt
     coinsSpentPaise: number;
     coinsRefundedPaise: number;
     coinsRefunded: boolean;
+    payment: MobileOrderPaymentInfo;
   }>;
 }

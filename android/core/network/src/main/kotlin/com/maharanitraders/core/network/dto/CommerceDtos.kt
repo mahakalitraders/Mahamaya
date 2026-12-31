@@ -244,6 +244,16 @@ data class MobileOrderDto(
   /** Coins refunded for this order. */
   val coinsRefundedPaise: Long? = null,
   val coinsRefunded: Boolean = false,
+  /** Detail-only UPI payment offer; null when no business UPI ID is configured. */
+  val payment: MobileOrderPaymentDto? = null,
+)
+
+/** Business UPI deep-link facts for one order's grand total (detail only). */
+@Serializable
+data class MobileOrderPaymentDto(
+  val upiId: String,
+  val payeeName: String = "",
+  val amountPaise: Long,
 )
 
 @Serializable

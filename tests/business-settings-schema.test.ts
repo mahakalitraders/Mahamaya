@@ -81,3 +81,20 @@ describe('stored business and grievance settings schemas', () => {
     expect(contactGrievanceSchema.safeParse({ ...validContact, grievanceAddress: '---' }).success).toBe(false);
   });
 });
+
+
+describe('business profile UPI ID', () => {
+  it('accepts a valid VPA, blank, null, and legacy payloads without the field', () => {
+    expect(businessProfileSchema.safeParse({ ...validBusiness, upiId: 'maharanitraders@paytm' }).success).toBe(true);
+    expect(businessProfileSchema.safeParse({ ...validBusiness, upiId: '' }).success).toBe(true);
+    expect(businessProfileSchema.safeParse({ ...validBusiness, upiId: null }).success).toBe(true);
+    // Stored settings from before this field existed must keep parsing.
+    expect(businessProfileSchema.safeParse(validBusiness).success).toBe(true);
+  });
+
+  it('rejects malformed UPI IDs', () => {
+    for (const upiId of ['shop', '@paytm', 'shop@', 'shop@pay tm', 'a@b']) {
+      expect(businessProfileSchema.safeParse({ ...validBusiness, upiId }).success, upiId).toBe(false);
+    }
+  });
+});

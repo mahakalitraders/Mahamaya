@@ -15,6 +15,7 @@ export const DEFAULT_BUSINESS_PROFILE: BusinessProfileConfig = {
   businessType: 'proprietorship',
   gstin: null,
   pan: null,
+  upiId: null,
   registrationState: 'Bihar',
   // Deliberately empty until this runtime's profile is evidence-verified. The
   // owner declared on 2026-12-05 that the address/registration documents are on
