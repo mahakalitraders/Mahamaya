@@ -14,7 +14,8 @@ import com.maharanitraders.app.ui.MaharaniApp
 import com.maharanitraders.app.update.AppUpdateViewModel
 import com.maharanitraders.core.auth.BiometricUnlockController
 import com.maharanitraders.core.auth.SessionController
-import com.maharanitraders.core.auth.SessionStateimport com.maharanitraders.core.datastore.AppPreferences
+import com.maharanitraders.core.auth.SessionState
+import com.maharanitraders.core.datastore.AppPreferences
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 import kotlinx.coroutines.launch
