@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -20,18 +21,22 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.Switch
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
+import androidx.fragment.app.FragmentActivity
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.maharanitraders.core.designsystem.components.LoadingState
@@ -43,6 +48,7 @@ object SecurityTags {
   const val SCREEN = "security_screen"
   const val CHANGE_PASSWORD = "security_change_password"
   const val GLOBAL_SIGN_OUT = "security_sign_out_everywhere"
+  const val FINGERPRINT = "security_fingerprint_unlock"
   const val DATA_REQUEST = "security_data_request"
   const val DELETE_REQUEST = "security_delete_request"
 }
@@ -66,6 +72,7 @@ fun SecurityScreen(
         Text("Manage your password, signed-in sessions and account requests.", color = MaterialTheme.colorScheme.onSurfaceVariant)
       }
     }
+    item { FingerprintUnlockCard(state, viewModel) }
     item { ChangePasswordCard(state, viewModel) }
     item { AccountRequestsCard(state, viewModel, onRequestDeletion = { confirmDeletion = true }) }
     item { SessionsCard(state, viewModel, onSignOut) }
@@ -197,4 +204,53 @@ private fun String.toRequestLabel(): String = when (this) {
   "account_deletion" -> "Account deletion request"
   "data_export" -> "Data export request"
   else -> "Account request"
+}
+
+
+@Composable
+private fun FingerprintUnlockCard(state: SecurityUiState, viewModel: SecurityViewModel) {
+  val activity = LocalContext.current as? FragmentActivity
+  Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)) {
+    Column(
+      Modifier.fillMaxWidth().padding(MaharaniDimens.spaceMd),
+      verticalArrangement = Arrangement.spacedBy(MaharaniDimens.spaceSm),
+    ) {
+      Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        Column(Modifier.weight(1f)) {
+          Text(
+            "Fingerprint unlock",
+            style = MaterialTheme.typography.titleMedium,
+            fontWeight = FontWeight.SemiBold,
+          )
+          Text(
+            "Open the app with your fingerprint instead of typing your password every time.",
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+          )
+        }
+        Switch(
+          checked = state.fingerprintEnabled,
+          onCheckedChange = { enabled ->
+            activity?.let { viewModel.onFingerprintToggle(enabled, it) }
+          },
+          enabled = state.fingerprintAvailable && !state.fingerprintBusy && activity != null,
+          modifier = Modifier.testTag(SecurityTags.FINGERPRINT),
+        )
+      }
+      if (!state.fingerprintAvailable) {
+        Text(
+          "No fingerprint is set up on this device yet. Add one in Android Settings, then come back here.",
+          style = MaterialTheme.typography.bodySmall,
+          color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+      }
+      if (state.fingerprintBusy) {
+        Text(
+          "Waiting for your fingerprint…",
+          style = MaterialTheme.typography.bodySmall,
+          color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+      }
+    }
+  }
 }

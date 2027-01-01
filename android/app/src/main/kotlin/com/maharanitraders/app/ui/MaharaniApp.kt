@@ -8,6 +8,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
@@ -15,6 +16,7 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.maharanitraders.app.navigation.AuthenticatedShell
 import com.maharanitraders.app.ui.update.AppUpdateSurface
 import com.maharanitraders.app.update.AppUpdateState
+import com.maharanitraders.core.auth.BiometricUnlockState
 import com.maharanitraders.core.auth.SessionState
 import com.maharanitraders.core.auth.SignOutReason
 import com.maharanitraders.core.datastore.AppPreferences
@@ -49,6 +51,8 @@ fun MaharaniApp(
   onOpenInstallSettings: () -> Unit = {},
   onRetryUpdate: () -> Unit = {},
   onDismissUpdateFailure: () -> Unit = {},
+  biometricUnlockState: BiometricUnlockState = BiometricUnlockState.Disabled,
+  onBiometricUnlock: () -> Unit = {},
 ) {
   val systemDark = isSystemInDarkTheme()
   val resolvedDark = when (themeMode) {
@@ -87,10 +91,31 @@ fun MaharaniApp(
           when (sessionState) {
           SessionState.Restoring -> BrandSplash()
 
-          is SessionState.Authenticated -> AuthenticatedShell(
-            snapshot = sessionState.snapshot,
-            onSignOut = onSignOut,
-          )
+          is SessionState.Authenticated -> when (val gate = biometricUnlockState) {
+            // Fingerprint unlock enrolled but still locked: the verified
+            // session stays hidden behind the lock surface. Auto-prompt
+            // once when the lock first appears (no error yet); after a
+            // failed attempt the error state suppresses auto-prompt and
+            // the button retries.
+            is BiometricUnlockState.Locked -> {
+              LaunchedEffect(gate) {
+                if (gate.errorMessage == null) onBiometricUnlock()
+              }
+              FingerprintLockScreen(
+                errorMessage = gate.errorMessage,
+                onUnlock = onBiometricUnlock,
+                onUsePassword = onSignOut,
+              )
+            }
+
+            // Vault not read yet (cold start): never flash content first.
+            BiometricUnlockState.Unknown -> BrandSplash()
+
+            else -> AuthenticatedShell(
+              snapshot = sessionState.snapshot,
+              onSignOut = onSignOut,
+            )
+          }
 
           is SessionState.Unavailable -> ConnectionProblemScreen(
             message = sessionState.message,

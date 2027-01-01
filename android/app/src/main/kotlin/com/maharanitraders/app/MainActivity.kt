@@ -1,7 +1,7 @@
 package com.maharanitraders.app
 
 import android.os.Bundle
-import androidx.activity.ComponentActivity
+import androidx.fragment.app.FragmentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.LaunchedEffect
@@ -12,8 +12,9 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import com.maharanitraders.app.ui.MaharaniApp
 import com.maharanitraders.app.update.AppUpdateViewModel
+import com.maharanitraders.core.auth.BiometricUnlockController
 import com.maharanitraders.core.auth.SessionController
-import com.maharanitraders.core.datastore.AppPreferences
+import com.maharanitraders.core.auth.SessionStateimport com.maharanitraders.core.datastore.AppPreferences
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 import kotlinx.coroutines.launch
@@ -27,13 +28,16 @@ import kotlinx.coroutines.launch
  * forwards user intents.
  */
 @AndroidEntryPoint
-class MainActivity : ComponentActivity() {
+class MainActivity : FragmentActivity() {
 
   @Inject
   lateinit var session: SessionController
 
   @Inject
   lateinit var preferences: AppPreferences
+
+  @Inject
+  lateinit var biometricUnlockController: BiometricUnlockController
 
   private val updateViewModel: AppUpdateViewModel by viewModels()
 
@@ -59,6 +63,16 @@ class MainActivity : ComponentActivity() {
       }
 
       val state by session.state.collectAsStateWithLifecycle()
+      val biometricState by biometricUnlockController.state.collectAsStateWithLifecycle()
+
+      LaunchedEffect(Unit) {
+        biometricUnlockController.refresh()
+      }
+      LaunchedEffect(state) {
+        if (state is SessionState.SignedOut) {
+          biometricUnlockController.onSessionSignedOut()
+        }
+      }
       val themeMode by preferences.themeMode.collectAsStateWithLifecycle()
       val languageCode by preferences.languageCode.collectAsStateWithLifecycle()
       val onboardingCompleted by preferences.onboardingCompleted.collectAsStateWithLifecycle()
@@ -82,6 +96,10 @@ class MainActivity : ComponentActivity() {
         onOpenInstallSettings = { updateViewModel.onOpenInstallSettings(this@MainActivity) },
         onRetryUpdate = updateViewModel::retry,
         onDismissUpdateFailure = updateViewModel::dismissFailure,
+        biometricUnlockState = biometricState,
+        onBiometricUnlock = {
+          lifecycleScope.launch { biometricUnlockController.unlock(this@MainActivity) }
+        },
       )
     }
   }
