@@ -30,7 +30,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
+import androidx.activity.compose.LocalActivity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
@@ -209,7 +209,7 @@ private fun String.toRequestLabel(): String = when (this) {
 
 @Composable
 private fun FingerprintUnlockCard(state: SecurityUiState, viewModel: SecurityViewModel) {
-  val activity = LocalContext.current as? FragmentActivity
+  val activity = LocalActivity.current as? FragmentActivity
   Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)) {
     Column(
       Modifier.fillMaxWidth().padding(MaharaniDimens.spaceMd),
