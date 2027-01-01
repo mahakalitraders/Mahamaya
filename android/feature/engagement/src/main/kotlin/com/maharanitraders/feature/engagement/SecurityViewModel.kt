@@ -9,6 +9,7 @@ import com.maharanitraders.core.auth.BiometricUnlockController
 import com.maharanitraders.core.auth.BiometricUnlockState
 import com.maharanitraders.core.auth.SessionController
 import com.maharanitraders.core.common.AppResult
+import com.maharanitraders.core.datastore.AppPreferences
 import com.maharanitraders.core.network.dto.MobileAccountRequestDto
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
@@ -41,6 +42,7 @@ class SecurityViewModel @Inject constructor(
   private val sessionController: SessionController,
   private val repository: RetailerUpgradeRepository,
   private val biometricUnlockController: BiometricUnlockController,
+  private val preferences: AppPreferences,
 ) : ViewModel() {
   private val _state = MutableStateFlow(SecurityUiState())
   val state: StateFlow<SecurityUiState> = _state.asStateFlow()
@@ -78,6 +80,8 @@ class SecurityViewModel @Inject constructor(
       } else {
         biometricUnlockController.disable(activity)
       }
+      // Settled in Security: the one-time offer must never nag afterwards.
+      if (ok) preferences.markFingerprintEnrollOfferDismissed()
       _state.update { current ->
         current.copy(
           fingerprintBusy = false,

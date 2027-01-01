@@ -19,15 +19,22 @@ import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 
 /**
- * Fingerprint app-lock: enrolment, cold-start locking, unlock and removal.
+ * Fingerprint login: enrolment, cold-start locking, unlock and removal.
  *
  * This controller owns ONLY the gate ([BiometricUnlockState]); it never
  * holds session tokens and never changes who is signed in. The shell shows
- * content when the session is authenticated AND this gate is not locked.
- * Password sign-in/out stays entirely with [SessionController]; the only
- * coupling is [onSessionSignedOut], which wipes the vault whenever the
- * session ends so a fingerprint enrolled for one account can never unlock
- * another account's app session.
+ * the workspace when the session is authenticated AND this gate is not
+ * locked; when the session has ended but a fingerprint is enrolled, the
+ * login screen offers fingerprint login instead of the password form.
+ *
+ * The enrolment deliberately SURVIVES session expiry (that is what makes
+ * "password once, fingerprint from then on" possible) and is wiped only
+ * when the user deliberately signs out, turns it off in Security, signs
+ * in as a different account, or the fingerprint set changes on the device
+ * (the Keystore key invalidates itself — handled fail-closed in [unlock]).
+ * Password sign-in/out stays entirely with [SessionController]; this
+ * controller is merely notified via [onSessionSignedOut] /
+ * [onCredentialSignIn] so the gate follows the session.
  *
  * All prompt operations are serialized behind one mutex: two prompts can
  * never be on screen at once, and state transitions are atomic.
@@ -43,13 +50,13 @@ interface BiometricUnlockController {
   suspend fun refresh()
 
   /**
-   * Turn fingerprint unlock on: prompt, seal the sentinel, persist.
+   * Turn fingerprint login on: prompt, seal the sentinel, persist.
    * Returns true only when the vault now holds a sealed payload.
    */
   suspend fun enroll(activity: FragmentActivity): Boolean
 
   /**
-   * Turn fingerprint unlock off: confirm with a prompt, then delete the
+   * Turn fingerprint login off: confirm with a prompt, then delete the
    * vault payload and the Keystore key. Returns true when now disabled.
    */
   suspend fun disable(activity: FragmentActivity): Boolean
@@ -57,13 +64,42 @@ interface BiometricUnlockController {
   /**
    * Unlock the gate with a fingerprint. Returns true when the gate opened.
    * A permanently invalidated key (fingerprint changed on the device)
-   * leaves the gate Locked with an explanation — the password path is the
-   * way back in, and sign-out clears the dead vault.
+   * deletes the dead seal and leaves the gate Locked with an explanation —
+   * the password path is the way back in.
    */
   suspend fun unlock(activity: FragmentActivity): Boolean
 
-  /** The session ended (signed out / expired / blocked): wipe the vault. */
-  suspend fun onSessionSignedOut()
+  /**
+   * The session ended. [explicit] is true only for a deliberate sign-out:
+   * the enrolment is wiped. For expiry/blocked sessions the enrolment
+   * survives (state becomes Locked) so the login screen can offer
+   * fingerprint login.
+   */
+  suspend fun onSessionSignedOut(explicit: Boolean)
+
+  /**
+   * A password (or email-OTP) sign-in just succeeded: the credential proof
+   * opens the gate when a fingerprint is enrolled.
+   */
+  suspend fun onCredentialSignIn()
+
+  /** Silently forget the enrolment (account switched on this device). */
+  suspend fun clearEnrollment()
+
+  /**
+   * Re-lock an unlocked gate with [message] — used when fingerprint login
+   * proved presence but the stored session could no longer be restored.
+   */
+  suspend fun relock(message: String)
+
+  /**
+   * The user chose "use password instead" on the fingerprint login screen:
+   * the following sign-out must NOT wipe the enrolment.
+   */
+  fun onPasswordFallbackRequested()
+
+  /** Consumes [onPasswordFallbackRequested]; true exactly once per request. */
+  fun consumePasswordFallbackRequest(): Boolean
 }
 
 @Singleton
@@ -86,6 +122,8 @@ class BiometricUnlockControllerImpl(
   private val mutex = Mutex()
   private val _state = MutableStateFlow<BiometricUnlockState>(BiometricUnlockState.Unknown)
 
+  @Volatile private var passwordFallbackRequested = false
+
   override val state: StateFlow<BiometricUnlockState> = _state.asStateFlow()
 
   override val availability: BiometricAvailability by lazy { availabilityProvider() }
@@ -102,7 +140,7 @@ class BiometricUnlockControllerImpl(
   override suspend fun enroll(activity: FragmentActivity): Boolean = mutex.withLock {
     if (availability != BiometricAvailability.AVAILABLE) return@withLock false
     val wasEnrolled = withContext(ioDispatcher) { vaultStore.load() } != null
-    _state.value = BiometricUnlockState.Prompting
+    _state.value = BiometricUnlockState.Prompting(PromptPurpose.ENROLL)
     val cipher = try {
       withContext(ioDispatcher) { vaultStore.encryptCipher() }
     } catch (cancellation: CancellationException) {
@@ -115,7 +153,7 @@ class BiometricUnlockControllerImpl(
       prompter.authenticateWithCipher(
         activity,
         cipher,
-        title = "Enable fingerprint unlock",
+        title = "Enable fingerprint login",
         subtitle = "Confirm your fingerprint to use it instead of your password",
       )
     ) {
@@ -150,16 +188,16 @@ class BiometricUnlockControllerImpl(
       _state.value = BiometricUnlockState.Disabled
       return@withLock true
     }
-    _state.value = BiometricUnlockState.Prompting
+    _state.value = BiometricUnlockState.Prompting(PromptPurpose.DISABLE)
     when (
       prompter.authenticate(
         activity,
-        title = "Turn off fingerprint unlock",
+        title = "Turn off fingerprint login",
         subtitle = "Confirm your fingerprint to disable it",
       )
     ) {
       BiometricPromptOutcome.AUTHENTICATED -> {
-        withContext(ioDispatcher) { vaultStore.clear() }
+        clearVaultBestEffort()
         _state.value = BiometricUnlockState.Disabled
         true
       }
@@ -185,12 +223,7 @@ class BiometricUnlockControllerImpl(
     } catch (cancellation: CancellationException) {
       throw cancellation
     } catch (_: KeyPermanentlyInvalidatedException) {
-      // Fingerprint set changed since enrolment: this seal can never open.
-      // Stay locked; the password path (which signs out and clears the
-      // vault) is the way back in.
-      _state.value = BiometricUnlockState.Locked(
-        "Your fingerprint changed on this device. Sign in with your password to continue.",
-      )
+      lockForInvalidatedKey()
       return@withLock false
     } catch (_: Exception) {
       _state.value = BiometricUnlockState.Locked(
@@ -199,13 +232,13 @@ class BiometricUnlockControllerImpl(
       return@withLock false
     }
 
-    _state.value = BiometricUnlockState.Prompting
+    _state.value = BiometricUnlockState.Prompting(PromptPurpose.UNLOCK)
     when (
       prompter.authenticateWithCipher(
         activity,
         cipher,
-        title = "Unlock Mahamaya",
-        subtitle = "Use your fingerprint to continue",
+        title = "Login with fingerprint",
+        subtitle = "Use your fingerprint instead of your password",
       )
     ) {
       BiometricPromptOutcome.AUTHENTICATED -> {
@@ -224,6 +257,9 @@ class BiometricUnlockControllerImpl(
           }
         } catch (cancellation: CancellationException) {
           throw cancellation
+        } catch (_: KeyPermanentlyInvalidatedException) {
+          lockForInvalidatedKey()
+          false
         } catch (_: AEADBadTagException) {
           _state.value = BiometricUnlockState.Locked(
             "Fingerprint check failed. Please try again.",
@@ -249,15 +285,65 @@ class BiometricUnlockControllerImpl(
     }
   }
 
-  override suspend fun onSessionSignedOut(): Unit = mutex.withLock {
+  override suspend fun onSessionSignedOut(explicit: Boolean): Unit = mutex.withLock {
+    if (explicit) {
+      clearVaultBestEffort()
+      _state.value = BiometricUnlockState.Disabled
+    } else {
+      val enrolled = withContext(ioDispatcher) { vaultStore.load() } != null
+      _state.value =
+        if (enrolled) BiometricUnlockState.Locked() else BiometricUnlockState.Disabled
+    }
+  }
+
+  override suspend fun onCredentialSignIn(): Unit = mutex.withLock {
+    passwordFallbackRequested = false
+    val enrolled = withContext(ioDispatcher) { vaultStore.load() } != null
+    _state.value =
+      if (enrolled) BiometricUnlockState.Unlocked else BiometricUnlockState.Disabled
+  }
+
+  override suspend fun clearEnrollment(): Unit = mutex.withLock {
+    clearVaultBestEffort()
+    _state.value = BiometricUnlockState.Disabled
+  }
+
+  override suspend fun relock(message: String): Unit = mutex.withLock {
+    val enrolled = withContext(ioDispatcher) { vaultStore.load() } != null
+    _state.value =
+      if (enrolled) BiometricUnlockState.Locked(message) else BiometricUnlockState.Disabled
+  }
+
+  override fun onPasswordFallbackRequested() {
+    passwordFallbackRequested = true
+  }
+
+  override fun consumePasswordFallbackRequest(): Boolean {
+    val requested = passwordFallbackRequested
+    passwordFallbackRequested = false
+    return requested
+  }
+
+  /**
+   * The fingerprint set changed since enrolment: the seal can never open.
+   * Delete payload + key so a later re-enrolment starts from a fresh key,
+   * and stay Locked with guidance until password sign-in settles the gate.
+   * Caller must hold [mutex].
+   */
+  private suspend fun lockForInvalidatedKey() {
+    clearVaultBestEffort()
+    _state.value = BiometricUnlockState.Locked(FINGERPRINT_CHANGED_MESSAGE)
+  }
+
+  /** Caller must hold [mutex]. */
+  private suspend fun clearVaultBestEffort() {
     try {
       withContext(ioDispatcher) { vaultStore.clear() }
     } catch (cancellation: CancellationException) {
       throw cancellation
     } catch (_: Exception) {
-      // Clearing is best-effort here; the in-memory gate closes regardless.
+      // Best effort: the in-memory gate closes regardless.
     }
-    _state.value = BiometricUnlockState.Disabled
   }
 
   companion object {
@@ -269,5 +355,9 @@ class BiometricUnlockControllerImpl(
         ),
       )
     }
+
+    const val FINGERPRINT_CHANGED_MESSAGE =
+      "Your fingerprint changed on this device. Sign in with your password, " +
+        "then turn fingerprint login on again from Security."
   }
 }

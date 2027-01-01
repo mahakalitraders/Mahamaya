@@ -208,7 +208,8 @@ class BiometricUnlockControllerTest {
   }
 
   @Test
-  fun `unlock with a permanently invalidated key stays locked and keeps the payload`() = runTest {
+  fun `unlock with a permanently invalidated key stays locked and clears the dead seal`() =
+    runTest {
     val store = FakeVaultStore().apply {
       seedEnrolled()
       throwInvalidatedOnDecrypt = true
@@ -218,8 +219,8 @@ class BiometricUnlockControllerTest {
     assertFalse(unlock.unlock(activity))
     val locked = unlock.state.value as BiometricUnlockState.Locked
     assertTrue(locked.errorMessage!!.contains("fingerprint changed"))
-    // Not cleared here: clearing happens on the password sign-out path.
-    assertNotNull(store.payload)
+    // The dead seal is deleted so re-enrolment can create a fresh key.
+    assertNull(store.payload)
   }
 
   @Test
@@ -264,13 +265,73 @@ class BiometricUnlockControllerTest {
   }
 
   @Test
-  fun `session signed out clears the vault and disables the gate`() = runTest {
+  fun `explicit sign out clears the vault and disables the gate`() = runTest {
     val store = FakeVaultStore()
     val unlock = controller(store, FakePrompter(BiometricPromptOutcome.AUTHENTICATED))
     assertTrue(unlock.enroll(activity))
-    unlock.onSessionSignedOut()
+    unlock.onSessionSignedOut(explicit = true)
     assertNull(store.payload)
     assertEquals(BiometricUnlockState.Disabled, unlock.state.value)
+  }
+
+  @Test
+  fun `session expiry keeps the vault and locks the gate`() = runTest {
+    val store = FakeVaultStore()
+    val unlock = controller(store, FakePrompter(BiometricPromptOutcome.AUTHENTICATED))
+    assertTrue(unlock.enroll(activity))
+    unlock.onSessionSignedOut(explicit = false)
+    assertNotNull(store.payload)
+    assertEquals(BiometricUnlockState.Locked(), unlock.state.value)
+  }
+
+  @Test
+  fun `password fallback request is consumed exactly once`() {
+    val unlock = controller(FakeVaultStore(), FakePrompter(BiometricPromptOutcome.AUTHENTICATED))
+    assertFalse(unlock.consumePasswordFallbackRequest())
+    unlock.onPasswordFallbackRequested()
+    assertTrue(unlock.consumePasswordFallbackRequest())
+    assertFalse(unlock.consumePasswordFallbackRequest())
+  }
+
+  @Test
+  fun `credential sign in unlocks the gate when enrolled`() = runTest {
+    val store = FakeVaultStore().apply { seedEnrolled() }
+    val unlock = controller(store, FakePrompter(BiometricPromptOutcome.AUTHENTICATED))
+    unlock.refresh()
+    assertEquals(BiometricUnlockState.Locked(), unlock.state.value)
+    unlock.onCredentialSignIn()
+    assertEquals(BiometricUnlockState.Unlocked, unlock.state.value)
+  }
+
+  @Test
+  fun `credential sign in without enrolment stays disabled`() = runTest {
+    val unlock = controller(FakeVaultStore(), FakePrompter(BiometricPromptOutcome.AUTHENTICATED))
+    unlock.onCredentialSignIn()
+    assertEquals(BiometricUnlockState.Disabled, unlock.state.value)
+  }
+
+  @Test
+  fun `relock locks an unlocked gate with the given message`() = runTest {
+    val store = FakeVaultStore()
+    val unlock = controller(store, FakePrompter(BiometricPromptOutcome.AUTHENTICATED))
+    assertTrue(unlock.enroll(activity))
+    unlock.relock("Session expire ho gaya hai. Password se login karo.")
+    val locked = unlock.state.value as BiometricUnlockState.Locked
+    assertEquals("Session expire ho gaya hai. Password se login karo.", locked.errorMessage)
+    assertNotNull(store.payload)
+  }
+
+  @Test
+  fun `clear enrollment wipes the vault without prompting`() = runTest {
+    val store = FakeVaultStore()
+    val prompter = FakePrompter(BiometricPromptOutcome.AUTHENTICATED)
+    val unlock = controller(store, prompter)
+    assertTrue(unlock.enroll(activity))
+    val cipherCallsAfterEnroll = prompter.cipherCalls
+    unlock.clearEnrollment()
+    assertNull(store.payload)
+    assertEquals(BiometricUnlockState.Disabled, unlock.state.value)
+    assertEquals(cipherCallsAfterEnroll, prompter.cipherCalls)
   }
 
   @Test

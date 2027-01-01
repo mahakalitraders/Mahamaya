@@ -33,9 +33,17 @@ fun biometricAvailabilityFromManagerCode(code: Int): BiometricAvailability = whe
  *  - [Disabled]: fingerprint unlock is not enrolled on this device.
  *  - [Locked]: enrolled; the session may exist, but its content stays
  *    hidden until a fingerprint (or the password sign-out path) opens it.
- *  - [Prompting]: a system biometric prompt is on screen.
+ *  - [Prompting]: a system biometric prompt is on screen (see
+ *    [PromptPurpose] — only an unlock prompt hides the workspace).
  *  - [Unlocked]: enrolled and unlocked during this app session.
  */
+/** Why the system prompt is showing. */
+enum class PromptPurpose {
+  UNLOCK,
+  ENROLL,
+  DISABLE,
+}
+
 sealed interface BiometricUnlockState {
   data object Unknown : BiometricUnlockState
 
@@ -43,7 +51,7 @@ sealed interface BiometricUnlockState {
 
   data class Locked(val errorMessage: String? = null) : BiometricUnlockState
 
-  data object Prompting : BiometricUnlockState
+  data class Prompting(val purpose: PromptPurpose) : BiometricUnlockState
 
   data object Unlocked : BiometricUnlockState
 }

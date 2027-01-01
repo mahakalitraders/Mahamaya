@@ -38,6 +38,7 @@ dependencies {
   implementation(platform(libs.okhttp.bom))
   implementation(libs.okhttp)
   implementation(project(":core:auth"))
+  implementation(project(":core:datastore"))
   implementation(project(":core:designsystem"))
 
   implementation(libs.androidx.activity.compose)
