@@ -751,8 +751,8 @@
         {
           "heading": "How this is enforced",
           "body": [
-            "Every product category carries a compliance classification set by the Super Admin. Only categories classified as cosmetics or non-food FMCG can hold products for sale; the database rejects a product placed in any other category.",
-            "Every product goes through a compliance review before it can be published, and each decision is recorded with the reviewer and the reason. AJAY GENERAL (AJAY KUMAR) is the seller; Maha Bazar by Maharani is the separate platform identity. There is no third-party listing channel."
+            "Products are listed and controlled by the store operator from the admin console. A listing can be activated, paused or removed at any time.",
+            "The operator reviews every report and can remove a listing while checking where there is a safety concern."
           ],
           "bullets": []
         },

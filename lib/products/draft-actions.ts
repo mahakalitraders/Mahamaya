@@ -246,7 +246,7 @@ export async function approveProductDraftAction(input: ApproveDraftInput): Promi
     success: true,
     draftId: input.draftId,
     productId: result.productId,
-    message: `Published to the catalogue as inactive (${result.packs ?? packs.length} pack(s)). It goes live after the compliance review.`,
+    message: `Published to the catalogue as inactive (${result.packs ?? packs.length} pack(s)). Activate it from the catalogue when you are ready.`,
   };
 }
 

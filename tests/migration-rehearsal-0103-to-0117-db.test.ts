@@ -85,6 +85,9 @@ const LAUNCH_CHAIN = [
   // trigger, RLS term, sale-eligibility coupling and the columns themselves.
   '0134_retire_category_compliance_classification.sql',
   '0135_correct_platform_feature_flags.sql',
+  // Retires the 0086/0087 product & seller compliance gate end-to-end:
+  // triggers, eligibility functions, reviews/evidence tables, columns, bucket.
+  '0136_retire_product_compliance_gate.sql',
 ];
 
 /** Objects the production page and the two PRs depend on. */
@@ -94,12 +97,9 @@ const REQUIRED_AFTER_APPLY: Array<[kind: 'table' | 'function', name: string, why
   ['table', 'seller_pricing_permissions', 'seller caps — retained for history, no marketplace'],
   ['table', 'product_tier_prices', 'Category tiers page (0082)'],
   ['table', 'product_pricing_tiers', 'quantity slabs (0022)'],
-  ['table', 'product_compliance_reviews', 'product publication gate (0086)'],
-  ['table', 'product_compliance_evidence', 'private label/licence evidence (0087)'],
   ['table', 'site_pages', 'managed public pages (0104)'],
   ['table', 'app_releases', 'PR #147 app distribution (0116)'],
   ['table', 'system_usage_snapshots', 'PR #148 usage snapshots (0117)'],
-  ['function', 'product_is_sale_eligible', 'catalogue visibility + publish gate'],
   ['function', 'super_admin_database_usage', 'PR #148 measured usage RPC'],
   // 0118's single-seller report is GONE (0126 drops it). Asserting its absence
   // is part of the multi-seller contract; its replacement is asserted instead.
@@ -108,7 +108,6 @@ const REQUIRED_AFTER_APPLY: Array<[kind: 'table' | 'function', name: string, why
   ['function', 'single_seller_status', 'single-seller posture report (0127)'],
   ['function', 'create_order_atomic_v2', 'split-order atomic checkout (0065/0126)'],
   ['table', 'sub_orders', 'per-seller order children (0064)'],
-  ['table', 'seller_compliance_reviews', 'per-seller verification (0086)'],
   ['table', 'account_invites', 'owner-issued Business Admin / CA invitations (0129)'],
   ['function', 'is_business_admin', 'database-side Business Admin tier (0128)'],
   ['function', 'is_chartered_accountant', 'database-side CA tier (0128)'],

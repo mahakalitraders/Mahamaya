@@ -105,9 +105,9 @@ describe('0103 security advisor remediation', () => {
   });
 
   it('pins search_path on every function flagged by the live advisor', async () => {
+    // 'compliance_boolean' was retired with the compliance gate by 0136.
     const expected = [
       'apply_stock_movement',
-      'compliance_boolean',
       'current_jwt_role',
       'enforce_delivery_status_transitions',
       'enforce_order_status_transitions',

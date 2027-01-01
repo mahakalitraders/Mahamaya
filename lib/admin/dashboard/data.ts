@@ -267,7 +267,6 @@ export async function gatherDashboardData(
       const nowIso = new Date().toISOString();
       const [
         totalRetailers,
-        pendingProductComplianceReviews,
         activeMembershipPlans,
         activeRetailerMemberships,
         activePublishedBanners,
@@ -275,7 +274,6 @@ export async function gatherDashboardData(
         saAuditRes,
       ] = await Promise.all([
         headCount(supabase.from('retailers' as never).select('id', { count: 'exact', head: true })).catch(() => 0),
-        headCount(supabase.from('product_compliance_reviews' as never).select('id', { count: 'exact', head: true }).in('review_status', ['pending', 'submitted'])).catch(() => 0),
         headCount(supabase.from('membership_plans' as never).select('id', { count: 'exact', head: true }).eq('is_active', true)).catch(() => 0),
         headCount(
           supabase
@@ -312,7 +310,6 @@ export async function gatherDashboardData(
       return {
         status: 'ok',
         totalRetailers,
-        pendingProductComplianceReviews,
         activeMembershipPlans,
         activeRetailerMemberships,
         activePublishedBanners,
@@ -470,7 +467,6 @@ export async function gatherDashboardData(
         ? {
             status: 'unavailable',
             totalRetailers: 0,
-            pendingProductComplianceReviews: 0,
             activeMembershipPlans: 0,
             activeRetailerMemberships: 0,
             activePublishedBanners: 0,

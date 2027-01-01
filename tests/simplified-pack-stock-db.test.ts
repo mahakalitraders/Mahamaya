@@ -148,14 +148,18 @@ describe('new pack-stock orders', () => {
 
   it('forces newly inserted variants to start with zero sellable stock', async () => {
     const sku = `ADMIN-${randomUUID().slice(0, 8)}`;
-    // A variant is added to a product that is not on sale: the packs of a
-    // published product are frozen until it is re-reviewed (0086 / 0087).
+    // 0136 retired the 0086 published-freeze: a variant may now be added to
+    // a published product too — but it still starts with zero sellable stock.
     const draft = await createPack(db, { publish: false });
-    expect(await errorOf(db, admin, (tx) => tx.query(
+    await as(db, admin, (tx) => tx.query(
       `insert into product_packs (product_id, pack_name, pack_sku_code, base_price, case_price, stock_quantity)
        values ($1, 'Variant on a published product', $2, 100, 100, 77)`,
       [pack.productId, `${sku}-LIVE`]
-    ))).toMatch(/PRODUCT_REVIEW_REQUIRED/);
+    ));
+    const { rows: liveRows } = await db.query<{ stock_quantity: number }>(
+      `select stock_quantity from product_packs where pack_sku_code = $1`, [`${sku}-LIVE`]
+    );
+    expect(Number(liveRows[0]!.stock_quantity)).toBe(0);
     await as(db, admin, (tx) => tx.query(
       `insert into product_packs (product_id, pack_name, pack_sku_code, base_price, case_price, stock_quantity)
        values ($1, 'Admin-created variant', $2, 100, 100, 77)`,

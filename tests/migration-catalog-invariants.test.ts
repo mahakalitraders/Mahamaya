@@ -105,12 +105,9 @@ describe('SECURITY DEFINER hygiene', () => {
       'published_page',
       'published_pages',
     ]);
-    // Authenticated-only (anon=false) boolean predicates evaluated inside
-    // catalogue / seller-offer RLS policies (0086/0087); leak zero row/PII data.
-    const allowedAuthenticatedBooleanPredicates = new Set([
-      'product_is_sale_eligible',
-      'seller_is_trade_eligible',
-    ]);
+    // The 0086/0087 eligibility predicates lived here; migration 0136
+    // retired the compliance gate and dropped both functions.
+    const allowedAuthenticatedBooleanPredicates = new Set<string>([]);
     const guardTokens = [
       'auth.uid()', 'auth.jwt()', 'auth.role()', 'is_staff_or_above', 'is_admin_or_above',
       'is_super_admin', 'is_authenticated_super_admin', 'is_member_of_seller', 'is_active_seller_member',
@@ -177,7 +174,6 @@ describe('storage buckets and object policies', () => {
       // Brand detail cover artwork (0114) — public read, admin-only writes.
       'brand-covers': true,
       'category-images': true,
-      'compliance-evidence': false,
       'delivery-proofs': false,
       'payment-proofs': false,
       'product-images': true,
@@ -193,7 +189,6 @@ describe('storage buckets and object policies', () => {
     const privateBuckets = [
       'app-releases',
       'banner-drafts',
-      'compliance-evidence',
       'delivery-proofs',
       'payment-proofs',
       'retailer-documents',

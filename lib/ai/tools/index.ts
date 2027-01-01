@@ -65,7 +65,7 @@ function inheritsExistingPermission(tool: AIToolDefinition, context: Pick<AITool
   if (['get_credit_risk_report', 'get_retailer_health_report', 'get_retailer_approval_queue'].includes(tool.name)) {
     return canAny(role, ['retailers.view']);
   }
-  // Category pricing + compliance readiness are executive read tools: they
+  // Category pricing + business-settings readiness are executive read tools: they
   // expose prices and configuration, so they require the full-report and
   // control-center permissions the super_admin role already holds.
   if (['get_category_price_comparison'].includes(tool.name)) {

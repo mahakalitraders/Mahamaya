@@ -133,7 +133,7 @@ export const OPERATOR_LEGAL_REVIEW_ITEMS: readonly string[] = [
   'Confirm the HSN-wise tax-rate mapping and invoice-numbering rule with a CA before invoice publication.',
   'Confirm Section 52 TCS applicability for this own-inventory model with a CA; do not assume TCS is or is not applicable.',
   'Confirm the correct structure for a proprietorship that both operates the store and sells its own stock, and whether any separate platform operator is needed at all.',
-  'Confirm product-scope compliance: cosmetics and non-food FMCG only, with any required product approvals or licences on file before sale.',
+  'Confirm any required product approvals or licences are on file before sale.',
 ];
 
 /** Text published on the operator panel: the confirmed seller and what is still pending. */

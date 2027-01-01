@@ -78,12 +78,7 @@ describe('full journey: product publication to delivered order state', () => {
       await db.query(`update product_packs set stock_quantity = 10 where id = $1`, [pack.packId]);
       expect(await packStock(db, pack.packId)).toBe(10);
 
-      // ---- 2. The product is genuinely sale-eligible ----------------------
-      const eligible = await db.query<{ e: boolean }>(
-        `select public.product_is_sale_eligible($1) as e`,
-        [pack.productId],
-      );
-      expect(eligible.rows[0]!.e).toBe(true);
+      // ---- 2. (0136 retired the compliance gate: no review needed.) ------
 
       // ---- 3. The retailer can SEE it (this is the catalogue policy) ------
       const visible = await as(db, retailer.id, async (tx) => {
@@ -234,12 +229,6 @@ describe('full journey: product publication to delivered order state', () => {
         return rows.length;
       });
       expect(visible).toBe(0);
-
-      // And it is not sale-eligible.
-      const eligible = await db.query<{ e: boolean }>(
-        `select public.product_is_sale_eligible($1) as e`, [draft.productId],
-      );
-      expect(eligible.rows[0]!.e).toBe(false);
 
       // Ordering it must fail rather than create a phantom order.
       let failed = false;

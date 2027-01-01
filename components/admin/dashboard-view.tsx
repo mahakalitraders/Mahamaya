@@ -766,13 +766,6 @@ export function DashboardView({
                 <dd className="mt-1 text-xl font-semibold text-ink-900">{data.businessOperations.totalRetailers ?? 0}</dd>
                 <p className="text-[11px] text-ink-500">Active retailer accounts</p>
               </Link>
-              <Link href="/admin/products" className="rounded-xl border border-ink-100 bg-ink-50/40 p-3 hover:border-primary-200">
-                <dt className="text-xs text-ink-500">Pending Product Reviews</dt>
-                <dd className="mt-1 text-xl font-semibold text-ink-900">
-                  {data.businessOperations.pendingProductComplianceReviews}
-                </dd>
-                <p className="text-[11px] text-ink-500">Catalogue compliance reviews</p>
-              </Link>
               <Link href="/admin/memberships" className="rounded-xl border border-ink-100 bg-ink-50/40 p-3 hover:border-primary-200">
                 <dt className="text-xs text-ink-500">Active Membership Plans</dt>
                 <dd className="mt-1 text-xl font-semibold text-ink-900">{data.businessOperations.activeMembershipPlans}</dd>

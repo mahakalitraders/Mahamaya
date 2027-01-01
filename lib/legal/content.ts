@@ -234,8 +234,8 @@ export const POLICY_CONTENT: Record<string, PolicyContent> = {
       {
         title: 'How this is enforced',
         paragraphs: [
-          'Every product category carries a compliance classification set by the Super Admin. Only categories classified as cosmetics or non-food FMCG can hold products for sale; the database rejects a product or seller offer placed in any other category.',
-          'Seller offers are reviewed before they go live, and each decision is recorded with the reviewer and the reason.',
+          'Products are listed and controlled by the store operator from the admin console. A listing can be activated, paused or removed at any time.',
+          'The operator reviews every report and can remove a listing while checking where there is a safety concern.',
         ],
       },
       {

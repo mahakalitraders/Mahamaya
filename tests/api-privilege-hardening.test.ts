@@ -241,9 +241,7 @@ describe('public endpoints and RLS predicates still work for anonymous callers',
     }
     // sellers has no anonymous table grant at all
     expect(await errorOf(db, 'anon', (tx) => tx.query(`select 1 from public.sellers`))).toMatch(/permission denied for table sellers/);
-    // The helpers stay closed to anon; a signed-in retailer still sees the published product.
-    expect(await errorOf(db, 'anon', (tx) => tx.query(`select public.product_is_sale_eligible($1)`, [published.productId])))
-      .toMatch(/permission denied for function product_is_sale_eligible/);
+    // A signed-in retailer still sees the published product.
     const seen = await as(db, retailerA.id, (tx) => tx.query(`select id from products where id = $1`, [published.productId]));
     expect(seen.rows).toHaveLength(1);
   });

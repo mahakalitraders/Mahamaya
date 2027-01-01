@@ -264,8 +264,7 @@ export async function importProductsAction(formData: FormData): Promise<ImportRe
         barcode: value.barcode,
         lead_time_days: value.leadTimeDays,
         is_new_launch: row.isNewLaunch,
-        // 0086 makes publication conditional on an approved product review.
-        // Import always creates a compliance draft; it never publishes a row.
+        // Import always creates an inactive draft; it never publishes a row.
         is_active: false,
         created_by: user.id,
       } as never)

@@ -199,7 +199,7 @@ describe('rollbacks 0094–0102: no data loss', () => {
   });
 
   it('the whole chain rolls back 0102 → 0094 and re-applies 0094 → 0102, twice, on one database', async () => {
-    const fresh = await createMigratedDb();
+    const fresh = await createMigratedDb({ lastMigration: '0102_anonymous_read_policies_fail_closed.sql' });
     for (let round = 0; round < 2; round++) {
       for (const file of [...FILES].reverse()) {
         await fresh.exec(readFileSync(`supabase/rollbacks/${file.replace(/\.sql$/, '.down.sql')}`, 'utf8'));

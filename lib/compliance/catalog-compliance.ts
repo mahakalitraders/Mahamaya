@@ -13,8 +13,9 @@ import type { createClient } from '@/lib/supabase/server';
  * field is wrong (missing category, unknown id, inactive category, unreadable
  * row) instead of a generic compliance failure.
  *
- * Product-level regulatory classification and compliance reviews (0087) are
- * a separate workflow and are unchanged; see product-review-actions.ts.
+ * Product-level regulatory classification and the compliance-review gate
+ * (0086/0087) were retired by migration 0136 at the owner's request, along
+ * with their server actions and admin panel; nothing gates publication now.
  */
 
 type CategoryComplianceRow = {
@@ -108,48 +109,4 @@ export async function checkAllowedCatalogCategory(
   }
 
 return { ok: true };
-}
-
-/**
- * Publication preflight. It is intentionally duplicated by the product
- * trigger so direct PostgREST, import, mobile, service-role and future APIs
- * cannot bypass it. The message now says which review is missing rather than
- * asserting a generic "compliance" failure.
- */
-export async function checkProductCanBeSold(
-  supabase: Awaited<ReturnType<typeof createClient>>,
-  productId: string
-): Promise<{ ok: true } | { ok: false; error: string }> {
-  const rpc = supabase.rpc as unknown as (
-    fn: string,
-    args: Record<string, unknown>
-  ) => Promise<{ data: unknown; error: unknown | null }>;
-  const { data, error } = await rpc('product_is_sale_eligible', { p_product_id: productId });
-  if (error || data !== true) {
-    return {
-      ok: false,
-      error:
-        'This product cannot be published yet. It needs an approved, unexpired product compliance review and a regulatory classification (Cosmetics or non-food FMCG) recorded on the product page.',
-    };
-  }
-  return { ok: true };
-}
-
-/** Same preflight for offer writers; activation/moderation/order triggers remain authoritative. */
-export async function checkSellerCanTrade(
-  supabase: Awaited<ReturnType<typeof createClient>>,
-  sellerId: string
-): Promise<{ ok: true } | { ok: false; error: string }> {
-  const rpc = supabase.rpc as unknown as (
-    fn: string,
-    args: Record<string, unknown>
-  ) => Promise<{ data: unknown; error: unknown | null }>;
-  const { data, error } = await rpc('seller_is_trade_eligible', { p_seller_id: sellerId });
-  if (error || data !== true) {
-    return {
-      ok: false,
-      error: 'This seller has no approved, unexpired seller compliance review, so it cannot publish or fulfil new marketplace offers.',
-    };
-  }
-  return { ok: true };
 }

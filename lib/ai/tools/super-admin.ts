@@ -614,7 +614,7 @@ const superAdminToolDefinitions: AIToolDefinition[] = [
 
 // ---------------------------------------------------------------------------
 // Super Admin: retailer approval queue, category price comparison and the
-// compliance-readiness checklist (migrations 0081/0082 + lib/compliance).
+// business-settings readiness summary (platform_settings).
 //
 // These are READ-only tools. The assistant may summarise and recommend, but
 // approving a retailer, changing a category price or editing a compliance

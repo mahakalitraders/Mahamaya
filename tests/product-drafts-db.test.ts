@@ -18,8 +18,8 @@
  *   * The RPCs: submit is Business-Admin work, approve and reject are Super-Admin
  *     work, and every wrong caller is refused by the function itself.
  *   * Approval is the only publish path, it writes the owner's price/GST/HSN/
- *     cost, it creates the product INACTIVE, and 0086 still refuses to activate
- *     it without a compliance review.
+ *     cost, and it creates the product INACTIVE. (0086 once refused activation
+ *     without a compliance review; 0136 retired that gate.)
  *   * The author's HSN/MRP proposals are never copied onto the product.
  *   * The rollback removes 0130 and leaves products/product_packs intact.
  *
@@ -529,17 +529,20 @@ describe('approve_product_draft is the only publish path', () => {
     expect(check[0]!.mrp).toBe('249.00');
   });
 
-  it('still cannot activate the product without the 0086 compliance review', async () => {
+  it('activates directly with no compliance review (0136 retired the gate)', async () => {
     const { db, superAdmin, businessAdmin, cosmeticsCategory } = actors;
     const id = await createDraftAs(db, businessAdmin, { categoryId: cosmeticsCategory });
     await submitAs(db, businessAdmin, id);
     const { rows } = await approveAs(db, superAdmin, id);
     const productId = (rows[0]!.approve_product_draft as { productId: string }).productId;
 
-    const error = await errText(db, superAdmin, (tx) =>
-      tx.query(`update products set is_active = true where id = $1`, [productId])
-    );
-    expect(error).toMatch(/PRODUCT_COMPLIANCE_REQUIRED/);
+    // 0086 used to refuse this with PRODUCT_COMPLIANCE_REQUIRED; the gate is
+    // gone, so a Super Admin may activate with no review at all.
+    await as(db, superAdmin, (tx) =>
+      tx.query(`update products set is_active = true where id = $1`, [productId]));
+    const { rows: check } = await db.query<{ is_active: boolean }>(
+      `select is_active from products where id = $1`, [productId]);
+    expect(check[0]!.is_active).toBe(true);
   });
 
   it('refuses a duplicate SKU rather than silently reusing an existing product', async () => {

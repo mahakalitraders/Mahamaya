@@ -320,12 +320,11 @@ export interface SuperAdminActivityRow {
  * The seller/marketplace counters (total sellers, pending seller approvals,
  * seller-offer reviews, paid seller ads) were REMOVED with the marketplace.
  * What remains describes the centrally-run business: retailer accounts,
- * catalogue compliance, memberships, banners and orders.
+ * memberships, banners and orders.
  */
 export interface SuperAdminBusinessOperations {
   status: SectionStatus;
   totalRetailers: number;
-  pendingProductComplianceReviews: number;
   activeMembershipPlans: number;
   activeRetailerMemberships: number;
   activePublishedBanners: number;

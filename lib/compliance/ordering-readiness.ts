@@ -28,27 +28,22 @@ import { businessProfileSchema, contactGrievanceSchema } from '@/lib/admin/busin
  *        `verificationStatus: 'verified'`.
  *     2. Publishable grievance contact particulars — Consumer Protection
  *        (E-Commerce) Rules 2020 require them to exist before sale.
- *     3. Per-product eligibility (category scope + approved, unexpired review)
- *        — enforced by migration 0086 and re-checked here, per order.
- *     4. Per-seller trade eligibility where a seller-scoped sale exists.
+ *     3. Nothing per-product: the 0086 product/seller compliance-review
+ *        gate was retired by migration 0136 at the owner's request.
  *
  * Nothing in this module approves a product, invents a GSTIN, or turns a
  * missing record into an authorization. A missing or malformed input still
  * fails closed for the specific thing it governs — it just no longer fails
  * closed for *everything* because an unrelated audit area is blank.
  *
- * The database remains the final authority: order-item and publication
- * triggers from 0086 refuse an ineligible product even if this preflight were
- * bypassed.
+ * The 0086 publication/order-item triggers that enforced product reviews
+ * were dropped with the gate (migration 0136); the database no longer
+ * refuses a product for want of a compliance review.
  */
 
 /** Shown when the seller-of-record identity or its public contacts are incomplete. */
 export const ORDERING_NOT_ENABLED_MESSAGE =
   'Ordering is not enabled yet: the seller-of-record business identity and grievance contacts must be recorded and verified in Business settings.';
-
-/** Shown when only a specific product is ineligible. Never a blanket refusal. */
-export const PRODUCT_NOT_ELIGIBLE_MESSAGE =
-  'One or more items in this order cannot be sold yet because the product review is incomplete. Remove the item, or ask the Super Admin to complete that product’s review.';
 
 const REQUIRED_SETTING_KEYS = ['business_profile', 'contact_grievance'] as const;
 
@@ -155,29 +150,4 @@ export async function isOrderingReady(
   readSettings: ProtectedSettingsReader = readProtectedOrderingSettings
 ): Promise<boolean> {
   return (await evaluateOrderGate(readSettings)).sellerReady;
-}
-
-/**
- * Per-product preflight used by the order writer and by publish toggles.
- *
- * It calls the database's own `product_is_sale_eligible()` rather than
- * re-implementing the rule, so application and trigger cannot disagree. A
- * product whose category is unclassified, whose review is missing/expired, or
- * whose scope is `food_blocked` is refused — that is an intentionally narrow
- * restriction of one product, not of the whole platform.
- */
-export async function findIneligibleOrderProducts(
-  supabase: { rpc: (fn: string, args: Record<string, unknown>) => Promise<{ data: unknown; error: unknown | null }> },
-  productIds: readonly string[]
-): Promise<{ ok: true } | { ok: false; productIds: string[] }> {
-  const unique = [...new Set(productIds.filter(Boolean))];
-  if (unique.length === 0) return { ok: true };
-
-  const ineligible: string[] = [];
-  for (const productId of unique) {
-    const { data, error } = await supabase.rpc('product_is_sale_eligible', { p_product_id: productId });
-    // A verification failure is a refusal for that product, never a pass.
-    if (error || data !== true) ineligible.push(productId);
-  }
-  return ineligible.length === 0 ? { ok: true } : { ok: false, productIds: ineligible };
 }

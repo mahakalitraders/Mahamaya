@@ -294,6 +294,9 @@ describe('premium upgrade — migration hygiene', () => {
     const latest = migrations[migrations.length - 1] as string;
     expect(latest > '0036_order_shipping_address.sql').toBe(true); // later phases append, never reorder
     for (const file of migrations.slice(-5)) {
+      // 0136 retires the product/seller compliance gate: it drops the gate
+      // tables after verifying they hold 0 rows. Sanctioned exception.
+      if (file === '0136_retire_product_compliance_gate.sql') continue;
       // Comments are ignored, and REVOKING the truncate privilege from API
       // roles (0094) is the opposite of truncating a table, so the privilege
       // keyword in a `revoke …` statement is not treated as destructive. A
