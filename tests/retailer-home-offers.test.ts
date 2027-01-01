@@ -18,10 +18,10 @@ function schemesTables() {
     cart_items: [],
     retailer_favorites: [],
     schemes: [
-      { id: ACTIVE, name: 'Diwali scheme', description: 'Festival pricing', is_festival: true, is_active: true, starts_at: '2026-01-01T00:00:00Z', ends_at: '2027-01-01T00:00:00Z' },
+      { id: ACTIVE, name: 'Diwali scheme', description: 'Festival pricing', is_festival: true, is_active: true, starts_at: '2026-01-01T00:00:00Z', ends_at: '2028-01-01T00:00:00Z' },
       { id: UPCOMING, name: 'Coming up', description: null, is_festival: false, is_active: true, starts_at: '2027-06-01T00:00:00Z', ends_at: '2027-12-01T00:00:00Z' },
       { id: EXPIRED, name: 'Old offer', description: null, is_festival: false, is_active: true, starts_at: '2020-01-01T00:00:00Z', ends_at: '2021-01-01T00:00:00Z' },
-      { id: INACTIVE, name: 'Switched off', description: null, is_festival: false, is_active: false, starts_at: '2026-01-01T00:00:00Z', ends_at: '2027-01-01T00:00:00Z' },
+      { id: INACTIVE, name: 'Switched off', description: null, is_festival: false, is_active: false, starts_at: '2026-01-01T00:00:00Z', ends_at: '2028-01-01T00:00:00Z' },
     ],
   };
 }
@@ -31,7 +31,7 @@ describe('retailer home offers section data', () => {
     const home = await loadRetailerHome(supabaseFixture(schemesTables()) as never, RETAILER, AREA);
 
     expect(home.schemes).toEqual([
-      { id: ACTIVE, name: 'Diwali scheme', description: 'Festival pricing', is_festival: true, starts_at: '2026-01-01T00:00:00Z', ends_at: '2027-01-01T00:00:00Z' },
+      { id: ACTIVE, name: 'Diwali scheme', description: 'Festival pricing', is_festival: true, starts_at: '2026-01-01T00:00:00Z', ends_at: '2028-01-01T00:00:00Z' },
     ]);
     expect(home.errors.schemes).toBe(false);
   });

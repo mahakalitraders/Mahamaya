@@ -78,7 +78,7 @@ export default async function BusinessDetailsPage() {
         <ul className="space-y-2 p-1 text-sm text-ink-600">
           <li>
             New customer orders. An unverified legal entity or missing grievance detail stops the order writer
-            (<code>lib/compliance/ordering-readiness.ts</code>) before any stock, Coins or payment work.
+            before any stock, Coins or payment work.
           </li>
           <li>
             The <Link href="/contact" className="font-semibold text-primary-700 underline">Contact page</Link> and the

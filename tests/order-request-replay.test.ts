@@ -7,7 +7,6 @@ const mocks = vi.hoisted(() => ({
   coinMovement: vi.fn(),
   resolveWarehouse: vi.fn(),
   evaluateOrderGate: vi.fn(),
-  findIneligibleOrderProducts: vi.fn(),
 }));
 
 vi.mock('@/lib/supabase/server', () => ({
@@ -19,11 +18,8 @@ vi.mock('@/lib/coins/server', () => ({ debitCoinsForOrder: mocks.debit, getOrder
 vi.mock('@/lib/warehouse/resolver', () => ({ resolveActiveWarehouse: mocks.resolveWarehouse }));
 vi.mock('@/lib/compliance/ordering-readiness', () => ({
   evaluateOrderGate: mocks.evaluateOrderGate,
-  findIneligibleOrderProducts: mocks.findIneligibleOrderProducts,
   ORDERING_NOT_ENABLED_MESSAGE:
     'Ordering is not enabled yet: the seller-of-record business identity and grievance contacts must be recorded and verified in Business settings.',
-  PRODUCT_NOT_ELIGIBLE_MESSAGE:
-    'One or more items in this order cannot be sold yet because the product review or its category classification is incomplete. Remove the item, or ask the Super Admin to complete that product’s review.',
 }));
 
 import { createOrderForRetailer } from '@/lib/orders/create-order';
@@ -90,7 +86,6 @@ beforeEach(() => {
   mocks.coinMovement.mockReset();
   mocks.resolveWarehouse.mockReset();
   mocks.evaluateOrderGate.mockResolvedValue({ sellerReady: true, message: null });
-  mocks.findIneligibleOrderProducts.mockResolvedValue({ ok: true });
 });
 
 describe('salesman request-key replay', () => {

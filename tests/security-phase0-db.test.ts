@@ -231,20 +231,30 @@ describe('P0-2 retailer self-creation (SEC-5)', () => {
 // P0-3 / SEC-6 — catalogue pricing is Admin-only
 // ---------------------------------------------------------------------------
 describe('P0-3 catalogue pricing (SEC-6)', () => {
-  // Since 0086 / 0087 the sale-relevant facts of a product that is ON SALE are
-  // frozen for everyone until it is deactivated and re-reviewed. The Admin-only
-  // pricing rule is therefore exercised on a DRAFT product, where edits are
-  // possible at all; the first test shows the published product is closed too.
-  it('a published product: neither staff nor an Admin can change a price in place', async () => {
-    for (const who of [staff, admin]) {
-      expect(await errorOf(db, who, (tx) => tx.query(`update products set base_price = 1 where id = $1`, [pack.productId])))
-        .toMatch(/PRODUCT_REVIEW_REQUIRED|Only an Admin can change base_price on products/);
-      expect(await errorOf(db, who, (tx) => tx.query(`update product_packs set case_price = 1 where id = $1`, [pack.packId])))
-        .toMatch(/PRODUCT_REVIEW_REQUIRED|Only an Admin can change case_price on product_packs/);
-    }
-    const row = await one<{ b: string; c: string }>(
+  // 0086 / 0087 also froze the sale-relevant facts of a product that is ON
+  // SALE for everyone until it was deactivated and re-reviewed. Migration
+  // 0136 retired that compliance freeze: an Admin may now change a published
+  // product's price in place, but the SEC-6 Admin-only rule below (0052,
+  // guard_admin_only_columns) still blocks staff everywhere.
+  it('a published product: staff cannot change a price in place, an Admin can', async () => {
+    expect(await errorOf(db, staff, (tx) => tx.query(`update products set base_price = 1 where id = $1`, [pack.productId])))
+      .toMatch(/Only an Admin can change base_price on products/);
+    expect(await errorOf(db, staff, (tx) => tx.query(`update product_packs set case_price = 1 where id = $1`, [pack.packId])))
+      .toMatch(/Only an Admin can change case_price on product_packs/);
+    const before = await one<{ b: string; c: string }>(
       `select p.base_price b, k.case_price c from products p join product_packs k on k.product_id = p.id where k.id = $1`, [pack.packId]);
-    expect([Number(row.b), Number(row.c)]).toEqual([100, 1000]);
+    expect([Number(before.b), Number(before.c)]).toEqual([100, 1000]);
+
+    // Admin in-place repricing of a published product is permitted again.
+    await as(db, admin, (tx) => tx.query(`update products set base_price = 1 where id = $1`, [pack.productId]));
+    await as(db, admin, (tx) => tx.query(`update product_packs set case_price = 1 where id = $1`, [pack.packId]));
+    const changed = await one<{ b: string; c: string }>(
+      `select p.base_price b, k.case_price c from products p join product_packs k on k.product_id = p.id where k.id = $1`, [pack.packId]);
+    expect([Number(changed.b), Number(changed.c)]).toEqual([1, 1]);
+
+    // Restore the fixture prices for the rest of the suite.
+    await as(db, admin, (tx) => tx.query(`update products set base_price = 100 where id = $1`, [pack.productId]));
+    await as(db, admin, (tx) => tx.query(`update product_packs set case_price = 1000 where id = $1`, [pack.packId]));
   });
 
   it.each([

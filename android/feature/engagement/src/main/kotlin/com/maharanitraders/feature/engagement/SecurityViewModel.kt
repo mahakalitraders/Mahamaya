@@ -2,9 +2,14 @@ package com.maharanitraders.feature.engagement
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import androidx.fragment.app.FragmentActivity
 import com.maharanitraders.core.auth.AuthRepository
+import com.maharanitraders.core.auth.BiometricAvailability
+import com.maharanitraders.core.auth.BiometricUnlockController
+import com.maharanitraders.core.auth.BiometricUnlockState
 import com.maharanitraders.core.auth.SessionController
 import com.maharanitraders.core.common.AppResult
+import com.maharanitraders.core.datastore.AppPreferences
 import com.maharanitraders.core.network.dto.MobileAccountRequestDto
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
@@ -24,6 +29,9 @@ data class SecurityUiState(
   val requestSaving: Boolean = false,
   val requestNote: String = "",
   val signingOutEverywhere: Boolean = false,
+  val fingerprintEnabled: Boolean = false,
+  val fingerprintAvailable: Boolean = false,
+  val fingerprintBusy: Boolean = false,
   val error: String? = null,
   val message: String? = null,
 )
@@ -33,10 +41,70 @@ class SecurityViewModel @Inject constructor(
   private val authRepository: AuthRepository,
   private val sessionController: SessionController,
   private val repository: RetailerUpgradeRepository,
+  private val biometricUnlockController: BiometricUnlockController,
+  private val preferences: AppPreferences,
 ) : ViewModel() {
   private val _state = MutableStateFlow(SecurityUiState())
   val state: StateFlow<SecurityUiState> = _state.asStateFlow()
-  init { loadRequests() }
+  init {
+    loadRequests()
+    viewModelScope.launch {
+      biometricUnlockController.state.collect { unlockState ->
+        _state.update {
+          it.copy(
+            fingerprintEnabled = unlockState !is BiometricUnlockState.Disabled &&
+              unlockState !is BiometricUnlockState.Unknown,
+          )
+        }
+      }
+    }
+    _state.update {
+      it.copy(
+        fingerprintAvailable =
+          biometricUnlockController.availability == BiometricAvailability.AVAILABLE,
+      )
+    }
+  }
+
+  /**
+   * Fingerprint unlock toggle from the Security screen. The system prompt
+   * needs the host activity; the controller owns every vault transition and
+   * reports only success/failure back into this state.
+   */
+  fun onFingerprintToggle(enabled: Boolean, activity: FragmentActivity) {
+    if (_state.value.fingerprintBusy) return
+    _state.update { it.copy(fingerprintBusy = true, error = null, message = null) }
+    viewModelScope.launch {
+      val ok = if (enabled) {
+        biometricUnlockController.enroll(activity)
+      } else {
+        biometricUnlockController.disable(activity)
+      }
+      // Settled in Security: the one-time offer must never nag afterwards.
+      if (ok) preferences.markFingerprintEnrollOfferDismissed()
+      _state.update { current ->
+        current.copy(
+          fingerprintBusy = false,
+          message = if (ok) {
+            if (enabled) {
+              "Fingerprint unlock is on. Use your fingerprint to open the app."
+            } else {
+              "Fingerprint unlock is off."
+            }
+          } else {
+            null
+          },
+          error = if (ok) {
+            null
+          } else if (enabled) {
+            "Fingerprint could not be turned on. Please try again."
+          } else {
+            "Fingerprint could not be turned off. Please try again."
+          },
+        )
+      }
+    }
+  }
 
   fun onCurrentPassword(value: String) = _state.update { it.copy(currentPassword = value, error = null, message = null) }
   fun onNewPassword(value: String) = _state.update { it.copy(newPassword = value, error = null, message = null) }

@@ -44,10 +44,23 @@ class AppPreferences @Inject constructor(
   private val _themeMode = MutableStateFlow(THEME_SYSTEM)
   private val _languageCode = MutableStateFlow(LANG_EN)
   private val _onboardingCompleted = MutableStateFlow(false)
+  private val _rememberedAccountId = MutableStateFlow<String?>(null)
+  private val _rememberedAccountEmail = MutableStateFlow<String?>(null)
+  private val _rememberedAccountName = MutableStateFlow<String?>(null)
+  private val _fingerprintEnrollOfferDismissed = MutableStateFlow(false)
 
   val themeMode: StateFlow<String> = _themeMode.asStateFlow()
   val languageCode: StateFlow<String> = _languageCode.asStateFlow()
   val onboardingCompleted: StateFlow<Boolean> = _onboardingCompleted.asStateFlow()
+
+  /** Account fingerprint login belongs to — display hint only, never credentials. */
+  val rememberedAccountId: StateFlow<String?> = _rememberedAccountId.asStateFlow()
+  val rememberedAccountEmail: StateFlow<String?> = _rememberedAccountEmail.asStateFlow()
+  val rememberedAccountName: StateFlow<String?> = _rememberedAccountName.asStateFlow()
+
+  /** True once the user declined the one-time fingerprint enrolment offer. */
+  val fingerprintEnrollOfferDismissed: StateFlow<Boolean> =
+    _fingerprintEnrollOfferDismissed.asStateFlow()
 
   /** Hydrates UI preferences from persistent DataStore on app startup. */
   suspend fun hydrateUiPreferences() {
@@ -60,6 +73,11 @@ class AppPreferences @Inject constructor(
       _languageCode.value = savedLang
     }
     _onboardingCompleted.value = store.getBoolean(KEY_ONBOARDING_COMPLETED) == true
+    _rememberedAccountId.value = store.getString(KEY_REMEMBERED_ACCOUNT_ID)
+    _rememberedAccountEmail.value = store.getString(KEY_REMEMBERED_ACCOUNT_EMAIL)
+    _rememberedAccountName.value = store.getString(KEY_REMEMBERED_ACCOUNT_NAME)
+    _fingerprintEnrollOfferDismissed.value =
+      store.getBoolean(KEY_FINGERPRINT_ENROLL_OFFER_DISMISSED) == true
   }
 
   suspend fun currentThemeMode(): String {
@@ -93,6 +111,46 @@ class AppPreferences @Inject constructor(
   suspend fun setOnboardingCompleted(completed: Boolean = true) {
     store.putBoolean(KEY_ONBOARDING_COMPLETED, completed)
     _onboardingCompleted.value = completed
+  }
+
+  /**
+   * Remembers which account fingerprint login belongs to, so the login
+   * screen can greet that account after the session expires. Display data
+   * only (id/email/name) — never credentials. Survives sign-out on purpose:
+   * that persistence is what makes fingerprint login possible. Cleared only
+   * on explicit forget (deliberate sign-out).
+   */
+  suspend fun rememberAccount(id: String, email: String?, name: String?) {
+    store.putString(KEY_REMEMBERED_ACCOUNT_ID, id)
+    if (email != null) {
+      store.putString(KEY_REMEMBERED_ACCOUNT_EMAIL, email)
+    } else {
+      store.remove(KEY_REMEMBERED_ACCOUNT_EMAIL)
+    }
+    if (name != null) {
+      store.putString(KEY_REMEMBERED_ACCOUNT_NAME, name)
+    } else {
+      store.remove(KEY_REMEMBERED_ACCOUNT_NAME)
+    }
+    _rememberedAccountId.value = id
+    _rememberedAccountEmail.value = email
+    _rememberedAccountName.value = name
+  }
+
+  /** Forgets the fingerprint-login account hint (deliberate sign-out). */
+  suspend fun clearRememberedAccount() {
+    store.remove(KEY_REMEMBERED_ACCOUNT_ID)
+    store.remove(KEY_REMEMBERED_ACCOUNT_EMAIL)
+    store.remove(KEY_REMEMBERED_ACCOUNT_NAME)
+    _rememberedAccountId.value = null
+    _rememberedAccountEmail.value = null
+    _rememberedAccountName.value = null
+  }
+
+  /** The one-time "turn on fingerprint login" offer was declined or settled. */
+  suspend fun markFingerprintEnrollOfferDismissed() {
+    store.putBoolean(KEY_FINGERPRINT_ENROLL_OFFER_DISMISSED, true)
+    _fingerprintEnrollOfferDismissed.value = true
   }
 
   /** Epoch seconds of the last successful session bootstrap. */
@@ -187,6 +245,10 @@ class AppPreferences @Inject constructor(
     private const val KEY_THEME_MODE = "ui_theme_mode"
     private const val KEY_LANGUAGE_CODE = "ui_language_code"
     private const val KEY_ONBOARDING_COMPLETED = "ui_onboarding_completed"
+    private const val KEY_REMEMBERED_ACCOUNT_ID = "remembered_account_id"
+    private const val KEY_REMEMBERED_ACCOUNT_EMAIL = "remembered_account_email"
+    private const val KEY_REMEMBERED_ACCOUNT_NAME = "remembered_account_name"
+    private const val KEY_FINGERPRINT_ENROLL_OFFER_DISMISSED = "fingerprint_enroll_offer_dismissed"
     private const val KEY_LAST_UPDATE_CHECK_AT = "app_update_last_check_at"
     private const val KEY_DISMISSED_UPDATE_VERSION = "app_update_dismissed_version"
     private const val KEY_LAST_PROMPTED_UPDATE_VERSION = "app_update_last_prompted_version"

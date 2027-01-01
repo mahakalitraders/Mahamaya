@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const root = join(__dirname, '..');
@@ -9,7 +9,7 @@ const read = (path: string) => readFileSync(join(root, path), 'utf8');
  * The 6 December 2026 owner authorization removed the “India Compliance
  * Readiness” dashboard from the console and from the order gate. These
  * assertions exist so the removed UI cannot quietly come back as an order
- * precondition, and so nobody “fixes” the redirect by re-adding a gate.
+ * precondition, and so nobody “fixes” the page by re-adding a gate.
  */
 describe('retired India Compliance Readiness dashboard', () => {
   it('no longer links the dashboard from the admin navigation', () => {
@@ -17,12 +17,9 @@ describe('retired India Compliance Readiness dashboard', () => {
     expect(navigation).not.toContain("href: '/admin/compliance'");
   });
 
-  it('keeps the old route as a redirect instead of a rendered dashboard', () => {
-    const page = read('app/admin/compliance/page.tsx');
-    expect(page).toContain("redirect('/admin/catalog')");
-    expect(page).not.toContain('getAuthoritativeOrderingLaunchReadiness');
-    expect(page).not.toContain('readinessAllowsOrdering');
-    expect(page).not.toContain('India Compliance Readiness</h1>');
+  it('retires the old route entirely (no page, no role route)', () => {
+    expect(existsSync(join(root, 'app/admin/compliance/page.tsx'))).toBe(false);
+    expect(read('lib/auth/roles.ts')).not.toContain("'/admin/compliance'");
   });
 
   it('does not reintroduce a readiness widget on the control center', () => {

@@ -9,9 +9,7 @@ import { createOrderRequestFingerprint } from '@/lib/orders/request-fingerprint'
 import { checkDeliveryTerms, deliveryOrderBlocker, type DeliveryDestination } from '@/lib/config/delivery-serviceability';
 import {
   evaluateOrderGate,
-  findIneligibleOrderProducts,
   ORDERING_NOT_ENABLED_MESSAGE,
-  PRODUCT_NOT_ELIGIBLE_MESSAGE,
 } from '@/lib/compliance/ordering-readiness';
 import type { Database } from '@/types/database.types';
 
@@ -410,21 +408,6 @@ export async function createOrderForRetailer({
     };
   }
   const { quote } = quoted;
-
-  // Per-product eligibility, scoped to exactly the products this order
-  // contains. A product whose category has not been classified, or whose
-  // compliance review is missing/expired/rejected, is refused here — and again
-  // by the 0086 order-item trigger inside the transaction. Every other product
-  // in the catalogue remains orderable; this is not a platform-wide block.
-  const eligibility = await findIneligibleOrderProducts(
-    supabase as unknown as {
-      rpc: (fn: string, args: Record<string, unknown>) => Promise<{ data: unknown; error: unknown | null }>;
-    },
-    quote.lines.map((line) => line.productId)
-  );
-  if (!eligibility.ok) {
-    return { error: PRODUCT_NOT_ELIGIBLE_MESSAGE, code: 'product_not_eligible' };
-  }
 
   if (delivery) {
     const blocker = deliveryOrderBlocker(delivery, Math.round(quote.grandTotal * 100));

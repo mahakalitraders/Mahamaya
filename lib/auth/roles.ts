@@ -107,9 +107,8 @@ export const BUSINESS_ADMIN_ADMIN_PATHS = [
   '/admin/retailers',
   '/admin/retailer-applications',
   '/admin/collections',
-  // Reporting, compliance evidence and customer support
+  // Reporting and customer support
   '/admin/reports',
-  '/admin/compliance',
   '/admin/support',
   '/admin/follow-ups',
   '/admin/visits',

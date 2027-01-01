@@ -4,7 +4,6 @@ import { join } from 'node:path';
 
 const mocks = vi.hoisted(() => ({
   evaluateOrderGate: vi.fn(),
-  findIneligibleOrderProducts: vi.fn(),
   createClient: vi.fn(),
   createServiceRoleClient: vi.fn(),
   quoteOrderForRetailer: vi.fn(),
@@ -14,11 +13,8 @@ const mocks = vi.hoisted(() => ({
 
 vi.mock('@/lib/compliance/ordering-readiness', () => ({
   evaluateOrderGate: mocks.evaluateOrderGate,
-  findIneligibleOrderProducts: mocks.findIneligibleOrderProducts,
   ORDERING_NOT_ENABLED_MESSAGE:
     'Ordering is not enabled yet: the seller-of-record business identity and grievance contacts must be recorded and verified in Business settings.',
-  PRODUCT_NOT_ELIGIBLE_MESSAGE:
-    'One or more items in this order cannot be sold yet because the product review or its category classification is incomplete. Remove the item, or ask the Super Admin to complete that product’s review.',
 }));
 vi.mock('@/lib/supabase/server', () => ({
   createClient: mocks.createClient,
@@ -154,7 +150,6 @@ describe('central order gate — seller-wide preconditions', () => {
 
   it('places an eligible order with a ZERO coin balance (Coins optional)', async () => {
     mocks.evaluateOrderGate.mockResolvedValue({ sellerReady: true, message: null });
-    mocks.findIneligibleOrderProducts.mockResolvedValue({ ok: true });
     mocks.quoteOrderForRetailer.mockResolvedValue(eligibleQuote);
     mocks.checkDeliveryTerms.mockResolvedValue({
       ok: true,
@@ -197,32 +192,6 @@ describe('central order gate — seller-wide preconditions', () => {
     expect(rpc.mock.calls[0]?.[1]).toMatchObject({ p_expected_coins_used_paise: 0 });
   });
 
-  it('refuses only the affected product when it is not sale-eligible', async () => {
-    mocks.evaluateOrderGate.mockResolvedValue({ sellerReady: true, message: null });
-    mocks.findIneligibleOrderProducts.mockResolvedValue({
-      ok: false,
-      productIds: ['66666666-6666-4666-8666-666666666666'],
-    });
-    mocks.quoteOrderForRetailer.mockResolvedValue(eligibleQuote);
-    mocks.checkDeliveryTerms.mockResolvedValue({
-      ok: true,
-      areaId: 'area-1',
-      minimumOrderPaise: 0,
-      deliveryFeePaise: 0,
-    });
-    mocks.createClient.mockResolvedValue({ from: vi.fn(), rpc: vi.fn() });
-    mocks.createServiceRoleClient.mockReturnValue({ rpc: vi.fn() });
-
-    const result = await createOrderForRetailer({
-      ...input,
-      shippingAddress: { line: 'x', district: 'Gaya', state: 'Bihar', pincode: '823001' },
-      supabase: nullReadClient() as never,
-    } as never);
-
-    expect(result).toMatchObject({ code: 'product_not_eligible' });
-    expect(mocks.resolveActiveWarehouse).not.toHaveBeenCalled();
-  });
-
   it('does not call the retired readiness record as a gate anywhere in the order path', () => {
     const root = join(__dirname, '..');
     const read = (path: string) => readFileSync(join(root, path), 'utf8');
@@ -241,11 +210,10 @@ describe('central order gate — seller-wide preconditions', () => {
     const central = read('lib/orders/create-order.ts');
     const gateCall = central.indexOf('evaluateOrderGate()');
     expect(gateCall).toBeGreaterThan(-1);
-    // Seller gate first, then per-product eligibility after the quote.
+    // Seller gate first, before any order-request lookup.
     expect(gateCall).toBeLessThan(central.indexOf('const previous = await findOrderRequest('));
-    const eligibility = central.indexOf('findIneligibleOrderProducts(');
-    expect(eligibility).toBeGreaterThan(-1);
-    expect(eligibility).toBeLessThan(central.indexOf('resolveActiveWarehouse('));
+    // 0136 retired the per-product compliance gate: no eligibility lookup remains.
+    expect(central).not.toContain('findIneligibleOrderProducts(');
 
     for (const path of [
       'lib/retailer/checkout-actions.ts',

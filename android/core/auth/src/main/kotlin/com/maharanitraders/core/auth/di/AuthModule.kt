@@ -1,5 +1,11 @@
 package com.maharanitraders.core.auth.di
 
+import com.maharanitraders.core.auth.AndroidBiometricPrompter
+import com.maharanitraders.core.auth.BiometricPrompter
+import com.maharanitraders.core.auth.BiometricUnlockController
+import com.maharanitraders.core.auth.BiometricUnlockControllerImpl
+import com.maharanitraders.core.auth.BiometricVaultStore
+import com.maharanitraders.core.auth.KeystoreBiometricVaultStore
 import com.maharanitraders.core.auth.KeystoreTokenStore
 import com.maharanitraders.core.auth.SessionController
 import com.maharanitraders.core.auth.SessionManager
@@ -50,4 +56,19 @@ abstract class AuthModule {
   @Binds
   @Singleton
   abstract fun bindTokenProvider(impl: ActiveTokenHolder): TokenProvider
+
+  /** Fingerprint-unlock vault: the only Keystore-backed seal in the app. */
+  @Binds
+  @Singleton
+  abstract fun bindBiometricVaultStore(impl: KeystoreBiometricVaultStore): BiometricVaultStore
+
+  /** System biometric prompt launcher (real device prompts only). */
+  @Binds
+  @Singleton
+  abstract fun bindBiometricPrompter(impl: AndroidBiometricPrompter): BiometricPrompter
+
+  /** The app-lock gate state machine shared by the shell and Security. */
+  @Binds
+  @Singleton
+  abstract fun bindBiometricUnlockController(impl: BiometricUnlockControllerImpl): BiometricUnlockController
 }

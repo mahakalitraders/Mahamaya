@@ -53,7 +53,7 @@ export default async function AdminStorefrontPage({
   const modules: SuperAdminModuleCard[] = [
     { number: 1, title: 'Dashboard Overview', description: 'Live operational snapshot, order flow, and fulfilment status.', href: '/admin/dashboard' },
     { number: 2, title: 'Sales & Order Analytics', description: 'Verified revenue, category velocity, and regional reports.', href: '/admin/reports' },
-    { number: 3, title: 'Product Management', description: 'Catalogue items, variants, packs, images, and non-food compliance.', href: '/admin/products', metricLabel: metric(productCount, 'products') },
+    { number: 3, title: 'Product Management', description: 'Catalogue items, variants, packs and images.', href: '/admin/products', metricLabel: metric(productCount, 'products') },
     { number: 4, title: 'Inventory & Stock', description: 'Pack-level stock ledger, GRN inwarding, and warehouse balances.', href: '/admin/inventory' },
     { number: 5, title: 'Category Management', description: 'Cosmetics, Personal Care, Home Care, and permitted FMCG taxonomy.', href: '/admin/catalog/categories', metricLabel: metric(categoryCount, 'active') },
     { number: 6, title: 'Brand Management', description: 'Brand directory, logos, and brand-wise catalogue visibility.', href: '/admin/catalog/brands', metricLabel: metric(brandCount, 'active') },

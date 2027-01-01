@@ -27,6 +27,13 @@ android {
   lint {
     abortOnError = true
   }
+
+  testOptions {
+    unitTests {
+      isIncludeAndroidResources = true
+      isReturnDefaultValues = true
+    }
+  }
 }
 
 kotlin {
@@ -47,7 +54,13 @@ dependencies {
   implementation(libs.hilt.android)
   ksp(libs.hilt.compiler)
 
+  // Fingerprint unlock: BiometricPrompt + BiometricManager. Exposed as api
+  // so the app shell (FragmentActivity host) and feature modules can use the
+  // controller/prompter types without re-declaring the dependency.
+  api(libs.androidx.biometric)
+
   testImplementation(libs.junit)
+  testImplementation(libs.robolectric)
   testImplementation(libs.kotlinx.coroutines.test)
   testImplementation(libs.turbine)
   // The session tests exercise the real error mapping, which means building

@@ -182,8 +182,7 @@ beforeAll(async () => {
     retailer.areaId,
   ]);
 
-  // A real, sale-eligible product. The order RPC refuses to invent a line for a
-  // pack that cannot be sold.
+  // A real published product with stock and a price tier.
   const pack = await createPack(db, { gstPercent: 18, moq: 1, unitsPerCase: 10 });
   packId = pack.packId;
   await db.query(`update product_packs set stock_quantity = 20 where id = $1`, [packId]);

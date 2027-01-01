@@ -255,18 +255,13 @@ async function fixtureSuperAdmin(db: Db): Promise<string> {
 }
 
 /**
- * A product that may be sold, with one pack, created the way the catalogue
- * rules require since 0086 / 0087 — nothing is bypassed:
- *   1. the category is created unclassified, then a Super Admin classifies it
- *      as FMCG with a reason;
- *   2. the product is created INACTIVE with its pack;
- *   3. a Super Admin classifies the product (non-food FMCG) with a reason;
- *   4. label evidence is recorded, a compliance review is submitted and
- *      approved by the Super Admin;
- *   5. only then is the product activated.
- * `active: false` leaves the PACK inactive (the product is still approved).
- * `publish: false` stops after step 2: a draft product that is not on sale,
- *   whose facts can still be edited.
+ * A product that may be sold, with one pack: created INACTIVE, then
+ * activated when `publish` is true. (The 0086/0087 classification and
+ * compliance-review steps were retired by migration 0136; a published
+ * product needs no review to be saleable.)
+ * `active: false` leaves the PACK inactive (the product is still published).
+ * `publish: false` stops after creation: a draft product that is not on
+ * sale, whose facts can still be edited.
  */
 export async function createPack(
   db: Db,
@@ -294,13 +289,28 @@ export async function createPack(
   return fixture;
 }
 
+/** True while the 0086/0087 compliance gate exists (chains stopped before 0136). */
+async function complianceGatePresent(db: Db): Promise<boolean> {
+  const { rows } = await db.query<{ present: boolean }>(
+    `select to_regclass('public.product_compliance_reviews') is not null as present`,
+  );
+  return rows[0]!.present;
+}
+
 /**
- * Steps 3-5 of createPack for an INACTIVE product: classification, label
- * evidence, a fresh compliance review approved by a Super Admin, activation.
- * Also the way to put a product back on sale after its facts were edited
- * (0086 / 0087 require deactivate -> edit -> review -> activate).
+ * Puts an INACTIVE product on sale. Also the way to put a product back on
+ * sale after its facts were edited (deactivate -> edit -> publishProduct).
+ * On pre-0136 chains the 0086/0087 gate still applies, so the fixture runs
+ * the full classification + evidence + approved-review flow; from 0136 on
+ * activation alone suffices.
  */
 export async function publishProduct(db: Db, productId: string): Promise<void> {
+  if (!(await complianceGatePresent(db))) {
+    const reviewer = await fixtureSuperAdmin(db);
+    await as(db, reviewer, (tx) => tx.query(
+      `update products set is_active = true where id = $1`, [productId]));
+    return;
+  }
   const reviewer = await fixtureSuperAdmin(db);
   await as(db, reviewer, async (tx) => {
     await tx.query(
@@ -329,9 +339,8 @@ export async function publishProduct(db: Db, productId: string): Promise<void> {
 }
 
 /**
- * The only way the database lets the sale-relevant facts of a published
- * product change (0086 / 0087): take it off sale, edit, submit and approve a
- * fresh compliance review, put it back on sale. `edit` runs as the owner.
+ * Takes a published product off sale, edits its facts as the owner, then
+ * puts it back on sale. `edit` runs as the owner.
  */
 export async function reviseProduct(db: Db, productId: string, edit: () => Promise<unknown>): Promise<void> {
   await db.query(`update products set is_active = false where id = $1`, [productId]);
@@ -376,11 +385,22 @@ const SELLER_EVIDENCE_TYPES = [
 ] as const;
 
 /**
- * Takes an existing PENDING seller through the review the database requires
- * before it may trade (0086 / 0087): seven evidence records, a submitted
- * review, approval by a Super Admin, then activation. Nothing is bypassed.
+ * Takes an existing PENDING seller to ACTIVE. On pre-0136 chains the
+ * 0086/0087 gate applies: seven evidence records, a submitted review and a
+ * Super Admin approval precede activation. From 0136 on, activation needs
+ * no review and the reviewer parameter is ignored.
  */
-export async function approveAndActivateSeller(db: Db, sellerId: string, reviewerId?: string): Promise<void> {
+export async function approveAndActivateSeller(
+  db: Db,
+  sellerId: string,
+  reviewerId?: string,
+): Promise<void> {
+  if (!(await complianceGatePresent(db))) {
+    const reviewer = reviewerId ?? (await fixtureSuperAdmin(db));
+    await as(db, reviewer, (tx) => tx.query(
+      `update sellers set status = 'active' where id = $1`, [sellerId]));
+    return;
+  }
   const reviewer = reviewerId ?? (await fixtureSuperAdmin(db));
   await as(db, reviewer, async (tx) => {
     for (const evidenceType of SELLER_EVIDENCE_TYPES) {

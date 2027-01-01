@@ -31,7 +31,7 @@ import {
   type LooseTierDraft,
 } from '@/lib/retailer/case-pricing';
 import type { Database } from '@/types/database.types';
-import { checkAllowedCatalogCategory, checkProductCanBeSold } from '@/lib/compliance/catalog-compliance';
+import { checkAllowedCatalogCategory } from '@/lib/compliance/catalog-compliance';
 
 export type ProductFormState = { error?: string; errors?: FieldErrors } | null;
 
@@ -142,8 +142,8 @@ export async function createProductAction(
     barcode: d.barcode,
     lead_time_days: d.leadTimeDays,
     is_new_launch: isNewLaunch,
-    // Product records begin as non-public drafts. An approved 0086 compliance
-    // review is required before a separate publish action can activate it.
+    // Product records begin as non-public drafts. A separate publish action
+    // activates them (the 0086 compliance-review gate was retired in 0136).
     is_active: false,
     created_by: user.id,
   };
@@ -364,10 +364,6 @@ export async function updateProductAction(
 export async function toggleProductActiveAction(productId: string, isActive: boolean) {
   await requirePermission('products.edit');
   const supabase = (await createClient());
-  if (isActive) {
-    const gate = await checkProductCanBeSold(supabase, productId);
-    if (!gate.ok) throw new Error(gate.error);
-  }
   const { error } = await supabase
     .from('products')
     .update({ is_active: isActive } as unknown as never)
