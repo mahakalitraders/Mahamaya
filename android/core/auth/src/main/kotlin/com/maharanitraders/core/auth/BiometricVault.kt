@@ -36,6 +36,7 @@ import kotlinx.coroutines.withContext
  * Stored format mirrors the token store: 12-byte IV followed by ciphertext
  * in an app-private file, written atomically.
  */
+internal const val ANDROID_KEYSTORE = "AndroidKeyStore"
 internal const val BIOMETRIC_VAULT_FILE = "biometric_vault.bin"
 internal const val BIOMETRIC_KEY_ALIAS = "mahamaya_biometric_unlock_key"
 internal const val BIOMETRIC_TRANSFORMATION = "AES/GCM/NoPadding"
@@ -102,7 +103,7 @@ class KeystoreBiometricVaultStore @Inject constructor(
       // Best effort: key deletion below is the security-critical half.
     }
     try {
-      val keyStore = KeyStore.getInstance(KeyProperties.KEYSTORE_PROVIDER_ANDROID_KEYSTORE)
+      val keyStore = KeyStore.getInstance(ANDROID_KEYSTORE)
       keyStore.load(null)
       if (keyStore.containsAlias(BIOMETRIC_KEY_ALIAS)) {
         keyStore.deleteEntry(BIOMETRIC_KEY_ALIAS)
@@ -132,12 +133,13 @@ class KeystoreBiometricVaultStore @Inject constructor(
   }
 
   private fun secretKey(): SecretKey {
-    val keyStore = KeyStore.getInstance(KeyProperties.KEYSTORE_PROVIDER_ANDROID_KEYSTORE)
+    val keyStore = KeyStore.getInstance(ANDROID_KEYSTORE)
     keyStore.load(null)
     val existing = keyStore.getEntry(BIOMETRIC_KEY_ALIAS, null) as? KeyStore.SecretKeyEntry
     if (existing != null) return existing.secretKey
 
-    val generator = KeyGenerator.getInstance(KeyProperties.KEY_ALGORITHM_AES, KeyProperties.KEYSTORE_PROVIDER_ANDROID_KEYSTORE)
+    val generator =
+      KeyGenerator.getInstance(KeyProperties.KEY_ALGORITHM_AES, ANDROID_KEYSTORE)
     val builder = KeyGenParameterSpec.Builder(
       BIOMETRIC_KEY_ALIAS,
       KeyProperties.PURPOSE_ENCRYPT or KeyProperties.PURPOSE_DECRYPT,
