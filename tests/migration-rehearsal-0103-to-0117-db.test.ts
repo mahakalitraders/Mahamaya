@@ -88,6 +88,8 @@ const LAUNCH_CHAIN = [
   // Retires the 0086/0087 product & seller compliance gate end-to-end:
   // triggers, eligibility functions, reviews/evidence tables, columns, bucket.
   '0136_retire_product_compliance_gate.sql',
+  // Owner-requested Terms draft disclosure; remains unpublished pending review.
+  '0137_disclose_collected_information_in_terms.sql',
 ];
 
 /** Objects the production page and the two PRs depend on. */
