@@ -217,8 +217,18 @@ alter table public.sellers
 
 -- ---------------------------------------------------------------------
 -- 6) Private evidence bucket (verified 0 objects).
+--    Supabase restricts direct deletes on storage tables for API roles
+--    (42501), so where that restriction applies the empty private bucket
+--    is left in place to be removed via the Storage dashboard instead.
 -- ---------------------------------------------------------------------
-delete from storage.objects where bucket_id = 'compliance-evidence';
-delete from storage.buckets where id = 'compliance-evidence';
+do $$
+begin
+  delete from storage.objects where bucket_id = 'compliance-evidence';
+  delete from storage.buckets where id = 'compliance-evidence';
+exception
+  when insufficient_privilege then
+    raise notice '0136: compliance-evidence bucket left in place (0 objects, private); delete via Storage dashboard.';
+end
+$$;
 
 commit;
