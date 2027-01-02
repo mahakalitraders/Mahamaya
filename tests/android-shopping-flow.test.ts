@@ -32,12 +32,12 @@ const PRODUCTION = kotlinSources(ANDROID)
 
 const read = (relativePath: string) => readFileSync(join(ROOT, relativePath), 'utf8');
 
-const SHELL = 'android/app/src/main/kotlin/com/maharanitraders/app/navigation/AuthenticatedShell.kt';
-const CARD = 'android/feature/catalog/src/main/kotlin/com/maharanitraders/feature/catalog/ui/components/ProductCard.kt';
-const GRID = 'android/feature/catalog/src/main/kotlin/com/maharanitraders/feature/catalog/ui/components/ProductGrid.kt';
-const PRICE = 'android/core/designsystem/src/main/kotlin/com/maharanitraders/core/designsystem/components/PriceBlock.kt';
-const HOME = 'android/feature/catalog/src/main/kotlin/com/maharanitraders/feature/catalog/ui/RetailerHomeScreen.kt';
-const FAVORITES = 'android/feature/catalog/src/main/kotlin/com/maharanitraders/feature/catalog/ui/FavoritesScreen.kt';
+const SHELL = 'android/app/src/main/kotlin/com/mahamayatraders/app/navigation/AuthenticatedShell.kt';
+const CARD = 'android/feature/catalog/src/main/kotlin/com/mahamayatraders/feature/catalog/ui/components/ProductCard.kt';
+const GRID = 'android/feature/catalog/src/main/kotlin/com/mahamayatraders/feature/catalog/ui/components/ProductGrid.kt';
+const PRICE = 'android/core/designsystem/src/main/kotlin/com/mahamayatraders/core/designsystem/components/PriceBlock.kt';
+const HOME = 'android/feature/catalog/src/main/kotlin/com/mahamayatraders/feature/catalog/ui/RetailerHomeScreen.kt';
+const FAVORITES = 'android/feature/catalog/src/main/kotlin/com/mahamayatraders/feature/catalog/ui/FavoritesScreen.kt';
 
 describe('chrome and price facts stay observable', () => {
   it('attaches the discount tag it declares, and restores the header at the top', () => {
@@ -75,9 +75,9 @@ describe('no screen shows machine text to a shopkeeper', () => {
 });
 
 describe('a pack fact is never ellipsised, and a total is never called a case price', () => {
-  const CARD = 'android/feature/catalog/src/main/kotlin/com/maharanitraders/feature/catalog/ui/components/ProductCard.kt';
-  const CHIP = 'android/core/designsystem/src/main/kotlin/com/maharanitraders/core/designsystem/components/StockBadge.kt';
-  const PRICE = 'android/core/designsystem/src/main/kotlin/com/maharanitraders/core/designsystem/components/PriceBlock.kt';
+  const CARD = 'android/feature/catalog/src/main/kotlin/com/mahamayatraders/feature/catalog/ui/components/ProductCard.kt';
+  const CHIP = 'android/core/designsystem/src/main/kotlin/com/mahamayatraders/core/designsystem/components/StockBadge.kt';
+  const PRICE = 'android/core/designsystem/src/main/kotlin/com/mahamayatraders/core/designsystem/components/PriceBlock.kt';
 
   it('lets the pack chips flow and wrap instead of squeezing into one row', () => {
     // The rendered 360dp card read "1 kg po…" and "12 pcs/…": the two facts shared
@@ -95,14 +95,14 @@ describe('a pack fact is never ellipsised, and a total is never called a case pr
   });
 
   it('prints the cart rate per ONE of the unit', () => {
-    const cart = read('android/feature/orders/src/main/kotlin/com/maharanitraders/feature/orders/ui/CartScreen.kt');
+    const cart = read('android/feature/orders/src/main/kotlin/com/mahamayatraders/feature/orders/ui/CartScreen.kt');
     expect(cart).toContain('unitWord(line.quantityUnit)');
     expect(cart).toContain('private fun unitWord(unit: String): String');
   });
 });
 
 describe('the cart states facts, not opinions', () => {
-  const CART = 'android/feature/orders/src/main/kotlin/com/maharanitraders/feature/orders/ui/CartScreen.kt';
+  const CART = 'android/feature/orders/src/main/kotlin/com/mahamayatraders/feature/orders/ui/CartScreen.kt';
 
   it('prints the rate with the unit the server counted in', () => {
     const cart = read(CART);
@@ -138,7 +138,7 @@ describe('quantity selection before the cart', () => {
       expect(source, path).toContain('onSelectQuantity');
     }
     // The catalogue's own pane uses the same sheet (it always has).
-    expect(read('android/feature/catalog/src/main/kotlin/com/maharanitraders/feature/catalog/ui/CatalogScreen.kt'))
+    expect(read('android/feature/catalog/src/main/kotlin/com/mahamayatraders/feature/catalog/ui/CatalogScreen.kt'))
       .toContain('QuantitySelectorSheet(');
   });
 
@@ -186,13 +186,13 @@ describe('product-card money', () => {
 
   it('prints the lowest slab only with its quantity condition', () => {
     // One string, two facts — the price and the minimum that unlocks it.
-    const facts = read('android/core/designsystem/src/main/kotlin/com/maharanitraders/core/designsystem/components/PriceFacts.kt');
+    const facts = read('android/core/designsystem/src/main/kotlin/com/mahamayatraders/core/designsystem/components/PriceFacts.kt');
     expect(facts).toContain('"Lowest ${MoneyFormat.formatPaiseShort(lowest.unitPricePaise)}/pc at "');
     expect(facts).toContain('${lowest.minQuantity}+ pcs');
   });
 
   it('computes the discount from the server MRP and the shown price, and nothing else', () => {
-    const facts = read('android/core/designsystem/src/main/kotlin/com/maharanitraders/core/designsystem/components/PriceFacts.kt');
+    const facts = read('android/core/designsystem/src/main/kotlin/com/mahamayatraders/core/designsystem/components/PriceFacts.kt');
     // ((MRP − selling) / MRP) × 100 with integer maths and half-up rounding.
     expect(facts).toContain('val percent = ((difference * 200) + mrpPaise) / (mrpPaise * 2)');
     // No MRP, no badge; a rise is not an offer.
@@ -203,7 +203,7 @@ describe('product-card money', () => {
   });
 
   it('the discount badge uses the approved accent token, not a literal colour', () => {
-    const badge = read('android/core/designsystem/src/main/kotlin/com/maharanitraders/core/designsystem/components/StockBadge.kt');
+    const badge = read('android/core/designsystem/src/main/kotlin/com/mahamayatraders/core/designsystem/components/StockBadge.kt');
     const section = badge.slice(badge.indexOf('fun DiscountTag('));
     expect(section).toContain('tokens.accentGold');
     expect(section).not.toMatch(/Color\(0x/);
@@ -259,9 +259,9 @@ describe('collapsing home header', () => {
  * the number is an input.
  */
 describe('catalogue chrome and direct quantity entry', () => {
-  const CATALOG = 'android/feature/catalog/src/main/kotlin/com/maharanitraders/feature/catalog/ui/CatalogScreen.kt';
+  const CATALOG = 'android/feature/catalog/src/main/kotlin/com/mahamayatraders/feature/catalog/ui/CatalogScreen.kt';
   const SHEET =
-    'android/feature/catalog/src/main/kotlin/com/maharanitraders/feature/catalog/ui/components/QuantitySelectorSheet.kt';
+    'android/feature/catalog/src/main/kotlin/com/mahamayatraders/feature/catalog/ui/components/QuantitySelectorSheet.kt';
   const catalog = read(CATALOG);
   const sheet = read(SHEET);
 
@@ -340,7 +340,7 @@ describe('catalogue chrome and direct quantity entry', () => {
  */
 describe('product details quantity parity', () => {
   const DETAIL =
-    'android/feature/catalog/src/main/kotlin/com/maharanitraders/feature/catalog/ui/ProductDetailScreen.kt';
+    'android/feature/catalog/src/main/kotlin/com/mahamayatraders/feature/catalog/ui/ProductDetailScreen.kt';
   const detail = read(DETAIL);
 
   it('opens the shared sheet instead of adding the MOQ', () => {

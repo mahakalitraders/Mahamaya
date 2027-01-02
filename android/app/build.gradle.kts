@@ -107,7 +107,9 @@ val maharaniVersionName: String =
   ).joinToString(".")
 
 android {
-  namespace = "com.maharanitraders.app"
+  // Internal namespace uses a keyword-safe brand root; the store identity is
+  // the applicationId below.
+  namespace = "com.mahamayatraders.app"
   // AGP 9 expresses the SDK level as a spec; `compileSdk = 36` also works.
   // Neither form was ever the problem - see docs/ANDROID_IMPLEMENTATION_PLAN.md
   // section 1.9.
@@ -116,11 +118,7 @@ android {
   }
 
   defaultConfig {
-    // Deliberately different from the namespace above: the original id
-    // (com.maharanitraders.app) was already registered to another app, and
-    // the owner chose the Mahamaya Traders identity. The namespace is
-    // untouched - it only names generated R/BuildConfig packages, never
-    // the store identity.
+    // Public Android package identity; independent of the internal namespace.
     applicationId = "in.mahamayatraders.app"
     minSdk = 24
     targetSdk = 36

@@ -117,7 +117,7 @@ function redMatchesInImage(file: string): number {
 
 describe('shared web and Compose design-token contract', () => {
   const generatedCss = read('app/design-tokens.generated.css');
-  const generatedKotlin = read('android/core/designsystem/src/main/kotlin/com/maharanitraders/core/designsystem/theme/Color.kt');
+  const generatedKotlin = read('android/core/designsystem/src/main/kotlin/com/mahamayatraders/core/designsystem/theme/Color.kt');
 
   it('keeps the documented 128 palette values, 13 families and 40 semantic aliases', () => {
     const familyCount = Object.keys(registry.families).length;
@@ -275,7 +275,7 @@ describe('prohibited-colour audit', () => {
     // any other colour literal in that file or anywhere else is still audited.
     // (The light banner accent is not in the band and needs no exception.)
     const martBrandFile =
-      'android/core/designsystem/src/main/kotlin/com/maharanitraders/core/designsystem/theme/MartBrand.kt';
+      'android/core/designsystem/src/main/kotlin/com/mahamayatraders/core/designsystem/theme/MartBrand.kt';
     const martBrandHexes = new Set([
       'FF7C2D12', // OrangeDeep (header ramp start)
       'FF9A3412', // Orange600 (header ramp mid / cart actions)
@@ -437,8 +437,8 @@ describe('visual role mappings', () => {
     const productCard = read('components/retailer/product-card.tsx');
     const promoBanner = read('components/retailer/studio-banner.tsx');
     const adminStatus = read('components/admin/status-badge.tsx');
-    const nativeTheme = read('android/core/designsystem/src/main/kotlin/com/maharanitraders/core/designsystem/theme/Theme.kt');
-    const nativeTabs = read('android/feature/catalog/src/main/kotlin/com/maharanitraders/feature/catalog/ui/components/CatalogTabStrip.kt');
+    const nativeTheme = read('android/core/designsystem/src/main/kotlin/com/mahamayatraders/core/designsystem/theme/Theme.kt');
+    const nativeTabs = read('android/feature/catalog/src/main/kotlin/com/mahamayatraders/feature/catalog/ui/components/CatalogTabStrip.kt');
 
     expect(button).toContain('bg-primary-600 text-white hover:bg-primary-700');
     expect(retailerShell).toContain('bg-ivory-100');
@@ -478,7 +478,7 @@ describe('responsive and broken-image safety', () => {
   it('renders a labelled fallback instead of a broken web or Compose image', () => {
     const webImage = read('components/media/stored-image.tsx');
     const webCard = read('components/retailer/product-card.tsx');
-    const nativeImage = read('android/feature/catalog/src/main/kotlin/com/maharanitraders/feature/catalog/ui/components/ProductImage.kt');
+    const nativeImage = read('android/feature/catalog/src/main/kotlin/com/mahamayatraders/feature/catalog/ui/components/ProductImage.kt');
     expect(webImage).toContain('onError={() => setErroredSrc(resolved)}');
     expect(webImage).toContain('erroredSrc === resolved');
     expect(webCard).toContain('Image unavailable');

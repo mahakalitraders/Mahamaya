@@ -69,7 +69,7 @@ from typing import Any, Callable, Iterable, Sequence
 PRODUCTION_ORIGIN = "https://maharanitraders.vercel.app"
 
 #: Hosts that must never be reported as production. Kept in sync with
-#: android/app/src/main/kotlin/com/maharanitraders/app/ApiBaseUrlContract.kt;
+#: android/app/src/main/kotlin/com/mahamayatraders/app/ApiBaseUrlContract.kt;
 #: tests/production-health-probe.test.ts asserts the two lists agree, because a
 #: probe that silently accepted a retired alias would "verify" a dead deployment.
 RETIRED_HOSTS = frozenset(

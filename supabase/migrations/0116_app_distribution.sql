@@ -27,7 +27,7 @@
 --   * additive: no existing table, policy, bucket or row is changed;
 --   * idempotent: every object is guarded, and re-running is safe;
 --   * applicationId is NOT stored as a free-form value: the APK validator and
---     the Android client both pin `com.maharanitraders.app`;
+--     the Android client both pin `in.mahamayatraders.app`;
 --   * no private signing material is stored here. Only the public certificate
 --     SHA-256 fingerprint may be recorded.
 -- =============================================================================

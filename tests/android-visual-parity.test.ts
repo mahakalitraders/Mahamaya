@@ -62,7 +62,7 @@ describe('brand identity comes from the token registry, not from screens', () =>
   });
 
   it('generates the magenta ramp into both the Compose palette and the web CSS', () => {
-    const kotlin = read('android/core/designsystem/src/main/kotlin/com/maharanitraders/core/designsystem/theme/Color.kt');
+    const kotlin = read('android/core/designsystem/src/main/kotlin/com/mahamayatraders/core/designsystem/theme/Color.kt');
     const css = read('app/design-tokens.generated.css');
     expect(kotlin).toMatch(/val Magenta500 = Color\(0xFFE6008D\)/);
     expect(css).toMatch(/--palette-magenta-500:\s*#E6008D/i);
@@ -73,7 +73,7 @@ describe('brand identity comes from the token registry, not from screens', () =>
 
   it('routes the app-bar gradient through the token, not a literal', () => {
     const extra = read(
-      'android/core/designsystem/src/main/kotlin/com/maharanitraders/core/designsystem/theme/ExtraColors.kt',
+      'android/core/designsystem/src/main/kotlin/com/mahamayatraders/core/designsystem/theme/ExtraColors.kt',
     );
     expect(extra).toMatch(/appBarStart = MaharaniPalette\.BrandMagenta/);
     expect(extra).toMatch(/brandMagenta = MaharaniPalette\.BrandMagenta/);
@@ -81,7 +81,7 @@ describe('brand identity comes from the token registry, not from screens', () =>
 
   it('keeps one identity ramp for every gradient surface', () => {
     const chrome = read(
-      'android/core/designsystem/src/main/kotlin/com/maharanitraders/core/designsystem/components/MahaBazarChrome.kt',
+      'android/core/designsystem/src/main/kotlin/com/mahamayatraders/core/designsystem/components/MahaBazarChrome.kt',
     );
     // The ramp is the mart-orange brand token set in MartBrand.kt; a hex
     // literal here is the drift this guards against.
@@ -92,7 +92,7 @@ describe('brand identity comes from the token registry, not from screens', () =>
 
   it('takes the brand name and tagline from the bilingual string table', () => {
     const chrome = read(
-      'android/core/designsystem/src/main/kotlin/com/maharanitraders/core/designsystem/components/MahaBazarChrome.kt',
+      'android/core/designsystem/src/main/kotlin/com/mahamayatraders/core/designsystem/components/MahaBazarChrome.kt',
     );
     expect(chrome).toContain('MaharaniText.current.shortName')
     expect(chrome).toContain('MaharaniText.current.tagline')
@@ -108,9 +108,9 @@ describe('brand identity comes from the token registry, not from screens', () =>
 
 describe('the redesign reaches the screens the shell wraps', () => {
   const AUTH = [
-    'android/feature/auth/src/main/kotlin/com/maharanitraders/feature/auth/LoginScreen.kt',
-    'android/feature/auth/src/main/kotlin/com/maharanitraders/feature/auth/RegisterScreen.kt',
-    'android/feature/auth/src/main/kotlin/com/maharanitraders/feature/auth/ForgotPasswordScreen.kt',
+    'android/feature/auth/src/main/kotlin/com/mahamayatraders/feature/auth/LoginScreen.kt',
+    'android/feature/auth/src/main/kotlin/com/mahamayatraders/feature/auth/RegisterScreen.kt',
+    'android/feature/auth/src/main/kotlin/com/mahamayatraders/feature/auth/ForgotPasswordScreen.kt',
   ];
 
   it('builds every auth screen from the shared scaffold, not a bare Material column', () => {
@@ -125,7 +125,7 @@ describe('the redesign reaches the screens the shell wraps', () => {
   });
 
   it('gives the cart and checkout the same gradient action as the rest of the app', () => {
-    const cart = read('android/feature/orders/src/main/kotlin/com/maharanitraders/feature/orders/ui/CartScreen.kt');
+    const cart = read('android/feature/orders/src/main/kotlin/com/mahamayatraders/feature/orders/ui/CartScreen.kt');
     expect(cart).toContain('MahaGradientButton(');
     expect(cart).toContain('testTag = CommerceTags.CART_CHECKOUT');
     expect(cart).toContain('testTag = CommerceTags.CHECKOUT_SUBMIT');
@@ -136,7 +136,7 @@ describe('the redesign reaches the screens the shell wraps', () => {
 });
 
 describe('the premium chrome is actually the one the shell uses', () => {
-  const shell = read('android/app/src/main/kotlin/com/maharanitraders/app/navigation/AuthenticatedShell.kt');
+  const shell = read('android/app/src/main/kotlin/com/mahamayatraders/app/navigation/AuthenticatedShell.kt');
 
   it('draws the header with the shared identity gradient', () => {
     expect(shell).toContain('MahaBazarGradients.hero');
@@ -180,7 +180,7 @@ describe('the premium chrome is actually the one the shell uses', () => {
 
   it('gives a selected tab Role.Tab semantics so assertIsSelected still works', () => {
     const chrome = read(
-      'android/core/designsystem/src/main/kotlin/com/maharanitraders/core/designsystem/components/MahaBazarChrome.kt',
+      'android/core/designsystem/src/main/kotlin/com/mahamayatraders/core/designsystem/components/MahaBazarChrome.kt',
     );
     expect(chrome).toContain('role = Role.Tab');
     expect(chrome).toContain('selectableGroup()');
@@ -189,7 +189,7 @@ describe('the premium chrome is actually the one the shell uses', () => {
 
 describe('visual evidence is produced by the pipeline', () => {
   it('ships a screenshot test that rasterises the real shell', () => {
-    const test = read('android/app/src/test/kotlin/com/maharanitraders/app/ui/VisualParityScreenshotTest.kt');
+    const test = read('android/app/src/test/kotlin/com/mahamayatraders/app/ui/VisualParityScreenshotTest.kt');
     // Rasterises by drawing the real decor view into a software canvas; Compose's
     // captureToImage() never completes under Robolectric/PixelCopy.
     expect(test).toContain('decorView');
@@ -216,14 +216,14 @@ describe('visual evidence is produced by the pipeline', () => {
  */
 describe('design-system symbols are imported where they are used', () => {
   const SYMBOLS: Record<string, string> = {
-    MaharaniPalette: 'com.maharanitraders.core.designsystem.theme',
-    MaharaniDimens: 'com.maharanitraders.core.designsystem.theme',
-    MaharaniText: 'com.maharanitraders.core.designsystem.i18n',
-    MahaBazarGradients: 'com.maharanitraders.core.designsystem.components',
-    MahaBazarWordmark: 'com.maharanitraders.core.designsystem.components',
-    HeaderIconButton: 'com.maharanitraders.core.designsystem.components',
-    MahaBazarBottomBar: 'com.maharanitraders.core.designsystem.components',
-    MahaBazarBottomBarItem: 'com.maharanitraders.core.designsystem.components',
+    MaharaniPalette: 'com.mahamayatraders.core.designsystem.theme',
+    MaharaniDimens: 'com.mahamayatraders.core.designsystem.theme',
+    MaharaniText: 'com.mahamayatraders.core.designsystem.i18n',
+    MahaBazarGradients: 'com.mahamayatraders.core.designsystem.components',
+    MahaBazarWordmark: 'com.mahamayatraders.core.designsystem.components',
+    HeaderIconButton: 'com.mahamayatraders.core.designsystem.components',
+    MahaBazarBottomBar: 'com.mahamayatraders.core.designsystem.components',
+    MahaBazarBottomBarItem: 'com.mahamayatraders.core.designsystem.components',
   };
 
   it('has no unimported design-system reference', () => {
@@ -285,7 +285,7 @@ describe('text on the header gradient meets AA', () => {
 
   it('uses those AA-safe stops in the header brush', () => {
     const brand = read(
-      'android/core/designsystem/src/main/kotlin/com/maharanitraders/core/designsystem/theme/MartBrand.kt',
+      'android/core/designsystem/src/main/kotlin/com/mahamayatraders/core/designsystem/theme/MartBrand.kt',
     );
     expect(brand).toContain('val HeroBrush');
     expect(brand).toContain('OrangeDeep');
@@ -296,7 +296,7 @@ describe('text on the header gradient meets AA', () => {
 
   it('raises the muted header type to the AA-safe alpha', () => {
     const extra = read(
-      'android/core/designsystem/src/main/kotlin/com/maharanitraders/core/designsystem/theme/ExtraColors.kt',
+      'android/core/designsystem/src/main/kotlin/com/mahamayatraders/core/designsystem/theme/ExtraColors.kt',
     );
     const lightBlock = extra.slice(0, extra.indexOf('DarkExtraColors'));
     expect(lightBlock).toContain('onAppBarMuted = MaharaniPalette.FoundationWhite.copy(alpha = 0.92f)');

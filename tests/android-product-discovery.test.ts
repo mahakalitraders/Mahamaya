@@ -21,11 +21,11 @@ import { describe, expect, it } from 'vitest';
 const ROOT = join(__dirname, '..');
 const read = (relativePath: string) => readFileSync(join(ROOT, relativePath), 'utf8');
 
-const VM = 'android/feature/catalog/src/main/kotlin/com/maharanitraders/feature/catalog/ProductDetailViewModel.kt';
-const RAILS = 'android/feature/catalog/src/main/kotlin/com/maharanitraders/feature/catalog/ui/ProductDiscovery.kt';
-const SCREEN = 'android/feature/catalog/src/main/kotlin/com/maharanitraders/feature/catalog/ui/ProductDetailScreen.kt';
-const SHELL = 'android/app/src/main/kotlin/com/maharanitraders/app/navigation/AuthenticatedShell.kt';
-const MAPPER = 'android/feature/catalog/src/main/kotlin/com/maharanitraders/feature/catalog/CatalogMapper.kt';
+const VM = 'android/feature/catalog/src/main/kotlin/com/mahamayatraders/feature/catalog/ProductDetailViewModel.kt';
+const RAILS = 'android/feature/catalog/src/main/kotlin/com/mahamayatraders/feature/catalog/ui/ProductDiscovery.kt';
+const SCREEN = 'android/feature/catalog/src/main/kotlin/com/mahamayatraders/feature/catalog/ui/ProductDetailScreen.kt';
+const SHELL = 'android/app/src/main/kotlin/com/mahamayatraders/app/navigation/AuthenticatedShell.kt';
+const MAPPER = 'android/feature/catalog/src/main/kotlin/com/mahamayatraders/feature/catalog/CatalogMapper.kt';
 
 describe('product-detail discovery rails', () => {
   const vm = read(VM);

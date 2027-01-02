@@ -31,7 +31,7 @@ for (const [semantic, definition] of Object.entries(registry.semantic)) {
 }
 css += '}\n';
 
-let kotlin = `// Generated from design/tokens.json. Do not edit by hand.\npackage com.maharanitraders.core.designsystem.theme\n\nimport androidx.compose.ui.graphics.Color\n\n/** Shared web/native colour registry. Semantic aliases below are the preferred UI API. */\nobject MaharaniPalette {\n`;
+let kotlin = `// Generated from design/tokens.json. Do not edit by hand.\npackage com.mahamayatraders.core.designsystem.theme\n\nimport androidx.compose.ui.graphics.Color\n\n/** Shared web/native colour registry. Semantic aliases below are the preferred UI API. */\nobject MaharaniPalette {\n`;
 for (const [family, definition] of Object.entries(registry.families)) {
   const familyName = pascal(family);
   kotlin += `  // ${definition.description}\n`;
@@ -51,5 +51,5 @@ for (const [semantic, definition] of Object.entries(registry.semantic)) {
 kotlin += '}\n';
 
 writeFileSync(resolve(root, 'app/design-tokens.generated.css'), css);
-writeFileSync(resolve(root, 'android/core/designsystem/src/main/kotlin/com/maharanitraders/core/designsystem/theme/Color.kt'), kotlin);
+writeFileSync(resolve(root, 'android/core/designsystem/src/main/kotlin/com/mahamayatraders/core/designsystem/theme/Color.kt'), kotlin);
 console.log(`Generated ${Object.values(registry.families).reduce((total, family) => total + Object.keys(family.tokens).length, 0)} palette tokens and ${Object.keys(registry.semantic).length} semantic aliases.`);

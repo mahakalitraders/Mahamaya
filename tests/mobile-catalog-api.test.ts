@@ -1193,7 +1193,7 @@ import { join } from 'node:path';
 function kotlinDtoFields(className: string): Set<string> {
   const source = readFileSync(
     join(__dirname, '..', 'android', 'core', 'network', 'src', 'main', 'kotlin', 'com',
-      'maharanitraders', 'core', 'network', 'dto', 'CatalogDtos.kt'),
+      'mahamayatraders', 'core', 'network', 'dto', 'CatalogDtos.kt'),
     'utf8'
   );
   const declaration = new RegExp(`data class ${className}\\(([\\s\\S]*?)\\n\\)`, 'm').exec(source);
@@ -1206,7 +1206,7 @@ function kotlinDtoFields(className: string): Set<string> {
 function envelopeFields(className: string): Set<string> {
   const source = readFileSync(
     join(__dirname, '..', 'android', 'core', 'network', 'src', 'main', 'kotlin', 'com',
-      'maharanitraders', 'core', 'network', 'dto', 'ApiDtos.kt'),
+      'mahamayatraders', 'core', 'network', 'dto', 'ApiDtos.kt'),
     'utf8'
   );
   const declaration = new RegExp(`data class ${className}(?:<T>)?\\(([\\s\\S]*?)\\n\\)`, 'm').exec(source);

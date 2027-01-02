@@ -13,7 +13,7 @@ plugins {
 // without the shell, and so the dependency direction stays one-way:
 // feature:auth -> core:*, never the reverse.
 android {
-  namespace = "com.maharanitraders.feature.auth"
+  namespace = "com.mahamayatraders.feature.auth"
   // AGP 9 expresses the SDK level as a spec; `compileSdk = 36` also works.
   compileSdk {
     version = release(36)

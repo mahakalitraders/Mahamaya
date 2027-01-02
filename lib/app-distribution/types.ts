@@ -14,8 +14,8 @@
 
 /**
  * Store identity of the native app; must always equal `applicationId` in
- * android/app/build.gradle.kts. (That file's namespace is a different,
- * internal-only value and stays as-is.)
+ * android/app/build.gradle.kts. The internal namespace uses the keyword-safe
+ * `com.mahamayatraders` root instead of the public `in.*` application ID.
  */
 export const ANDROID_PACKAGE_NAME = 'in.mahamayatraders.app' as const;
 export const ANDROID_MIN_SDK = 24 as const;
