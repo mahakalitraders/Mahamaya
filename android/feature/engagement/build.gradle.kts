@@ -6,7 +6,7 @@ plugins {
 }
 
 android {
-  namespace = "com.maharanitraders.feature.engagement"
+  namespace = "com.mahamayatraders.feature.engagement"
   compileSdk {
     version = release(36)
   }

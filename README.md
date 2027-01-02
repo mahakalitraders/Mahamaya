@@ -139,8 +139,10 @@ middleware.ts                  # Role-based route protection (runs on every requ
 ## 5b. Android app (`Maharani Traders`) — native Kotlin/Compose
 
 The Android deliverable is a **fully native Kotlin/Jetpack Compose application**
-(package `in.mahamayatraders.app`) that talks to this Next.js backend over
-`/api/mobile/v1` and reuses the existing Supabase Auth/Postgres/RLS/Storage. No
+(public Android `applicationId` `in.mahamayatraders.app`) that talks to this Next.js backend over
+`/api/mobile/v1` and reuses the existing Supabase Auth/Postgres/RLS/Storage. The
+internal Kotlin namespace root is `com.mahamayatraders`; it is deliberately
+keyword-safe and distinct from the public `in.*` application ID. No
 business logic is duplicated in the app — the server stays authoritative for
 pricing, GST, stock, orders, coins, roles and RLS, and the app never receives a
 database key.

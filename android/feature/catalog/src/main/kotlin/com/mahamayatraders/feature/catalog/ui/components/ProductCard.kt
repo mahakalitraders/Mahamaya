@@ -1,0 +1,353 @@
+package com.mahamayatraders.feature.catalog.ui.components
+
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Button
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import com.mahamayatraders.core.designsystem.components.FactChip
+import com.mahamayatraders.core.designsystem.components.discountLabel
+import com.mahamayatraders.core.designsystem.components.lowestRateLabel
+import com.mahamayatraders.core.designsystem.components.FavoriteButton
+import com.mahamayatraders.core.designsystem.components.PriceBlock
+import com.mahamayatraders.core.designsystem.components.PriceEmphasis
+import com.mahamayatraders.core.designsystem.components.StockBadge
+import com.mahamayatraders.core.designsystem.components.nextSlabHint
+import com.mahamayatraders.core.designsystem.theme.MaharaniDimens
+import com.mahamayatraders.core.model.CatalogPack
+import com.mahamayatraders.core.model.CatalogProduct
+import com.mahamayatraders.core.model.PackAvailability
+import com.mahamayatraders.feature.catalog.ui.CatalogTags
+import com.mahamayatraders.feature.catalog.ui.NewLaunchBadge
+import com.mahamayatraders.feature.catalog.ui.OfferBadge
+
+/** Test tag of one product tile, used by Compose UI tests to find a card. */
+const val PRODUCT_CARD_TAG = "catalog_product_tile"
+
+/** Test tag of the favourite control drawn on a product tile. */
+const val FAVORITE_TOGGLE_TAG = "catalog_favorite_toggle"
+
+/**
+ * Test tag of the card's quick add-to-cart control. The pack id is appended so
+ * a Compose UI test can address one card's button in a grid of many.
+ */
+const val ADD_TO_CART_TAG = "catalog_add_to_cart"
+
+/**
+ * The quantity a quick add sends: the pack's MOQ, never a smaller number.
+ *
+ * The server re-validates MOQ, stock and price on every cart write, so this is
+ * about sending a request that has a chance of being accepted rather than about
+ * the app deciding anything — a button that posted 1 for a pack with MOQ 12
+ * would simply be rejected, which reads to a shopkeeper as a broken button. A
+ * pack the server priced without an MOQ means one piece.
+ */
+fun quickAddQuantity(pack: CatalogPack): Int = (pack.moq ?: 1).coerceAtLeast(1)
+
+/**
+ * Whether a card may offer the quick add control at all.
+ *
+ * A pack the server marked out of stock, or one it deliberately priced without
+ * a rate, gets no button: the same rule the product detail applies to its own
+ * add action, so the two surfaces cannot disagree about what is orderable.
+ */
+fun canQuickAdd(pack: CatalogPack?): Boolean =
+  pack != null &&
+    pack.availability != PackAvailability.OUT_OF_STOCK &&
+    pack.unitPricePaise != null &&
+    quickAddQuantity(pack) <= CartQuantityRules.MAX_QUANTITY
+
+/**
+ * One product card — the atom every rail and grid in the app is built from.
+ *
+ * INFORMATION HIERARCHY (top to bottom, the order the eye reads a shelf in):
+ *   1. artwork, centred on its own light surface — never stretched, never
+ *      cropped into an unreadable label;
+ *   2. brand, small and muted (the shop's own grouping);
+ *   3. product name, two lines, dark and semibold — the loudest text;
+ *   4. pack size and case configuration as chips;
+ *   5. the PRICE, bold, with the printed MRP struck through beside it when the
+ *      server published one;
+ *   6. MOQ under the price ("Min order 4 pcs");
+ *   7. the stock state as a chip, mint in stock / neutral slate unavailable.
+ *
+ * Every field is server-supplied: the image URL the media resolver produced,
+ * the pack size, units per case and MOQ from the pack row, the GST-inclusive
+ * per-piece price the pricing engine returned, and the two-state stock status.
+ * Nothing is estimated on the device, and nothing the server did not send is
+ * drawn: no rating, no review count, no invented discount percentage, no
+ * crossed-out price unless an MRP really exists.
+ *
+ * A product with no active pack renders its name and an explicit "No pack
+ * available" line: it stays browsable, but there is no price to misread and no
+ * affordance that suggests it can be ordered.
+ *
+ * HEIGHT STABILITY: the name block is pinned to two lines and the artwork to a
+ * 1:1 band, so cards in a row line up instead of forming a ragged wall — the
+ * "unfinished grid" look this redesign removes.
+ */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun ProductCard(
+  product: CatalogProduct,
+  onClick: () -> Unit,
+  modifier: Modifier = Modifier,
+  emphasis: PriceEmphasis = PriceEmphasis.Card,
+  /**
+   * Favourite state for this card. Defaults to the flag the SERVER put on the
+   * product row, so a card is correct even before the shared favourites set has
+   * loaded; the favourites-aware screens pass the store's answer instead.
+   */
+  isFavorite: Boolean = product.isFavorite,
+  favoritePending: Boolean = false,
+  /** Null hides the control entirely — a surface with no favourite affordance. */
+  onToggleFavorite: (() -> Unit)? = null,
+  /**
+   * Quick add to the cart. Null hides the control, which is what a non-retailer
+   * or a surface with no cart behind it must get — the card never becomes a
+   * button that cannot work. The caller sends `(packId, quantity)` and the
+   * cart API re-validates everything.
+   */
+  onAddToCart: (() -> Unit)? = null,
+  /** Opens the validated MOQ/stock-aware quantity sheet instead of adding a fixed quantity. */
+  onSelectQuantity: (() -> Unit)? = null,
+  /** True while THIS card's add is in flight; shows a spinner in place of the label. */
+  addPending: Boolean = false,
+  /** Whether this card is parked in the comparison tray. */
+  /** True when the tray is full, so the control can explain a refused tap. */
+) {
+  val pack = product.pack
+  val outOfStock = pack?.availability == PackAvailability.OUT_OF_STOCK
+
+  Surface(
+    onClick = onClick,
+    shape = RoundedCornerShape(MaharaniDimens.radiusCard),
+    color = MaterialTheme.colorScheme.surface,
+    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+    shadowElevation = MaharaniDimens.cardElevation,
+    modifier = modifier.testTag(PRODUCT_CARD_TAG),
+  ) {
+    Column(
+      modifier = Modifier.padding(MaharaniDimens.cardPadding),
+      verticalArrangement = Arrangement.spacedBy(MaharaniDimens.spaceSm),
+    ) {
+      Box(modifier = Modifier.fillMaxWidth()) {
+        ProductImage(
+          url = product.imageUrl,
+          fallbackLabel = product.name,
+          contentScale = ContentScale.Fit,
+          modifier = Modifier
+            .fillMaxWidth()
+            .aspectRatio(MaharaniDimens.productImageRatio)
+            .clip(RoundedCornerShape(MaharaniDimens.radiusTile)),
+        )
+
+        // An out-of-stock pack is washed out, so a scrolling shopper sees the
+        // state before reading the label. Kept light — the artwork stays
+        // recognisable and the chip below carries the words.
+        if (outOfStock) {
+          Box(
+            modifier = Modifier
+              .fillMaxWidth()
+              .aspectRatio(MaharaniDimens.productImageRatio)
+              .clip(RoundedCornerShape(MaharaniDimens.radiusTile))
+              .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.45f)),
+          )
+        }
+
+        if (product.isNewLaunch || product.hasOffer) {
+          Row(
+            modifier = Modifier
+              .align(Alignment.TopStart)
+              .padding(MaharaniDimens.spaceSm),
+            horizontalArrangement = Arrangement.spacedBy(MaharaniDimens.spaceXs),
+          ) {
+            if (product.isNewLaunch) NewLaunchBadge()
+            if (product.hasOffer) OfferBadge()
+          }
+        }
+
+        if (onToggleFavorite != null) {
+          FavoriteButton(
+            isFavorite = isFavorite,
+            pending = favoritePending,
+            onToggle = onToggleFavorite,
+            modifier = Modifier
+              .align(Alignment.TopEnd)
+              .padding(MaharaniDimens.spaceXs)
+              .testTag(FAVORITE_TOGGLE_TAG),
+          )
+        }
+      }
+
+      Column(verticalArrangement = Arrangement.spacedBy(MaharaniDimens.spaceXxs)) {
+        product.brandName?.let { brand ->
+          Text(
+            text = brand.uppercase(),
+            style = MaterialTheme.typography.labelSmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            fontWeight = FontWeight.Medium,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+          )
+        }
+        Text(
+          text = product.name,
+          style = MaterialTheme.typography.titleSmall,
+          color = MaterialTheme.colorScheme.onSurface,
+          maxLines = 2,
+          overflow = TextOverflow.Ellipsis,
+          // Pinned to two lines: one product with a long name must not make
+          // every other card in the row a different height.
+          minLines = 2,
+        )
+      }
+
+      if (pack == null) {
+        Text(
+          text = "No pack available",
+          style = MaterialTheme.typography.bodySmall,
+          color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+      } else {
+        val chips = buildList {
+          pack.packName?.let { name -> add(name) }
+          pack.unitsPerCase?.takeIf { it > 1 }?.let { units -> add("$units pcs/case") }
+        }
+        if (chips.isNotEmpty()) {
+          // A FlowRow, so each fact takes the width it needs and the second one
+          // drops to its own line. Sharing one Row at 158dp is what produced
+          // "1 kg po…" and "12 pcs/…".
+          FlowRow(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(MaharaniDimens.spaceXs),
+            verticalArrangement = Arrangement.spacedBy(MaharaniDimens.spaceXs),
+          ) {
+            chips.forEach { chip ->
+              FactChip(
+                text = chip,
+                modifier = Modifier.testTag(CatalogTags.PACK_NAME),
+              )
+            }
+          }
+        }
+
+        // The price gets the card's full width. It used to share a Row with the
+        // stock chip, which is how a four-figure rate and its unit ended up
+        // ellipsised on a 158dp card — the one thing on a shelf a shopkeeper
+        // cannot afford to misread.
+        PriceBlock(
+          unitPricePaise = pack.unitPricePaise,
+          mrpPaise = pack.mrpPaise,
+          emphasis = emphasis,
+          // Only a genuine, computable saving: both figures are the server's, and
+          // the helper refuses a missing MRP, a zero saving and a "discount" that
+          // is really a price rise.
+          badgeLabel = discountLabel(pack.mrpPaise, pack.unitPricePaise),
+          // The cheapest published slab WITH the quantity that unlocks it.
+          lowestRateText = lowestRateLabel(
+            tiers = pack.tiers,
+            basePricePaise = pack.unitPricePaise,
+            moq = pack.moq,
+          ),
+          // The minimum AND the next slab, when the server published one.
+          // Both are server figures: the MOQ from the pack row, and the slab
+          // from the same tiers the cart prices with — so the card never
+          // advertises a rate checkout would refuse.
+          caption = buildList {
+            pack.moq?.let { moq -> add("Min order $moq pcs") }
+            nextSlabHint(tiers = pack.tiers, quantity = quickAddQuantity(pack))
+              ?.takeIf { lowestRateLabel(pack.tiers, pack.unitPricePaise, pack.moq) == null }
+              ?.let { add(it) }
+          }.joinToString(" · ").takeIf { it.isNotEmpty() },
+          casePricePaise = pack.derivedCasePricePaise,
+          unitsPerCase = pack.unitsPerCase,
+          modifier = Modifier
+            .fillMaxWidth()
+            .testTag(CatalogTags.PRICE),
+        )
+
+        StockBadge(
+          availability = pack.availability,
+          compact = true,
+          modifier = Modifier.testTag(CatalogTags.AVAILABILITY),
+        )
+
+        // The catalogue opens a quantity selector; compact rails and saved
+        // products may retain a one-tap MOQ add. Both routes use the same cart
+        // endpoint, which re-validates price and stock.
+        val addablePack = pack?.takeIf { candidate -> canQuickAdd(candidate) }
+        val orderAction = onSelectQuantity ?: onAddToCart
+        if (orderAction != null) {
+          if (addablePack != null) {
+            Button(
+              onClick = orderAction,
+              enabled = !addPending,
+              colors = androidx.compose.material3.ButtonDefaults.buttonColors(
+                containerColor = com.mahamayatraders.core.designsystem.theme.MartBrand.Orange600,
+                contentColor = androidx.compose.ui.graphics.Color.White,
+              ),
+              modifier = Modifier
+                .fillMaxWidth()
+                .heightIn(min = MaharaniDimens.touchTarget)
+                .testTag("${ADD_TO_CART_TAG}_${addablePack.packId}"),
+            ) {
+              if (addPending) {
+                CircularProgressIndicator(
+                  strokeWidth = 2.dp,
+                  modifier = Modifier.size(18.dp),
+                  color = MaterialTheme.colorScheme.onPrimary,
+                )
+              } else if (onSelectQuantity != null) {
+                // Every cart entry from a card goes through the quantity sheet, so
+                // the label is the action the shopper expects ("Add to Cart") and
+                // the sheet — not the card — decides the quantity.
+                Text("Add to Cart")
+              } else {
+                Text("Add ${quickAddQuantity(addablePack)} to cart")
+              }
+            }
+          } else {
+            // Honest, inert notice instead of a button the cart would reject:
+            // this pack cannot be ordered right now. Tagged with a stable id so
+            // a UI test can still find the card it belongs to.
+            Text(
+              text = if (outOfStock) "Out of stock — cannot add" else "Not orderable right now",
+              style = MaterialTheme.typography.labelSmall,
+              color = MaterialTheme.colorScheme.onSurfaceVariant,
+              maxLines = 1,
+              overflow = TextOverflow.Ellipsis,
+              modifier = Modifier.testTag("${ADD_TO_CART_TAG}_${pack?.packId ?: product.id}"),
+            )
+          }
+        }
+
+      }
+    }
+  }
+}

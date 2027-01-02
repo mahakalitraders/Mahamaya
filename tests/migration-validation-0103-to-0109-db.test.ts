@@ -237,8 +237,9 @@ describe('Migration Validation — Production Baseline (0103) -> Upgrade (0104�
     // 0135 corrects two stale platform-feature flags (wallet_credit,
     // analytics) that shipped after the 0020 seed.
     // 0136 retires the 0086/0087 product & seller compliance gate end-to-end.
+    // 0137 adds the owner-requested Terms data-collection disclosure as a draft.
     // Bumping this pin deliberately asserts the highest migration number.
-    expect(maxNum).toBe(136);
+    expect(maxNum).toBe(137);
 
     // Verify rollback scripts exist for schema/data migrations in 0104–0109
     // (0107 is a pure column-privilege security lockdown and intentionally omits a rollback)

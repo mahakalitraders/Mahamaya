@@ -147,10 +147,10 @@ describe('Maha Bazar by Maharani — Theme 8, Bilingual (EN/HI), Logo & Cross-Pl
     const stringsEn = read('android/app/src/main/res/values/strings.xml');
     const stringsHi = read('android/app/src/main/res/values-hi/strings.xml');
     const colorsXml = read('android/app/src/main/res/values/colors.xml');
-    const maharaniStrings = read('android/core/designsystem/src/main/kotlin/com/maharanitraders/core/designsystem/i18n/MaharaniStrings.kt');
-    const loginScreen = read('android/feature/auth/src/main/kotlin/com/maharanitraders/feature/auth/LoginScreen.kt');
-    const pdpScreen = read('android/feature/catalog/src/main/kotlin/com/maharanitraders/feature/catalog/ui/ProductDetailScreen.kt');
-    const beautyScreen = read('android/feature/catalog/src/main/kotlin/com/maharanitraders/feature/catalog/ui/BeautyZoneScreen.kt');
+    const maharaniStrings = read('android/core/designsystem/src/main/kotlin/com/mahamayatraders/core/designsystem/i18n/MaharaniStrings.kt');
+    const loginScreen = read('android/feature/auth/src/main/kotlin/com/mahamayatraders/feature/auth/LoginScreen.kt');
+    const pdpScreen = read('android/feature/catalog/src/main/kotlin/com/mahamayatraders/feature/catalog/ui/ProductDetailScreen.kt');
+    const beautyScreen = read('android/feature/catalog/src/main/kotlin/com/mahamayatraders/feature/catalog/ui/BeautyZoneScreen.kt');
 
     expect(stringsEn).toContain('Maha Bazar');
     expect(stringsHi).toContain('महा बाज़ार');

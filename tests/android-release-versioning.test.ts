@@ -177,7 +177,7 @@ describe('2. the Gradle build derives the version instead of hardcoding it', () 
 
   it('keeps the shipped application identity stable', () => {
     expect(GRADLE).toContain('applicationId = "in.mahamayatraders.app"');
-    expect(GRADLE).toContain('namespace = "com.maharanitraders.app"');
+    expect(GRADLE).toContain('namespace = "com.mahamayatraders.app"');
   });
 });
 

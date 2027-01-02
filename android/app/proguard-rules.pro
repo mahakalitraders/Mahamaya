@@ -9,13 +9,13 @@
 # serialization converter resolves them reflectively at runtime.
 -keepattributes *Annotation*, InnerClasses
 -dontnote kotlinx.serialization.**
--keepclassmembers class com.maharanitraders.core.network.dto.** {
+-keepclassmembers class com.mahamayatraders.core.network.dto.** {
     *** Companion;
 }
--keepclasseswithmembers class com.maharanitraders.core.network.dto.** {
+-keepclasseswithmembers class com.mahamayatraders.core.network.dto.** {
     kotlinx.serialization.KSerializer serializer(...);
 }
--keep,includedescriptorclasses class com.maharanitraders.core.network.dto.**$$serializer { *; }
+-keep,includedescriptorclasses class com.mahamayatraders.core.network.dto.**$$serializer { *; }
 
 # ---- Retrofit / OkHttp ----------------------------------------------------
 # Retrofit is interface-based and its annotations are read reflectively.

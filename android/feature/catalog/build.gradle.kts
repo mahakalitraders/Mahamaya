@@ -17,7 +17,7 @@ plugins {
 // renders server images, and the image loader is configured in the application
 // module so a single ImageLoader instance serves the whole process.
 android {
-  namespace = "com.maharanitraders.feature.catalog"
+  namespace = "com.mahamayatraders.feature.catalog"
   compileSdk {
     version = release(36)
   }

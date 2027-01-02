@@ -35,7 +35,7 @@ const read = (relative: string) => readFileSync(join(ROOT, relative), 'utf8');
 const PROBE = read('scripts/production-health-probe.py');
 const WORKFLOW = read('.github/workflows/production-health.yml');
 const GRADLE = read('android/app/build.gradle.kts');
-const API_CONTRACT = read('android/app/src/main/kotlin/com/maharanitraders/app/ApiBaseUrlContract.kt');
+const API_CONTRACT = read('android/app/src/main/kotlin/com/mahamayatraders/app/ApiBaseUrlContract.kt');
 
 /** Strip Python comments so an example in a docstring cannot satisfy a guard. */
 const codeOnly = (python: string) =>

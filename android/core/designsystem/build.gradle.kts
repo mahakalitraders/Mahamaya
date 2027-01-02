@@ -6,7 +6,7 @@ plugins {
 }
 
 android {
-  namespace = "com.maharanitraders.core.designsystem"
+  namespace = "com.mahamayatraders.core.designsystem"
   // AGP 9's new DSL expresses the SDK level as a spec; it is the documented
   // replacement for the deprecated `compileSdkVersion(...)`. A CI-only error
   // once looked like a verdict on this spelling - it was not (plan doc, 1.9).

@@ -6,7 +6,7 @@ plugins {
 }
 
 android {
-  namespace = "com.maharanitraders.feature.orders"
+  namespace = "com.mahamayatraders.feature.orders"
   compileSdk {
     version = release(36)
   }
